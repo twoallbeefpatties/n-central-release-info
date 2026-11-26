@@ -1,0 +1,41 @@
+{
+ "id": "2026-3-hf4",
+ "version": "2026.3 HF4",
+ "name": "N-central 2026.3 Hotfix 4",
+ "kind": "security",
+ "status": "current",
+ "build": "2026.3.1.14",
+ "buildNote": "N-central and N-central CMMC",
+ "date": "2026-09-05",
+ "dateNote": "Last updated 05-Sep-2026",
+ "headline": "Critical pre-authenticated remote code execution fix for CVE-2026-86218",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.3_HF4_Release_Notes.htm",
+ "supersededBy": null,
+ "security": [
+  {
+   "cve": "CVE-2026-86218",
+   "severity": "Critical",
+   "title": "Pre-authenticated remote code execution",
+   "body": "Critical-CVSS zero-day that could allow pre-authenticated remote code execution on the N-central server. Responsibly disclosed by a third party; no confirmed exploitation in production at publication, but unpatched systems remain at risk. On-premises customers should upgrade immediately. Agents do not need upgrading for protection.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86218"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Hosted N-central: no action required",
+   "body": "NCOD instances were patched automatically."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (HF1)",
+  "2026.3.1 (HF2)",
+  "2026.3.1 (HF3)"
+ ],
+ "features": [],
+ "fixes": []
+}

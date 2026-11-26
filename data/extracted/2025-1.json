@@ -1,0 +1,50 @@
+{
+ "id": "2025-1",
+ "version": "2025.1",
+ "name": "N-central 2025.1",
+ "kind": "feature",
+ "build": "2025.1.0.57",
+ "buildNote": "",
+ "date": "2026-02-08",
+ "dateNote": "Last updated 08/02/2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2025.1_Release_Notes.htm",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known Issues",
+   "body": ""
+  }
+ ],
+ "upgradePaths": [
+  "Pre-Almalinux Upgrade : N-central-OS-Upgrade-2025.1.0.X.nsp 2024.1.0.0 - Requires access to the NAC (Port 10000) 2024.2.0.0 - Requires access to the NAC (Port 10000) 2024.3.0.0 - Requires access to the NAC (Port 10000) 2024.4.0.0 - Requires access to the NAC (Port 10000) 2024.6.0.0",
+  "2024.1.0.0 - Requires access to the NAC (Port 10000)",
+  "2024.2.0.0 - Requires access to the NAC (Port 10000)",
+  "2024.3.0.0 - Requires access to the NAC (Port 10000)",
+  "2024.4.0.0 - Requires access to the NAC (Port 10000)",
+  "2024.6.0.0",
+  "Post-AlmaLinux Upgrade : N-central-Upgrade-2025.1.0.X.nsp 2025.1.0.X",
+  "2025.1.0.X"
+ ],
+ "features": [
+  {
+   "title": "Post GA releases",
+   "body": "Here's a breakdown of our new features and updates released since the GA version of N-central.",
+   "bullets": []
+  },
+  {
+   "title": "N-central on AlmaLinux",
+   "body": "The current versions of N-central runs on a CentOS 7 operating system and while this has served N-central well this Operating system went end of life in June 2024. After Red Hat discontinued CentOS in favor of CentOS stream we determined this was no longer an optimal solution for N-central. We considered multiple options and ultimately landed on AlmaLinux. In addition to migrating to a fully supported operating system, this updated version of AlmaLinux will enable us to install more modern libraries and help us improve the security of the overall product.",
+   "bullets": []
+  },
+  {
+   "title": "Included updates in N-able N-central",
+   "body": "",
+   "bullets": [
+    "Updated the Underlying Operating System from CentOS7 to AlmaLinux 9.4",
+    "Updated a number of underlying libraries to newer versions for compatibility with AlmaLinux 9.4"
+   ]
+  }
+ ],
+ "fixes": []
+}

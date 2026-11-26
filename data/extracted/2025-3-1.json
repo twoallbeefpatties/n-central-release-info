@@ -1,0 +1,130 @@
+{
+ "id": "2025-3-1",
+ "version": "2025.3.1",
+ "name": "N-central 2025.3.1",
+ "kind": "feature",
+ "build": "2025.3.1.9",
+ "buildNote": "",
+ "date": "2025-10-21",
+ "dateNote": "Last updated 21/10/2025",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2025.3.1_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2025-8875",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2025-8875",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2025-8875"
+  },
+  {
+   "cve": "CVE-2025-8876",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2025-8876",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2025-8876"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known Issues",
+   "body": ""
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "Patch Management Engine (PME) 2.13.3 GA (08/15/2025)",
+   "body": "We are pleased to announce the general availability of PME version 2.13.3, now being deployed across both N-sight and N-central platforms.",
+   "bullets": [
+    "Improved Supersedence Handling Enhanced logic to better manage scenarios where patch supersedence data is incomplete or unavailable.",
+    "Refined Applicability for Cumulative Updates Updates from our engine to calculate supersedence during patch detections, to prevent cases where older cumulative updates are flagged as required by the device itself despite newer versions already being installed."
+   ]
+  },
+  {
+   "title": "Post GA releases",
+   "body": "Here's a breakdown of our new features and updates released since the GA version of N-central.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-836008",
+     "During pre-upgrade checks, servers running version 2025.3 may report insufficient memory when upgrading to 2025.3.1.",
+     "Due to the kernel upgrade in 2025.3, the total system memory reported to the AlmaLinux 9 OS is lower than before the kernel upgrade. In some cases this can cause the minimum memory check during the pre-upgrade checks to fail. Recommendation : Please remove any un-needed virtual devices from your VM configuration (i.e. soundcards), or temporarily add an additional 1GB of memory. For cloud servers, you may need to temporarily upgrade to a larger instance size for the upgrade, and revert back to your current instance size post-upgrade.",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Integration and Remote Support",
+   "items": [
+    [
+     "Core",
+     "NCCF-762305",
+     "PSA Export Fails with Long Passwords",
+     "Long PSA integration passwords caused export operations to fail.",
+     "Truncated and sanitized long strings to ensure stable export behavior."
+    ],
+    [
+     "Core",
+     "NCCF-533915",
+     "Customer Info Missing from Warehouse",
+     "Some devices were flagged for reinstallation prematurely due to the recovery of logic errors.",
+     "Improved recovery checks to avoid unnecessary reinstalls."
+    ],
+    [
+     "Core",
+     "NCCF-602350",
+     "Take Control Setup Fails During Remote Support",
+     "Remote support failed when Take Control was not pre-configured.",
+     "Improved default configuration handling to allow dynamic Take Control setup."
+    ]
+   ]
+  },
+  {
+   "group": "Performance, Audit & Data",
+   "items": [
+    [
+     "Core",
+     "NCCF-679885",
+     "HP Stock Drive Mappings Caused Malformed Data",
+     "Outdated HP physical drive mappings resulted in malformed asset data.",
+     "Updated drive mapping logic and data parser validation."
+    ],
+    [
+     "Core",
+     "NCCF-506131",
+     "Duplicate “DeletedID” Prefix in Asset Names",
+     "Asset names incorrectly included repeated “DeletedID” text after device removal.",
+     "Removed redundant prefix logic and cleaned up asset records."
+    ],
+    [
+     "Core",
+     "NCCF-230181",
+     "Scheduled Tasks Stuck on Network Share",
+     "Scheduled tasks based on network shares were stuck in 'In Progress' status.",
+     "Resolved file lock issues and improved task completion logic."
+    ],
+    [
+     "Core",
+     "NCCF-703826",
+     "System Error: Task Updates Failing Due to ID Limit",
+     "A system ID used to track changes grew too large, causing task failures and repeated error messages.",
+     "Increased the ID limit to prevent future failures. A server restart may be needed to apply the fix."
+    ],
+    [
+     "Core",
+     "NCCF-734812",
+     "Title: Improved SSL_read Error Handling and OpenSSL Compatibility",
+     "After upgrading to version 2025.2, some HTTPS checks - used to validate certificate expiry, content verification, and service availability - fail when monitored by the Central Server. These checks return no status code in the response.",
+     "Enhanced SSL_read error handling and added support for OpenSSL error codes compatible with AlmaLinux 9, CentOS 8 and later, and Ubuntu 20.04 and later."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,531 @@
+{
+ "id": "2025-4",
+ "version": "2025.4",
+ "name": "N-central 2025.4",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2025.4.0.16",
+ "buildNote": "N-central (HF1 covers builds 2025.4.0.9–2025.4.0.16)",
+ "date": "2025-11-12",
+ "dateNote": "GA announced 12-Nov-2025 (status.n-able.com); page last updated 02/03/2026",
+ "headline": "Native HaloPSA GA, SSO session controls, Asset Tags, Quick Navigation, legacy SOAP API removal",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.4_Release_Notes.htm",
+ "supersededBy": "2025.4 HF1",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Install 2025.4 HF1",
+   "body": "2025.4 HF1 fixes a Windows Software Probe defect (builds 2025.4.0.9–2025.4.0.16) that broke PME patching when probe caching was enabled. Partners not yet on 2025.4 should install HF1."
+  },
+  {
+   "type": "info",
+   "title": "Report Manager SP7 required first",
+   "body": "Report Manager SP7 must be applied before the on-premises upgrade."
+  },
+  {
+   "type": "eol",
+   "title": "Agents older than 2020.1 can no longer connect",
+   "body": "Agents older than 2020.1 can no longer communicate with the N-central server after this release."
+  },
+  {
+   "type": "info",
+   "title": "Automation Manager version requirement",
+   "body": "Devices running Automation Manager designer need Automation Manager 2.98.2.2 and agent/probe 2025.4 for full compatibility."
+  },
+  {
+   "type": "info",
+   "title": "MFA mandatory for N-able Login",
+   "body": "MFA is mandatory for all N-able Login (formerly MSP SSO) accounts, including Product Admin, starting November 2025."
+  },
+  {
+   "type": "eol",
+   "title": "Legacy public SOAP EI API removed",
+   "body": "The public SOAP EI API is no longer accessible; EI2 and REST remain. The Mobile App, MDM and External Data Feed stop working until migrated. The EDF API is removed; use EI2 edfsubmit instead. A LEGACY APIs setting can temporarily re-enable deprecated APIs, but the page warns this exposes the server to potential exploits."
+  },
+  {
+   "type": "known",
+   "title": "HaloPSA known issues",
+   "body": "Bulk device sync handles only about 15–25 devices per job before failing or timing out (under engineering review). Error copy/download works one error at a time; bulk copy/download isn't supported yet."
+  },
+  {
+   "type": "eol",
+   "title": "Remote Control OS support",
+   "body": "Remote Control doesn't support CentOS 7, CentOS 8 or Ubuntu 20."
+  },
+  {
+   "type": "known",
+   "title": "Quick Navigation limitations",
+   "body": "Customer-tree filtering and search of filters, devices, services and profiles are planned for later releases."
+  },
+  {
+   "type": "eol",
+   "title": "Analytics removals",
+   "body": "The Patching tab was removed from the ESR dashboard, and the Patch Status section from the Network Assessment report."
+  },
+  {
+   "type": "info",
+   "title": "Scripting audit events in development",
+   "body": "Scripting audit events are in development for a Limited Technology Preview."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: N-central Mac Agent v1.13 (5 Nov 2025)",
+   "body": "Security updates, including OpenSSL LTS to address known vulnerabilities."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: PME 2.13.6.5586 (11 Nov 2025)",
+   "body": "Handles Microsoft's new update title format, adds 25H2 support via Enablement Package, fixes approvals.xml corruption from connection errors, and improves supersedence logic."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Linux Patch Management public preview (24 Nov 2025)",
+   "body": "Centralized patch overview, on-demand and scheduled installs, failed-patch diagnostics, asset view integration, a patch tab in the asset overlay, and audit logging. Requires N-central 24.6+, Analytics enabled and N-able (MSP) SSO."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Take Control Integrated Agent 7.50.24 (26 Nov 2025)",
+   "body": "Fixes a memory leak and abnormal log growth from 7.50.22 and 7.50.23."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: PME 2.13.9 GA (15 Dec 2025)",
+   "body": "Completes 25H2 support, including ESD-based upgrades for older Windows 11 and eligible Windows 10 devices, adapts to the new title changes, and improves File Cache Service Agent resilience. Fixes PMCM-10787."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Custom properties in Analytics Direct Data Access (15 Dec 2025)",
+   "body": "Create custom Device and Organization properties, updated manually or by script."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Report Manager 5.0 SP8 (15 Dec 2025)",
+   "body": "Adds SQL Server 2022 and Windows Server 2022 support, patch report accuracy fixes, ETL optimization and security hardening."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Dynamic Asset Tagging GA (19 Dec 2025)",
+   "body": "Rule-based automatic tag add and remove, re-evaluated when datapoints change."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac Agent 1.13.1 (13 Jan 2026)",
+   "body": "Network timeouts, smarter TLS error recovery and clearer failure logging."
+  }
+ ],
+ "upgradePaths": [
+  "2024.4.0.0 (OS migration)",
+  "2024.6.0.0 (OS migration)",
+  "2024.6.1.0 (OS migration)",
+  "2024.6.2.0 (OS migration)",
+  "2025.1.0.0",
+  "2025.2.0.0",
+  "2025.2.1.0",
+  "2025.3.0.0",
+  "2025.3.1.0"
+ ],
+ "features": [
+  {
+   "title": "Native HaloPSA integration (GA)",
+   "body": "Now generally available to all partners, with configuration and operations managed inside N-central.",
+   "bullets": [
+    "Device and customer mapping",
+    "Automated two-way ticket sync",
+    "Credential storage with Test Connection",
+    "API-only user listing for time entry matching",
+    "Clearer export errors (400, 401, 429), failed-export filtering, tooltips and copy/download icons"
+   ]
+  },
+  {
+   "title": "Autotask REST API support",
+   "body": "Now available to all partners. Details are in the 2025.2.1 release notes.",
+   "bullets": []
+  },
+  {
+   "title": "SSO enhancements",
+   "body": "Stronger SSO session security and administrator control.",
+   "bullets": [
+    "\"Token validity check\" option, on by default for new providers",
+    "Configurable polling interval (default 5 minutes, 1–1,440)",
+    "\"Revoke all SSO sessions\" for Azure AD and custom OIDC providers"
+   ]
+  },
+  {
+   "title": "Expanded audit syslog export",
+   "body": "User Audit Syslog Export now covers Take Control and Advanced RBM, Asset Tags and Cloud Commander events.",
+   "bullets": []
+  },
+  {
+   "title": "Asset Tags",
+   "body": "Apply tags at Partner, SO, Customer and Site levels, with a Tag Management screen for administrators.",
+   "bullets": []
+  },
+  {
+   "title": "Quick Navigation",
+   "body": "Global search indexes every left-hand menu destination and respects user permissions.",
+   "bullets": []
+  },
+  {
+   "title": "Analytics updates",
+   "body": "Patch approval states now separate \"No Approval\" from \"Non Actioned\", alongside several Analytics fixes.",
+   "bullets": [
+    "Fixes: DV-7816, DV-7705, DW-479, DW-481, DW-504/505, DV-7673, DV-8123, DV-7856"
+   ]
+  },
+  {
+   "title": "Scheduled reports and notifications scoping",
+   "body": "Customer-level users see only recipients within their permission scope; hidden recipients are preserved on save.",
+   "bullets": []
+  },
+  {
+   "title": "Take Control FIPS 140-3",
+   "body": "Legacy cryptographic libraries replaced with FIPS 140-3-approved modules and non-compliant algorithms removed.",
+   "bullets": []
+  },
+  {
+   "title": "Assets View: Secure Boot and OS feature release columns",
+   "body": "New Secure Boot and OS feature release columns in Assets View.",
+   "bullets": []
+  },
+  {
+   "title": "Asset Activities view (public preview)",
+   "body": "Shows user access and system crash events from the last 90 days, captured on a 30-minute cycle.",
+   "bullets": [
+    "Logon/logoff, Kerberos, NTLM, lock/unlock events",
+    "Kernel crash (41), application crash (1001, with BugCheck codes) and unexpected shutdown (6008)"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Analytics v1.4.3",
+   "items": [
+    [
+     "Analytics",
+     "DW-496",
+     "Latest Video Controller status reporting (FACT_VIDEO_CONTROLLER_LATEST).",
+     "Reporting wasn't possible due to pricing tiers.",
+     "Listed as fixed; no separate fix text."
+    ]
+   ]
+  },
+  {
+   "group": "Integration and Remote Support",
+   "items": [
+    [
+     "Core",
+     "NCCF-767051",
+     "Remote desktop sessions blocked in some networks.",
+     "RDP failed through a proxy or firewall.",
+     "Agent handling updated so RDP works through proxies."
+    ],
+    [
+     "Core",
+     "NCCF-712085",
+     "PSA integrations disrupted after content validation change.",
+     "Newlines were blocked in notification templates, breaking PSA alert formatting.",
+     "Newline support restored."
+    ],
+    [
+     "Core",
+     "NCCF-918408",
+     "Take Control icon showed incorrect status.",
+     "The icon showed active for some custom connection types when disconnected.",
+     "UI logic and tooltips updated."
+    ],
+    [
+     "Core",
+     "NCCF-901509",
+     "Direct Support actions missing from audit exports.",
+     "Exported audit logs omitted Direct Support activity.",
+     "Event mappings restored."
+    ],
+    [
+     "Core",
+     "NCCF-828843",
+     "Autotask time entries failed to sync.",
+     "Ticket ID wasn't consistently passed.",
+     "Ticket ID now included in all submissions."
+    ]
+   ]
+  },
+  {
+   "group": "Performance & Task Reliability",
+   "items": [
+    [
+     "Core",
+     "NCCF-736090",
+     "Device services showed as stale for minutes.",
+     "AMP-based services stayed stale for 4–5 minutes.",
+     "Status reporting corrected for real-time updates."
+    ],
+    [
+     "Core",
+     "NCCF-714640",
+     "Maintenance checks delayed other system tasks.",
+     "Maintenance refreshes ran too long.",
+     "Refresh logic optimized."
+    ],
+    [
+     "Core",
+     "NCCF-597747",
+     "Errors scheduling site-level automation tasks.",
+     "Scheduled tasks returned system errors on AMPs.",
+     "Task handling corrected."
+    ],
+    [
+     "Core",
+     "NCCF-204273",
+     "Asset info update task profile not working correctly.",
+     "The profile misbehaved with bulk asset updates.",
+     "Profile adjusted."
+    ],
+    [
+     "Core",
+     "NCCF-404466",
+     "System delays from internal counter.",
+     "TimeElapsedCounter wait logic caused delays.",
+     "Calculation adjusted to remove unnecessary waits."
+    ],
+    [
+     "Core",
+     "NCCF-1006162",
+     "Pre-upgrade memory validation failed incorrectly.",
+     "8 GB systems were flagged as insufficient due to kernel-reserved memory.",
+     "Usable-memory calculation corrected."
+    ],
+    [
+     "Core",
+     "NCCF-664567",
+     "Silent installer triggered device reboot.",
+     "Devices rebooted after silent installs.",
+     "\"/no restart\" parameter added."
+    ],
+    [
+     "Core",
+     "NCCF-999546",
+     "XMPP roster loading froze during startup.",
+     "Large rosters stalled Jetty startup.",
+     "Unnecessary roster sync skipped."
+    ],
+    [
+     "Core",
+     "NCCF-980339",
+     "Database lock contention in IndexKeeper.",
+     "Simultaneous session updates caused lock contention.",
+     "Index lookups optimized and redundant writes reduced."
+    ],
+    [
+     "Core",
+     "NCCF-840626",
+     "Housekeeping jobs caused database lockups.",
+     "Bulk updates locked tables.",
+     "Row-level transactions and staggered commits."
+    ],
+    [
+     "Core",
+     "NCCF-816496",
+     "All Devices view loaded slowly on large environments.",
+     "Several-minute load times from inefficient queries.",
+     "Query joins rewritten and caching added."
+    ],
+    [
+     "Core",
+     "NCCF-459946",
+     "Scheduled tasks recreated on licence change.",
+     "Tasks were deleted and recreated unnecessarily.",
+     "Only affected task records are modified."
+    ],
+    [
+     "Core",
+     "NCCF-275889",
+     "Large report exports timed out.",
+     "Exports timed out or failed on memory limits.",
+     "Pagination and streaming added."
+    ],
+    [
+     "Core",
+     "NCCF-284273",
+     "Frequent asset info updates caused system load.",
+     "The Update Asset Info job ran too often.",
+     "Change detection and throttling added."
+    ],
+    [
+     "Core",
+     "NCCF-228667",
+     "Custom dashboard widgets not saved.",
+     "Widgets disappeared after refresh or logout due to serialization errors.",
+     "Persistence logic corrected."
+    ]
+   ]
+  },
+  {
+   "group": "Security & Certificates",
+   "items": [
+    [
+     "Core",
+     "NCCF-649150",
+     "Password policy option not applying.",
+     "\"Do not allow username-based passwords\" wasn't enforced.",
+     "Password validation corrected."
+    ],
+    [
+     "Core",
+     "NCCF-571471",
+     "Outbound communication blocking not fully applied.",
+     "Outbound traffic continued after being disabled.",
+     "Logic updated to fully block it."
+    ],
+    [
+     "Core",
+     "NCCF-572685",
+     "Root certificate store created invalid entries.",
+     "Upgrades built the store with invalid records.",
+     "Build process cleaned up."
+    ],
+    [
+     "Core",
+     "NCCF-427410",
+     "Security and stability improvements with Jetty update.",
+     "Jetty 9.4.54 had known issues.",
+     "Upgraded to Jetty 9.4.56."
+    ],
+    [
+     "Core",
+     "NCCF-1042177",
+     "Azure SSO sessions expired prematurely.",
+     "Sessions ended within minutes, forcing repeated logins.",
+     "Token validation and refresh logic aligned with Azure."
+    ],
+    [
+     "Core",
+     "NCCF-873348",
+     "SSO authority URL truncated.",
+     "URLs over 120 characters were cut off.",
+     "Field length increased to 256 characters."
+    ],
+    [
+     "Core",
+     "NCCF-923779",
+     "Certificate upload failed when password contained \"%\".",
+     "Keystore uploads failed with special characters.",
+     "Password parsing and encoding improved."
+    ],
+    [
+     "Core",
+     "NCCF-919399, NCCF-910296",
+     "Agent install delayed by revocation check.",
+     "Online revocation lookups delayed or failed installs and upgrades.",
+     "Redundant CRL validation steps removed."
+    ]
+   ]
+  },
+  {
+   "group": "Monitoring & Data Accuracy",
+   "items": [
+    [
+     "Core",
+     "NCCF-542099",
+     "EDR status displayed incorrectly.",
+     "The UI showed \"No Data\" although API calls returned data.",
+     "Status reporting corrected."
+    ],
+    [
+     "Core",
+     "NCCF-789878",
+     "Linux agent crash during log monitoring.",
+     "A math error crashed the agent on some devices.",
+     "Error corrected."
+    ],
+    [
+     "Core",
+     "NCCF-930747",
+     "Negative memory usage on small systems.",
+     "Integer overflow on devices with 2 GB RAM or less.",
+     "Arithmetic corrected."
+    ],
+    [
+     "Core",
+     "NCCF-901377",
+     "FACT_SERVICE_AVAILABILITY_HOUR events repeated unnecessarily.",
+     "Events fired without a state change.",
+     "Events now fire only on genuine state transitions."
+    ],
+    [
+     "Core",
+     "NCCF-813057",
+     "Windows Server Azure Edition not recognized.",
+     "These systems showed as Unknown OS.",
+     "SKU 0x197 detection added."
+    ],
+    [
+     "Core",
+     "NCCF-796118",
+     "Duplicate network devices discovered.",
+     "Duplicates were created when MAC addresses couldn't be resolved.",
+     "LLDP-based MAC retrieval added."
+    ],
+    [
+     "Core",
+     "NCCF-259001",
+     "SNMP polling failed intermittently.",
+     "Socket timeouts stopped data reporting.",
+     "Retry handling and socket management improved."
+    ]
+   ]
+  },
+  {
+   "group": "Backup & Credentials",
+   "items": [
+    [
+     "Core",
+     "NCCF-789183",
+     "Backups failed when password contained special characters.",
+     "FTP passwords with \"%\" failed.",
+     "Special characters now supported."
+    ],
+    [
+     "Core",
+     "NCCF-709175",
+     "ESXi login failed if credentials contained a hyphen.",
+     "\"-\" in usernames or passwords caused failures.",
+     "Hyphens now supported."
+    ],
+    [
+     "MSAD",
+     "MSAD-5149",
+     "AM Agent crash on app domain unload.",
+     "The agent crashed on unload with unhandled exceptions.",
+     "Unload process stabilized."
+    ],
+    [
+     "MSAD",
+     "MSAD-5148",
+     "Misconfigured services due to AM Engine unload.",
+     "Unloading caused service misconfigurations.",
+     "Unload handling adjusted."
+    ],
+    [
+     "MSAD",
+     "MSAD-5252",
+     "AM Engine AppDomain unload causes service misconfiguration.",
+     "Services were left misconfigured.",
+     "Unload sequence updated to preserve configuration."
+    ]
+   ]
+  },
+  {
+   "group": "UI and Notifications",
+   "items": [
+    [
+     "Core",
+     "NCCF-217884",
+     "Email notifications showed garbled subject text.",
+     "Non-ASCII characters in alert subjects were unreadable.",
+     "UTF-8 header encoding implemented for outbound notification emails."
+    ]
+   ]
+  }
+ ]
+}

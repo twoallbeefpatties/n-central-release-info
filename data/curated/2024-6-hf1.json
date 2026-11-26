@@ -1,0 +1,39 @@
+{
+ "id": "2024-6-hf1",
+ "version": "2024.6 HF1",
+ "name": "N-central 2024.6 Hotfix 1",
+ "kind": "hotfix",
+ "status": "superseded",
+ "build": "2024.6.1.27",
+ "buildNote": "N-central (on-premises; hosted partners got these fixes in 2025.1)",
+ "date": "2025-02-05",
+ "dateNote": "Announced 05-Feb-2025 on status.n-able.com (the documentation page could not be fetched)",
+ "headline": "Autotask ticket throttling and a Take Control configuration decryption fix",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2024.6_HF1_Release_Notes.htm",
+ "supersededBy": "2024.6 HF2",
+ "security": [],
+ "notices": [],
+ "upgradePaths": [],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Escalated bug fixes",
+   "items": [
+    [
+     "Autotask",
+     "NCCF-258511",
+     "Prevents Autotask API failures from high-volume ticket generation.",
+     "Sending many tickets in one request caused the Autotask API to reject it.",
+     "Automatically reduces the number of tickets sent per request."
+    ],
+    [
+     "Take Control",
+     "NCCF-438692",
+     "Fixes decryption of Take Control configurations.",
+     "After an encryption change, agents could not decrypt older Take Control configurations and could not retrieve settings.",
+     "Reverted the recent encryption change."
+    ]
+   ]
+  }
+ ]
+}

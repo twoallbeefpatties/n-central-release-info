@@ -1,0 +1,276 @@
+{
+ "id": "2025-2-1",
+ "version": "2025.2.1",
+ "name": "N-central 2025.2.1",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2025.2.1.18",
+ "buildNote": "N-central",
+ "date": "2025-05-21",
+ "dateNote": "GA announced 21-May-2025 (status.n-able.com)",
+ "headline": "Halo PSA and Autotask REST previews, Windows Server 2025 support, CMMC groundwork, Asset Details overlay",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.2.1_Release_Notes.htm",
+ "supersededBy": "2025.3",
+ "security": [],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade to 2025.3.1 for a critical security fix",
+   "body": "The page strongly recommends upgrading to 2025.3.1, which includes a critical security fix for a vulnerability that could put the N-central environment at risk. No CVE identifier is given on this page."
+  },
+  {
+   "type": "info",
+   "title": "OS migration when upgrading from before 2025.1",
+   "body": "N-central 2025.1 replaced the underlying OS from CentOS to AlmaLinux. On-premises upgrades from a version earlier than 2025.1 perform a full operating system migration, take longer and have new system requirements; review them before upgrading."
+  },
+  {
+   "type": "info",
+   "title": "Upgrading from below 2024.6.0.19 uses the NAC console",
+   "body": "Upload the NSP upgrade file through the NAC web console (https://<server_address>/admin, port 10000). NAC does not support 2FA or SSO accounts, so use the Product Admin account."
+  },
+  {
+   "type": "known",
+   "title": "Scheduled backups may not run on fresh installs (NCCF-597226)",
+   "body": "Scheduled system backups may not run after fresh installs of 2025.1 or 2025.2. On-demand backups work and upgraded systems are unaffected. Contact support if affected."
+  },
+  {
+   "type": "known",
+   "title": "PSA endpoint URLs with underscores blocked",
+   "body": "PSA endpoint URLs containing underscores (e.g. api_example.psa.com) are blocked by UI validation only; backends and DNS do not enforce this."
+  },
+  {
+   "type": "known",
+   "title": "Remote control: incorrect saved path not refreshed (NCCF-506138)",
+   "body": "Web SSH, SSH and custom Windows remote-control options don't ask for an updated path when the saved path is wrong; they show a terminal error instead."
+  },
+  {
+   "type": "known",
+   "title": "Remote control from Mac or Linux clients (NCCF-414079)",
+   "body": "Web SSH, SSH and custom options don't work when launched from Mac or Linux clients."
+  },
+  {
+   "type": "known",
+   "title": "Upgrade disk-space checks",
+   "body": "Upgrade disk-space calculations depend on the last system backup including \"Include Historical Data\"; alternatively download and delete backups to free space. Upgrades may fail with \"Not enough space on the root (/) volume\"; see the linked support article."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Vulnerability enhancements (13 Jun 2025)",
+   "body": "Export up to 10,000 rows from All Vulnerabilities, All Detections and the new Assets at Risk view; jump from Vulnerability Management to device details; richer CVE context (descriptions, CVSS, risk levels, source links); macOS application vulnerability scanning via the native UFA inventory component; Assets at Risk view per CVE; fewer false positives on some Microsoft products caused by release channel settings."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that disrupted agent communication with N-central servers."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "Halo PSA Integration and Autotask REST API (Preview)",
+   "body": "Both are rolling out progressively to interested partners so adoption can be monitored and feedback gathered before a broader release.",
+   "bullets": []
+  },
+  {
+   "title": "Autotask SOAP and REST coexistence",
+   "body": "Partners can keep existing SOAP 1.6 configurations while gradually moving to the REST API. SOAP is being sunset, with no retirement date announced.",
+   "bullets": [
+    "Partners are invited to preview the REST API integration"
+   ]
+  },
+  {
+   "title": "Windows Server 2025 agent compatibility",
+   "body": "The latest Windows Agent update adds enhanced support for Windows Server 2025 assets.",
+   "bullets": []
+  },
+  {
+   "title": "CMMC mode enablement",
+   "body": "Foundational features toward CMMC-aligned operation.",
+   "bullets": [
+    "Struts library upgraded to 6.4",
+    "IDP token expiration enforced: users with expired identity provider tokens are logged out and must reauthenticate; admins may extend token lifespans if policy allows",
+    "Unlinking an SSO user shows a warning, invalidates the active session and requires local login"
+   ]
+  },
+  {
+   "title": "Asset Details overlay panel (Preview)",
+   "body": "Quick view of extended asset information, with an Assets view guide and webinar linked.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug Fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-626897",
+     "Improved probe task scheduling to reduce stale service states.",
+     "Services monitored by probes showed as stale under high load.",
+     "Enhanced the task scheduler to optimize how probes handle and prioritize tasks."
+    ],
+    [
+     "Core",
+     "NCCF-574527",
+     "Data File Manager (DFM) failure due to incorrect Azure disk path.",
+     "DFM stopped working after upgrade due to a wrong Azure disk path.",
+     "Updated path logic to match the current Azure storage structure."
+    ],
+    [
+     "Core",
+     "NCCF-546488",
+     "Performance boost during mass device deletion.",
+     "Deleting many devices caused lock contention on remote control properties.",
+     "Optimized backend handling to prevent database slowdowns."
+    ],
+    [
+     "Core",
+     "NCCF-546103",
+     "Stabilized feature flagging.",
+     "A missing customer creation timestamp caused the feature flag system to fail.",
+     "Added validation and a default fallback for missing timestamps."
+    ],
+    [
+     "Core",
+     "NCCF-542240",
+     "Upgrade failures on unsupported CPUs.",
+     "Upgrades failed silently on devices with unsupported CPUs.",
+     "Added CPU validation to block ineligible upgrades early."
+    ],
+    [
+     "Core",
+     "NCCF-538809",
+     "Faster device filtering.",
+     "The All Devices view loaded every server device, not just the selected Service Organization's.",
+     "Limited query scope to SO-visible devices."
+    ],
+    [
+     "Core",
+     "NCCF-538614",
+     "ConnectWise: customer mapping issues.",
+     "Customer data displayed incorrectly in the ConnectWise integration.",
+     "Refined data sync for accurate cross-system mapping."
+    ],
+    [
+     "Core",
+     "NCCF-535280",
+     "Corrected PSA ticket closure logic.",
+     "PSA tickets without a completion date were marked as deleted.",
+     "Fixed sync so open or undated tickets are not closed or removed."
+    ],
+    [
+     "Core",
+     "NCCF-515334",
+     "Incorrect time zone detection for CST devices.",
+     "Central Standard Time devices reported wrong local times.",
+     "Adjusted time zone recognition to regional standards."
+    ],
+    [
+     "Core",
+     "NCCF-509157",
+     "Direct Tools version string exception.",
+     "Unhandled exception on malformed version strings.",
+     "Added input validation to prevent crashes."
+    ],
+    [
+     "Core",
+     "NCCF-502392",
+     "Discovery JSON handling error.",
+     "System errors when changing discovery JSON configuration files.",
+     "Improved change detection and exception handling."
+    ],
+    [
+     "Core",
+     "NCCF-492760",
+     "Outdated SMS registration feature removed.",
+     "The feature relied on an outdated, non-functional service.",
+     "Deprecated the feature and removed legacy references."
+    ],
+    [
+     "Core",
+     "NCCF-469541",
+     "Mac agent version display error in Analytics.",
+     "Mac agent versions displayed incorrectly in Analytics.",
+     "Corrected version parsing logic."
+    ],
+    [
+     "Core",
+     "NCCF-462801",
+     "All Devices sorting incorrectly.",
+     "Serial numbers were not sorted correctly.",
+     "Adjusted sorting to true alphanumeric order."
+    ],
+    [
+     "Core",
+     "NCCF-461335",
+     "Backup display inconsistency.",
+     "Backup results differed between the UI and exported reports.",
+     "Standardized backup display across the UI and CSV/PDF exports."
+    ],
+    [
+     "Core",
+     "NCCF-440860",
+     "Security patch for Apache Struts.",
+     "File uploads in configuration tools were not processing as expected.",
+     "Upgraded to Apache Struts 6.4.0 and updated the upload mechanism."
+    ],
+    [
+     "Core",
+     "NCCF-424742",
+     "Probe cache timeout during upgrade.",
+     "Probes occasionally hung on delayed cache access during upgrades.",
+     "Added a reasonable timeout for probe cache operations."
+    ],
+    [
+     "Core",
+     "NCCF-421269",
+     "EDR device filter missing results.",
+     "Devices not configured for EDR were excluded from filtered views.",
+     "The filter now includes all devices, configured or not."
+    ],
+    [
+     "Core",
+     "NCCF-363817",
+     "Improved input validation for LAN device actions.",
+     "LAN device actions lacked proper input validation.",
+     "Added strict validation for all LAN device input fields."
+    ],
+    [
+     "Core",
+     "NCCF-309077",
+     "License server pull failure due to SSL.",
+     "An SSL provider issue stopped license server sync.",
+     "Replaced the problematic SSL provider."
+    ],
+    [
+     "Core",
+     "NCCF-271691",
+     "Incorrect export dates when SO Eventing enabled.",
+     "Exports showed wrong dates when SO Eventing was active.",
+     "Corrected date handling to match actual event timestamps."
+    ],
+    [
+     "Core",
+     "NCCF-130244",
+     "Duplicate message in agent removal dialog.",
+     "The confirmation message appeared twice when removing a local agent.",
+     "Removed the redundant message."
+    ],
+    [
+     "Managed Services for Apple Devices",
+     "MSAD-3254",
+     "DMA agent retry logic fixed.",
+     "DMA install commands were not retried on failure.",
+     "Install commands now retry until confirmed complete."
+    ],
+    [
+     "Ecoverse",
+     "FSN-11683",
+     "LDAP username field now valid.",
+     "LDAP users could not be edited due to unnecessary username validation.",
+     "Fixed validation rules to allow editing LDAP accounts."
+    ]
+   ]
+  }
+ ]
+}

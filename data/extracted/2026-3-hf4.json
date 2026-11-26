@@ -1,0 +1,32 @@
+{
+ "id": "2026-3-hf4",
+ "version": "2026.3 HF4",
+ "name": "N-central 2026.3 HF4",
+ "kind": "security",
+ "build": "2026.3.1.14",
+ "buildNote": "",
+ "date": "2026-09-05",
+ "dateNote": "Last updated 05-Sep-2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2026.3_HF4_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2026-86218",
+   "severity": "Not stated",
+   "title": "N-central 2026.3 Hotfix 4 – CVE-2026-86218",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86218"
+  }
+ ],
+ "notices": [],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1)",
+  "2026.3.1 (Hotfix 2)",
+  "2026.3.1 (Hotfix 3)"
+ ],
+ "features": [],
+ "fixes": []
+}

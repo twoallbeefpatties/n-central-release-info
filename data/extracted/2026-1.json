@@ -1,0 +1,386 @@
+{
+ "id": "2026-1",
+ "version": "2026.1",
+ "name": "N-central 2026.1",
+ "kind": "feature",
+ "build": "2026.1.0.527",
+ "buildNote": "N-central",
+ "date": "2026-07-31",
+ "dateNote": "Last updated 31-July-2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2026.1_Release_Notes.htm",
+ "security": [],
+ "notices": [],
+ "upgradePaths": [
+  "2025.4.0.16",
+  "2025.4.1.2"
+ ],
+ "features": [
+  {
+   "title": "N-central for CMMC Compliance: version available for on-premises deployments",
+   "body": "CMMC (Cybersecurity Maturity Model Certification) is a security framework developed by the U.S. Department of Defense (DoD) to safeguard Controlled Unclassified Information (CUI) and Federal Contract Information (FCI).",
+   "bullets": []
+  },
+  {
+   "title": "UI Refresh: Updated Layout and Navigation Experience",
+   "body": "This release introduces several improvements to N-central ’s interface as part of the ongoing UI refresh multi phased approach. These updates enhance usability, streamline navigation, and without functional changes.",
+   "bullets": [
+    "Action buttons remain hidden until at least one device is selected. Disabled buttons are no longer shown.",
+    "All buttons now appear in a single row instead of multiple rows. New left/right arrow controls allow you to scroll through the full button to set horizontally.",
+    "The Active Issues page will receive the same enhancement in an upcoming release."
+   ]
+  },
+  {
+   "title": "Authenticated In-Product Support Chat (N-Able Login)",
+   "body": "N-central now includes an authenticated support chat experience, replacing the previous unauthenticated chat flow. This enhancement ensures all support interactions initiated through the in-product chat button are securely tied to a verified N-Able Login SSO and N-AbleMe user.",
+   "bullets": [
+    "If the user is already signed in to N-Able Me, the system validates their session and sends them directly to the product chat experience.",
+    "If the user does not have an N-Able Me account, they are prompted to create one.",
+    "Creating an N-Able Me account initiates SSO user provisioning and sends a welcome email with instructions to complete the setup.",
+    "Once the user completes this setup and signs in, they can immediately access the in-product authenticated chat."
+   ]
+  },
+  {
+   "title": "NetPath End-of-Life (EOL)",
+   "body": "NetPath by SolarWinds is an on-premises, single-tenant solution that provides performance metrics and a visual hop-by-hop path for monitoring the traversal route of a URL over the internet and was delivered as part of the Orion Platform within the Network Performance Monitor (NPM) product.",
+   "bullets": [
+    "Existing customers who are already using NetPath or who are licensed for it will continue to have access and may keep using the feature without interruption. After upgrading, partners with active NetPath usage will retain the feature.",
+    "Customers who are not licensed for NetPath, or who have never used or configured it, will no longer see any NetPath options or references in the UI.",
+    "On brand-new N-central installations and for newly created Service Organizations (SOs), NetPath will not be available or displayed anywhere in the interface."
+   ]
+  },
+  {
+   "title": "New Script Repository and On-Demand Script Execution for N-central, Now in Public Preview!",
+   "body": "We’re excited to announce the public preview of our new scripting environment, delivered as part of the Script Hub experience, built on a modern infrastructure and designed to make it easier for technicians to create, manage, and run scripts across Windows, Mac and Linux devices.",
+   "bullets": [
+    "Script Repository : Create, upload, edit, and view PowerShell, PowerShell Core, Bash, Shell and Python scripts.",
+    "Run Script : Execute scripts on demand for individual Windows, macOS, and Linux devices directly from the Assets view.",
+    "View Task Output : Access execution status, timestamps, and downloadable task output from a dedicated Scripts tab in the Assets view."
+   ]
+  },
+  {
+   "title": "Agent Improvements (15th May 2026)",
+   "body": "Introduced the new /dms/services2/ServerMMS3 API endpoint for agent communication after agents are updated. This update strengthens communication security and reliability and lays the groundwork for future platform enhancements.",
+   "bullets": []
+  },
+  {
+   "title": "N-central Mac agent v1.14.5 (30th July 2026)",
+   "body": "Added support for the SNI extension during the TLS handshake, resolving an issue that prevented the N-central Mac agent from registering with servers behind TLS-terminating proxies, including Cloudflare.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Analytics",
+     "DW-682",
+     "Patch records with status Not Installed and marked as deleted were still appearing in reporting",
+     "An issue was identified in patch analytics where certain patch records with a status of “Not Installed” and marked as deleted were still appearing in reporting.",
+     "This warehouse fix improves the data quality of patch lifecycle by excluding the non-installable, deleted patches from Analytics. Note that this change may affect the counts etc."
+    ],
+    [
+     "Core",
+     "NCCF-1146711",
+     "Login & Authentication - OIDC Login Errors- Some users could not sign in with SSO",
+     "Certain login responses could not be read, causing sign-in failures.",
+     "Improved how N-central reads and processes SSO login tokens."
+    ],
+    [
+     "Core",
+     "NCCF-1094947",
+     "PSA Integration - ConnectWise Mapping - Creating a new device mapping in ConnectWise failed",
+     "Clicking “Create New” resulted in a 404 error.",
+     "Updated the connection path so new device mappings work again."
+    ],
+    [
+     "Core",
+     "NCCF-1076908",
+     "Agent Upgrade – DLL Issue -Agent upgrades failed on some devices",
+     "An outdated internal file caused upgrade failures.",
+     "Updated file references so agents upgrade successfully."
+    ],
+    [
+     "Core",
+     "NCCF-1049176",
+     "Monitoring – Custom Services - Custom services didn’t run when they should",
+     "Scheduled custom services either didn’t run or didn’t self-heal.",
+     "Updated scheduling so services run and correct themselves reliably."
+    ],
+    [
+     "Core",
+     "NCCF-1043379",
+     "LWT Integration – Timeout Problems- EDR/LWT connections timed out",
+     "API requests stopped responding due to short timeouts.",
+     "Added longer, configurable timeouts for more reliable communication."
+    ],
+    [
+     "Core",
+     "NCCF-1014460",
+     "PSA Integration – Tigerpaw Setup - Tigerpaw integration couldn’t be set up",
+     "Version checks were outdated, blocking setup.",
+     "Updated validation so Tigerpaw connections work correctly."
+    ],
+    [
+     "Core",
+     "NCCF-1003837",
+     "Device Management – Large Deletions- Deleting lots of devices at once caused system errors",
+     "Cleanup tasks failed when too many devices were deleted together.",
+     "Improved processing so mass deletions work smoothly."
+    ],
+    [
+     "Core",
+     "NCCF-1003629",
+     "User Provisioning – Incorrect Selection- Provisioning selected the wrong users",
+     "Selecting all users and then deselecting some still provisioned everyone.",
+     "Your final selections are now honored correctly."
+    ],
+    [
+     "Core",
+     "NCCF-988410",
+     "Backup Manager UI – Missing Version Info- Backup Manager info failed to load",
+     "Devices reporting empty version numbers caused the UI to break.",
+     "The UI now handles missing version data safely."
+    ],
+    [
+     "Core",
+     "NCCF-962079",
+     "Remote Control – Connection Handler Issue-Corrupted network packets caused RC failures",
+     "Damaged packets caused the Remote Control handler to stop working.",
+     "Improved validation so RC sessions handle bad packets safely."
+    ],
+    [
+     "Core",
+     "NCCF-957016",
+     "Performance – All Devices Page- All Devices took too long to load",
+     "Version lookups slowed the page down.",
+     "Optimized the lookup process for much faster loading."
+    ],
+    [
+     "Core",
+     "NCCF-932612",
+     "EDR Monitoring – Large Streams- Large EDR responses caused monitoring issues",
+     "Very large data streams exceeded internal limits.",
+     "Increased capacity and improved processing of large responses."
+    ],
+    [
+     "Core",
+     "NCCF-923864",
+     "User Management – Access Group Errors- Removing users from groups caused system errors",
+     "Permission updates failed during removal.",
+     "Fixed the update process so users can be removed cleanly."
+    ],
+    [
+     "Core",
+     "NCCF-879871",
+     "Permissions – Wrong Error Message- Permission issues showed as system errors",
+     "Access-denied actions looked like system failures.",
+     "Users now see accurate, clear permission messages."
+    ],
+    [
+     "Core",
+     "NCCF-881473",
+     "UI – Switching Customer/SO Levels- Switching between Customer and SO views didn’t refresh properly",
+     "The screen didn’t update fully for users with restricted access.",
+     "Updated refresh behavior to always load the correct view."
+    ],
+    [
+     "Core",
+     "NCCF-859660",
+     "Task Logs – Missing Expiration – Some old task logs never cleaned up",
+     "Logs without finish times were skipped during cleanup.",
+     "All applicable logs now expire correctly."
+    ],
+    [
+     "Core",
+     "NCCF-840762",
+     "Azure Deployments – Missing waagent- Azure installs were missing the required waagent package",
+     "The package wasn’t included in some deployments.",
+     "It is now installed properly in all Azure setups."
+    ],
+    [
+     "Core",
+     "NCCF-762243",
+     "UI – Character Display Issue- Scandinavian letters did not display correctly",
+     "Characters like å, ä, and ö appeared incorrectly.",
+     "Updated encoding so these characters show properly."
+    ],
+    [
+     "Core",
+     "NCCF-744241",
+     "EDR Integration – Uninstall Not Working-EDR stayed installed even after being disabled",
+     "The uninstall process didn’t trigger.",
+     "Updated workflow so EDR is removed when disabled."
+    ],
+    [
+     "Core",
+     "NCCF-746033",
+     "Notifications – Customer-Level Profiles-Notification profiles caused errors when saving",
+     "Customer-level notifications triggered system errors.",
+     "Validation logic updated so profiles can be saved correctly."
+    ],
+    [
+     "Core",
+     "NCCF-302846",
+     "Notifications – Wrong Scope-Customer-level notifications were applied to sites",
+     "Re-saving a profile pushed settings to site-level devices incorrectly.",
+     "Improved scoping so notifications stay at the correct level."
+    ],
+    [
+     "Core",
+     "NCCF-859523",
+     "Notifications – HTML in Subject Lines-Self-healing emails showed HTML code in the subject",
+     "The system didn’t strip HTML tags from subject text.",
+     "Cleaned formatting so subjects appear normally."
+    ],
+    [
+     "Core",
+     "NCCF-594320",
+     "API – Special Characters- ü, ä, ö were saved incorrectly through the API",
+     "Customer-create/update API calls corrupted certain characters.",
+     "Encoding updated so special characters can be saved properly."
+    ],
+    [
+     "Patch Management",
+     "PMCM-10788",
+     "Reboot Prompt Timing - Reboot countdown timer showed the wrong time",
+     "When postponing a reboot, the timer displayed the incorrect remaining time.",
+     "The timer now shows the correct countdown."
+    ],
+    [
+     "Core",
+     "NCCF-1441572",
+     "Operating System Detection : Windows NT 6.x Identified Incorrectly.",
+     "Certain Windows NT 6.x systems were incorrectly identified due to OS determination logic.",
+     "Updated OS detection logic to properly classify affected Windows systems."
+    ],
+    [
+     "Core",
+     "NCCF-1403787",
+     "Job Status : Browser Crash When Viewing Large Job Lists",
+     "The Job Status page could crash partner browsers when loading large result sets due to missing pagination.",
+     "Added pagination handling to improve stability and prevent browser crashes."
+    ],
+    [
+     "Core",
+     "NCCF-1260135",
+     "Halo PSA : Unable to Delete Ticket Recipients",
+     "Users were unable to delete Halo ticketing recipients.",
+     "Corrected recipient management logic to allow proper deletion."
+    ],
+    [
+     "Core",
+     "NCCF-1260099",
+     "Halo PSA : Tickets Not Closing When Service Returned to Normal",
+     "Halo tickets were not automatically closing when monitored services returned to a healthy state.",
+     "Corrected service state handling to ensure tickets close appropriately."
+    ],
+    [
+     "Core",
+     "NCCF-1255378",
+     "Halo PSA : Recipient Rename Not Updating First Name",
+     "Renaming a Halo ticket recipient did not update the first name field in the user table.",
+     "Ensured recipient updates correctly synchronize with underlying user records."
+    ],
+    [
+     "Core",
+     "NCCF-1094691",
+     "Submit Queue : TaskSemaphore Delays",
+     "Submit queue delays caused by long waits when acquiring the TaskSemaphore.",
+     "Improved concurrency handling to eliminate queue bottlenecks."
+    ],
+    [
+     "Core",
+     "NCCF-1090874",
+     "Agent Communication : CRL Site Blocked",
+     "Agent communication failed when the N-central certificate CRL site was blocked.",
+     "Improved certificate validation handling to prevent communication failures."
+    ],
+    [
+     "Core",
+     "NCCF-1090455",
+     "Halo PSA Integration : Unable to Create Assets",
+     "After updating to 2025.4.0.11, Halo PSA integration could not create assets in Halo.",
+     "Corrected asset creation logic within the integration workflow."
+    ],
+    [
+     "Core",
+     "NCCF-1080385",
+     "Remote Control : Maximum Connection Requests Reached",
+     "Users received errors indicating the maximum number of remote connections was reached.",
+     "Improved connection handling and resource management."
+    ],
+    [
+     "Core",
+     "NCCF-1042177",
+     "Azure SSO : Sessions Expiring After Upgrade",
+     "Azure SSO user sessions expired after five minutes following upgrade to Release 2025.4.",
+     "Corrected session management behavior post-upgrade."
+    ],
+    [
+     "Core",
+     "NCCF-1052703",
+     "REST API : Custom Organization Properties Error",
+     "Retrieving custom organization properties via REST API caused an error.",
+     "Improved deserialization handling in API responses."
+    ],
+    [
+     "Core",
+     "NCCF-1006162",
+     "Pre-Upgrade Checks : Incorrect Memory Warning",
+     "Servers running on Release 2025.4 reported insufficient memory during pre-upgrade checks incorrectly.",
+     "Corrected memory validation logic."
+    ],
+    [
+     "Core",
+     "NCCF-1001614",
+     "Web Remote Control : SSH Fails Under Load",
+     "Remote control over SSH failed during high load conditions.",
+     "Improved load handling for SSH sessions."
+    ],
+    [
+     "Core",
+     "NCCF-999546",
+     "XMPP Roster Loading",
+     "XMPP roster failed to load correctly in certain NCOD environments.",
+     "Resolved roster loading logic."
+    ],
+    [
+     "Core",
+     "NCCF-980339",
+     "Active Sessions Lock Contention",
+     "Index Keeper lock contention caused performance degradation.",
+     "Improved session locking logic."
+    ],
+    [
+     "Core",
+     "NCCF-826285",
+     "Asset Job Cleanup and Cache Locking Improvements",
+     "Updating asset information at task completion caused performance degradation.",
+     "Improved performance and reduced lock contention during asset job processing by cleaning up completed system jobs and optimizing locking behavior."
+    ],
+    [
+     "Core",
+     "NCCF-813057",
+     "OS Detection : Azure Edition Not Recognized",
+     "Windows Server 202x Datacenter Azure Edition was not detected as supported.",
+     "Updated OS recognition logic."
+    ],
+    [
+     "Core",
+     "NCCF-873999",
+     "Submit Queue : SSO Token Refresh Impact",
+     "Token refresh calls caused submit queue instability.",
+     "Improved token refresh handling to stabilize queue processing."
+    ],
+    [
+     "Patch Management",
+     "NCCF-1123978",
+     "Patch Management : Agents Not Downloading from Probe Cache",
+     "Agents failed to download patches from the N-able probe cache.",
+     "Corrected probe cache handling to ensure successful patch downloads."
+    ]
+   ]
+  }
+ ]
+}

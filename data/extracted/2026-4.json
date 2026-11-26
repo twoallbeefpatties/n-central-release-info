@@ -1,0 +1,569 @@
+{
+ "id": "2026-4",
+ "version": "2026.4",
+ "name": "N-central 2026.4",
+ "kind": "feature",
+ "build": "2026.4.0.27",
+ "buildNote": "N-central",
+ "date": "2026-10-02",
+ "dateNote": "Last updated 02-Oct-2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2026.4_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2026-86206",
+   "severity": "Not stated",
+   "title": "Includes fixes for CVE-2026-86206 , CVE-2026-86207 , and CVE-2026-86218 , previously released in N-central 2026.3 Hotfix 3 and Hotfix 4 .",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86206"
+  },
+  {
+   "cve": "CVE-2026-86207",
+   "severity": "Not stated",
+   "title": "Includes fixes for CVE-2026-86206 , CVE-2026-86207 , and CVE-2026-86218 , previously released in N-central 2026.3 Hotfix 3 and Hotfix 4 .",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86207"
+  },
+  {
+   "cve": "CVE-2026-86218",
+   "severity": "Not stated",
+   "title": "Includes fixes for CVE-2026-86206 , CVE-2026-86207 , and CVE-2026-86218 , previously released in N-central 2026.3 Hotfix 3 and Hotfix 4 .",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86218"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known issue: Inconsistent theme application",
+   "body": "Some N-central pages do not fully support theme and display mode settings. As a result, visual elements on these pages may not update correctly when you change themes or display modes."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1)",
+  "2026.3.1 (Hotfix 2)",
+  "2026.3.1 (Hotfix 3)",
+  "2026.3.1 (Hotfix 4)"
+ ],
+ "features": [
+  {
+   "title": "Dedicated Ecoverse Navigation and Modern Feature Discovery",
+   "body": "N-central now includes a dedicated Ecoverse section in the left navigation, providing a clear home for modern, cloud-powered capabilities and making them easier for customers and technicians to discover.",
+   "bullets": [
+    "Hosted N-central and on-premises N-central: Users required a valid N-able Login or N-able Login with Entra ID.",
+    "On-premises N-central: N-central 2025.2.0.1 or later with Analytics enabled to establish cloud connectivity.",
+    "Applicable feature flag enabled for the server.",
+    "Appropriate roles and permissions assigned to users."
+   ]
+  },
+  {
+   "title": "Native Dark Mode, Themes and Contrast Modes",
+   "body": "N-central now introduces a native personalization framework designed to improve comfort, usability, and inclusivity for every technician.",
+   "bullets": [
+    "Native Light and Dark Mode.",
+    "Five built-in themes: Default : Uses the original N-central appearance. Dark and light mode are not available. Modern Classic : The core N-central theme. Select this theme to enable dark or light mode. Coastal Sky : Clean and professional. Lavender Mist : Bold and modern. Jade Garden : Fresh and vibrant.",
+    "Contrast modes including: Contrast Optimized : Enhanced contrast. Red-Green Optimized : Improves red-green colour distinction. Blue-Gold Optimized : Improves blue-yellow colour distinction. Blue-Orange Optimized : Improves blue-orange colour distinction. Color Vision Optimized : Reduces reliance on colour alone. Readability Optimized : Improves text readability. Warm Light Optimized : Reduces blue light."
+   ]
+  },
+  {
+   "title": "Migrate N-able Integrated Backup (BUI) devices to Cove",
+   "body": "You can now migrate eligible N-able Integrated Backup (BUI) devices to Cove Data Protection without uninstalling the Backup Manager. Previously, disabling Integrated Backup removed the Backup Manager from the device, which required you to reinstall it before protecting the device with Cove.",
+   "bullets": [
+    "Migrate one or more eligible devices from the All Devices view.",
+    "Keep the Backup Manager installed during migration.",
+    "Remove the MSPBackup monitoring services automatically.",
+    "Enable the Cove Data Protection monitoring services automatically.",
+    "Prevent rules from reapplying N-able Integrated Backup to migrated devices.",
+    "Monitor backups for migrated devices through Cove Data Protection."
+   ]
+  },
+  {
+   "title": "Common Audit Log (CAL) (Preview)",
+   "body": "We are introducing the Common Audit Log (CAL) in N-central, providing a centralized and consistent audit experience across the platform, powered by Ecoverse permissions, it improves audit transparency, and provides unified audit experience across the N-able ecosystem.",
+   "bullets": [
+    "Centralized Audit Visibility",
+    "Role-Based Access Control (RBAC)"
+   ]
+  },
+  {
+   "title": "Automation Manager enhancements",
+   "body": "Automation Manager now supports PowerShell 7 through a new Run PowerShell 7 Script object, enabling automation policies to use a modern PowerShell runtime while maintaining compatibility with existing PowerShell 5.1 policies.",
+   "bullets": []
+  },
+  {
+   "title": "New N-central Mobile app available for N-central 2026.4",
+   "body": "The new N-central Mobile app is now available for iOS and Android. This release introduces a modern mobile experience focused on helping technicians quickly find devices and launch Take Control remote sessions from their mobile devices. This initial release focuses on Take Control functionality, with additional mobile capabilities planned for future updates. The app supports N-able Login, including MFA and Entra ID-based sign-in, and requires N-central 2026.4 or later. For more information and download links, see N-central Mobile: A New, Modern Mobile Experience .",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core Platform",
+   "items": [
+    [
+     "Core",
+     "NCCF-2078544",
+     "Improved server performance during security token verification.",
+     "Under heavy load, token verification could reduce server responsiveness.",
+     "Updated verification handling to prevent performance degradation."
+    ],
+    [
+     "Core",
+     "NCCF-2353153",
+     "Resolved monitoring tasks becoming stale when scheduled triggers are left paused.",
+     "Quartz-scheduled monitoring tasks whose trigger became stuck could silently stop scanning, causing services to be marked Stale.",
+     "Updated task trigger handling to prevent paused triggers from stalling service scans."
+    ],
+    [
+     "Core",
+     "NCCF-2307063",
+     "Resolved system errors caused by deadlocks when updating Service Templates with many device associations.",
+     "Updating a Custom Service within a Service Template deployed to thousands of devices could cause a database deadlock and system error.",
+     "Updated task ID processing order to prevent concurrent database lock conflicts during service template updates."
+    ],
+    [
+     "Core",
+     "NCCF-2249046",
+     "Resolved slow upgrades caused by AIDE integrity scanning large output file directories.",
+     "The AIDE integrity check during upgrades could take several hours when the scheduled task output directory contained millions of files.",
+     "Excluded high-change directories from AIDE scanning to prevent upgrade delays."
+    ],
+    [
+     "Core",
+     "NCCF-2140790",
+     "Corrected email validation that blocked upgrades for domains with long top-level domains.",
+     "N-central upgrade could fail if the notification email address used a top-level domain longer than four characters.",
+     "Updated email validation to support top-level domains of any valid length."
+    ],
+    [
+     "Core",
+     "NCCF-2101113",
+     "Resolved upgrade failure when invoked within one hour after a backup restore.",
+     "Starting an upgrade shortly after a backup restore could fail because a delayed cleanup script removed the upgrade repository.",
+     "Updated the backup restore process to prevent interference with active upgrade operations."
+    ],
+    [
+     "Core",
+     "NCCF-2114342",
+     "Resolved NullPointerException when running NCLI commands.",
+     "Running NCLI commands could fail with a NullPointerException after certain code updates were applied.",
+     "Corrected the SOAP binding initialization to prevent null class references."
+    ],
+    [
+     "Core",
+     "NCCF-1944862",
+     "Updated LaunchDarkly client dependency to address feature flag stability.",
+     "A connectivity issue with LaunchDarkly could cause all feature flags to be disabled, potentially breaking SSO login.",
+     "Updated the LaunchDarkly SDK to a supported version to improve connection resilience."
+    ],
+    [
+     "Core",
+     "NCCF-1936757",
+     "Corrected scheduled task removal when changing device licence mode.",
+     "Changing a device from Professional to Essential licence mode did not remove scheduled tasks from the device.",
+     "Updated the licence eligibility lookup to use the correct licence mode values."
+    ],
+    [
+     "Core",
+     "NCCF-1533434",
+     "Corrected time server configuration not being applied by chronyd.",
+     "Changing the time server in N-central did not update the active time source used by the system.",
+     "Updated chronyd configuration loading to use N-central's time server settings."
+    ],
+    [
+     "Core",
+     "NCCF-950596",
+     "Resolved Azure disk expansion failures when more than 24 data disks are attached.",
+     "Azure deployments with more than 24 data disks could fail during volume group creation.",
+     "Updated the disk expansion script to correctly handle device names beyond /dev/sdz."
+    ],
+    [
+     "Core",
+     "NCCF-2544553",
+     "Restored MFA reset and two-factor authentication controls for N-able Login users.",
+     "Previously restored controls were disabled, even though the reset request was confirmed to be handled by N-able Login.",
+     "Reverted the prior change and restored the MFA reset and two-factor authentication controls for N-able Login users."
+    ],
+    [
+     "Core",
+     "NCCF-2350907",
+     "Corrected DMA enrollment failures caused by invalid session handling.",
+     "DMA enrollment links could fail with an UnknownSessionException and prevent device enrolment.",
+     "Updated session handling for DMA enrollment to prevent the invalid session failure."
+    ],
+    [
+     "Core",
+     "NCCF-2249181",
+     "Resolved database locking caused by backend session cleanup.",
+     "Backend session cleanup could contribute to database locking and affect N-central responsiveness.",
+     "Updated backend session cleanup handling to reduce locking during session close operations."
+    ],
+    [
+     "Core",
+     "NCCF-2037707",
+     "Corrected customer save system errors on servers with large rule sets.",
+     "Saving a customer on servers with large rule sets could cause a system error.",
+     "Updated customer save handling to support large rule set processing."
+    ],
+    [
+     "Core",
+     "NCCF-1984750",
+     "Corrected database deadlocks during large notification changes.",
+     "Large notification configuration changes could cause database deadlocks.",
+     "Updated notification change handling to prevent database deadlocks during large updates."
+    ],
+    [
+     "Core",
+     "NCCF-1928272",
+     "Corrected VMware credential handling that caused system errors.",
+     "VMware user name handling could generate system errors in some environments.",
+     "Updated credential handling to prevent VMware user name related system errors."
+    ],
+    [
+     "Core",
+     "NCCF-1851006",
+     "Resolved Java crashes during NKO health checks of XMPP services.",
+     "NKO health checks of XMPP services could trigger a Java crash.",
+     "Updated XMPP health check handling to prevent the crash."
+    ],
+    [
+     "Core",
+     "NCCF-120948",
+     "Corrected registration token sorting by customer.",
+     "Sorting registration tokens by the Customer column could return zero results.",
+     "Updated the registration token sorting logic to return the expected results."
+    ],
+    [
+     "Core",
+     "NCCF-333957",
+     "Handle User Provisioning, Deprovisioning, and Reprovisioning Scenarios in N-able Login - Entra.",
+     "SSO user deprovisioning and reprovisioning was not handled automatically and needed backend intervention. This action is now automatically handled",
+     "Added handling for all SSO state changes"
+    ]
+   ]
+  },
+  {
+   "group": "Performance & Stability",
+   "items": [
+    [
+     "Core",
+     "NCCF-2334266",
+     "Reduced table contention in the DMS cache framework during asset discovery.",
+     "Read/write lock contention on the extended appliance configuration table could cause thread stalls during asset data processing.",
+     "Optimized cache locking to reduce contention and improve concurrent processing."
+    ],
+    [
+     "Core",
+     "NCCF-2326713",
+     "Improved submit queue handling for customers with very large device counts.",
+     "Customers with a disproportionately large number of services under one customer could overwhelm a single submit queue.",
+     "Updated submit queue thread assignment to better distribute processing load."
+    ],
+    [
+     "Core",
+     "NCCF-2524970",
+     "Improved Customer Mapping performance when saved filters are used.",
+     "Customer Mapping pages could load slowly when filter settings were not retained correctly.",
+     "Updated Customer Mapping filter handling to improve performance and preserve saved filter settings."
+    ],
+    [
+     "Core",
+     "NCCF-2599793",
+     "Reduced contention in device property processing.",
+     "Concurrent device property operations could increase database contention.",
+     "Updated repository handling to apply indexed criteria inside the DAO lock and move string comparison outside the lock."
+    ],
+    [
+     "Core",
+     "NCCF-2481637",
+     "Reduced database contention during asset job processing.",
+     "Asset job processing could experience increased write-lock contention during large delete operations.",
+     "Updated indexing and processing behaviour to reduce contention during asset job updates."
+    ],
+    [
+     "Core",
+     "NCCF-2451257",
+     "Improved scheduled task profile processing for large device counts.",
+     "Scheduled Task profiles targeting many devices could cause status operations to time out.",
+     "Updated activity result processing to use bulk queries and improve profile status loading."
+    ],
+    [
+     "Core",
+     "NCCF-2454390",
+     "Reduced unnecessary appliance configuration updates.",
+     "N-central could update isconfigrequired for appliance IDs that did not require configuration updates.",
+     "Updated appliance configuration handling to avoid unnecessary isconfigrequired updates."
+    ],
+    [
+     "Core",
+     "NCCF-2276577",
+     "Improved device loading performance by reducing TimeElapsedCounter processing delays.",
+     "Loading devices could spend extended time in TimeElapsedCounter processing.",
+     "Updated device loading handling to reduce the delay and improve page responsiveness."
+    ]
+   ]
+  },
+  {
+   "group": "Agents & Device Management",
+   "items": [
+    [
+     "Agent",
+     "NCCF-2249740",
+     "Prevented MMS service from resetting its configuration to incorrect default values.",
+     "The MMS service could overwrite its configuration with incorrect defaults after a crash or recovery event.",
+     "Updated the configuration recovery logic to use correct default values."
+    ],
+    [
+     "Agent",
+     "NCCF-2124781",
+     "Restored auto-detection of Veeam backup monitoring service templates.",
+     "Veeam 13+ backup monitoring service templates could not be detected and auto-onboarded because Veeam now uses PowerShell 7.",
+     "Updated asset scanning to support Veeam backup detection with PowerShell 7."
+    ],
+    [
+     "Agent",
+     "NCCF-1976766",
+     "Cleaned up and signed PowerShell scripts in the Windows Agent bin folder.",
+     "Unsigned and outdated PowerShell scripts in the agent installation folder could trigger security tool warnings.",
+     "Removed inactive scripts and signed active scripts to align with security expectations."
+    ],
+    [
+     "Agent",
+     "NCCF-1863538",
+     "Resolved probe crashes caused by concurrent SNMP operations.",
+     "The probe service could crash with a NullReferenceException when multiple SNMP tasks ran simultaneously.",
+     "Updated SNMP manager handling to prevent concurrent access conflicts."
+    ],
+    [
+     "Agent",
+     "NCCF-1842962",
+     "Corrected SNMPv3 handling of per-OID response exceptions.",
+     "SNMPv3 monitoring could incorrectly report Error 102 when individual OIDs returned noSuchInstance or noSuchObject responses.",
+     "Updated SNMP response validation to treat per-OID exceptions as expected responses rather than fatal errors."
+    ],
+    [
+     "Agent",
+     "NCCF-879370",
+     "Improved performance of Windows service monitoring to prevent services from going stale.",
+     "WMI-based service monitoring calls could stall, causing agent-based monitoring services to become stale periodically.",
+     "Updated Windows service monitoring to use Service Control Manager directly for faster, more reliable results."
+    ],
+    [
+     "Agent",
+     "NCCF-4524",
+     "Removed unused BitsAdmin.exe from the Windows Agent and Probe.",
+     "The Windows Agent and Probe packages included BitsAdmin.exe, a legacy component originally used for remote control support. This component was no longer in use, and AV Defender scan exclusions for the file were still configured despite it not being required.",
+     "Removed BitsAdmin.exe and its associated code from the Windows Agent and Probe installer packages. Removed AV Defender scan exclusions for the file. On upgraded devices, the residual BitsAdmin.exe file in the bin directory is automatically cleaned up on the first agent or probe service restart after the update."
+    ]
+   ]
+  },
+  {
+   "group": "Notifications & Alerting",
+   "items": [
+    [
+     "Core",
+     "NCCF-1954771",
+     "Resolved intermittent failure of scheduled task email notifications.",
+     "Scheduled task completion email notifications could intermittently fail to generate on certain days.",
+     "Updated notification creation handling to ensure email notifications are reliably generated after task completion."
+    ],
+    [
+     "Custom PSA",
+     "NCCF-2259806",
+     "Corrected Custom PSA Return to Normal email subjects.",
+     "Custom PSA Return to Normal email subjects ignored the notification template and used a hardcoded empty string.",
+     "Updated Custom PSA email subject handling to use the configured notification template."
+    ]
+   ]
+  },
+  {
+   "group": "PSA & Integrations",
+   "items": [
+    [
+     "Custom PSA",
+     "NCCF-2228912",
+     "Prevented PSA tickets from being incorrectly closed when services are in Warning state.",
+     "The nightly maintenance job could close PSA tickets when a service transitioned to Warning state, leading to duplicate tickets on subsequent failures.",
+     "Updated maintenance job logic to only close tickets when the associated service has returned to Normal state."
+    ],
+    [
+     "Halo PSA",
+     "NCCF-2389150",
+     "Corrected Halo PSA errors when using device-only access groups.",
+     "Device-only access groups could generate system errors in Halo PSA integrations.",
+     "Updated access validation logic to prevent integration failures."
+    ],
+    [
+     "PSA & Integrations",
+     "NCCF-2389348",
+     "Resolved PSA tickets remaining open after services return to Normal status from downtime.",
+     "Return-to-Normal notifications were not sent when services recovered directly from downtime, leaving linked PSA tickets open.",
+     "Corrected recovery processing so Return-to-Normal notifications are sent and linked PSA tickets close automatically."
+    ]
+   ]
+  },
+  {
+   "group": "Backups",
+   "items": [
+    [
+     "Core",
+     "NCCF-2065449",
+     "Corrected FTP backup process not deleting previous backups in subdirectories.",
+     "The backup process could fail to delete previous backup files on FTP servers when a target directory was configured.",
+     "Updated FTP delete operations to include the correct directory path."
+    ]
+   ]
+  },
+  {
+   "group": "Reporting",
+   "items": [
+    [
+     "Core",
+     "NCCF-2414793",
+     "Resolved duplicate exports occurring from N-central to Report Manager.",
+     "N-central could trigger multiple duplicate export operations to Report Manager.",
+     "Updated export processing to prevent duplicate exports from being initiated."
+    ],
+    [
+     "Core",
+     "NCCF-2383561",
+     "Corrected discrepancies in Availability Report averages.",
+     "Availability reports could display inconsistent average values.",
+     "Updated report calculation logic to provide consistent availability metrics."
+    ]
+   ]
+  },
+  {
+   "group": "User Interface & Configuration",
+   "items": [
+    [
+     "Core",
+     "NCCF-2126944",
+     "Corrected filter transfer operations that removed saved filter parameters.",
+     "Transferring filters to another user could delete the filter parameters.",
+     "Updated filter transfer handling to preserve filter parameters during ownership changes."
+    ],
+    [
+     "Core",
+     "NCCF-2291678",
+     "Corrected schedule sorting behaviour.",
+     "Sorting on schedule values could return incorrect or unexpected results.",
+     "Updated schedule sorting logic to return consistent results."
+    ],
+    [
+     "Core",
+     "NCCF-2419603",
+     "Corrected style variable inheritance in Branding.",
+     "Inherited branding style values did not display the expected default value after custom values were cleared.",
+     "Updated branding style inheritance handling to apply the inherited value correctly."
+    ]
+   ]
+  },
+  {
+   "group": "Platform Support",
+   "items": [
+    [
+     "Core",
+     "NCCF-2063352",
+     "Added support for Windows Server 2019 Essentials.",
+     "Windows Server 2019 Essentials was not fully supported by the platform.",
+     "Updated platform support validation and deployment handling."
+    ],
+    [
+     "Core",
+     "NCCF-2799332",
+     "Fixed Live Agent Chat link",
+     "Live Agent Chat link is unavailable",
+     "Pointed Live Agent Chat link to new platform"
+    ],
+    [
+     "Core",
+     "NCCF-2797395",
+     "Scrolling in non-classic theme is slow",
+     "In non-classic themes mode the scrolling is slow and consumes CPU",
+     "Updated icon generation logic to be much faster"
+    ],
+    [
+     "Core",
+     "NCCF-2728850, NCCF-2781187, NCCF-2737538, NCCF-2748653, NCCF-2747046, NCCF-2710991, NCCF-2728050, NCCF-1616167, NCCF-2704230, NCCF-2222621, NCCF-2702002, NCCF-2663338",
+     "Several non-classic theme mode UI fixes",
+     "In non-classic themes mode some UI rendering issues in various pages were incorrect.",
+     "Updated UI to address UI rendering issues"
+    ],
+    [
+     "Core",
+     "NCCF-2777709",
+     "Fixed notification associations tab not showing data",
+     "Associations tab for notifications was missing content",
+     "Fixed logic to fetch the data from the notifications table."
+    ],
+    [
+     "Core",
+     "NCCF-2654929",
+     "Fixed upgrade being prevented from 2026.3.1.7 with Veeam services.",
+     "Upgrades to 2026.4 from 2026.3.1.7 were failing due to service template duplication in some cases",
+     "Added logic to prevent duplication. Upgrade issue should be addressed."
+    ],
+    [
+     "Core",
+     "NCCF-2396710",
+     "Veeam failed job service templates threshold values fixed",
+     "Veeam job service templates were not showing threshold values.",
+     "Added labels for the new thresholds so they appear"
+    ],
+    [
+     "",
+     "NCCF-2397059",
+     "Device classes cannot be edited when name as forward slash",
+     "When device name has forward slash, the device class cannot be edited",
+     "Improved handling forward slash in device class actions"
+    ],
+    [
+     "Core",
+     "NCCF-2330047",
+     "Interface Health service taskident not updating upon discovered changes",
+     "When interface index numbers change on routers, the monitoring services are not updating even though the service details reflect the new interface name and alias.",
+     "Fixed handling taskindent for routers"
+    ],
+    [
+     "Core",
+     "NCCF-2675111",
+     "Fix for not being able to upgrade to new version due to timezone handling",
+     "For N-centrals in APAC timezones, the Manage Version screen was not allowing to upload NSP upgrade files",
+     "Fix rendering of upgrade page to accommodate APAC timezones."
+    ],
+    [
+     "Core",
+     "NCCF-2423330",
+     "Addressed issue with orphaned DB threads that would result in high number of submit queue threads",
+     "Core DB logic improvement to better handle DB threads is needed to prevent high submit queue numbers",
+     "Improved DB thread handling to address corner cases on DB resource contention"
+    ],
+    [
+     "Core",
+     "NCCF-2509099",
+     "Domain Controller TTL logic resulting in multiple password resets",
+     "If a large number of domain managed passwords are requested to be updated at the same time, if the application of the password reset prolongs beyond an hour, all passwords would be reset again",
+     "Calculation of the TTL for the password reset has been corrected to not result in reapplication of password resets when a longer time is needed for the action to be performed."
+    ],
+    [
+     "Core",
+     "NCCF-2524970",
+     "Customer Loading Slowly Because the Customer Mapping Filter is Not Saved",
+     "When Connectwise customer mapping is in place, customer view loads slowly and times out.",
+     "Push the reloading of the customer mapping to an asynchronous thread to let the UI render faster"
+    ],
+    [
+     "Core",
+     "NCCF-1928272",
+     "More System Errors with VMware User Name Problems",
+     "System Errors with VMware discovery when username has too many dots .",
+     "Add support for usernames with multi domain parts ."
+    ]
+   ]
+  }
+ ]
+}

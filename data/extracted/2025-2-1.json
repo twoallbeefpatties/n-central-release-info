@@ -1,0 +1,202 @@
+{
+ "id": "2025-2-1",
+ "version": "2025.2.1",
+ "name": "N-central 2025.2.1",
+ "kind": "feature",
+ "build": "2025.2.1.18",
+ "buildNote": "",
+ "date": "2025-10-17",
+ "dateNote": "Page lastModified 2025-10-17",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2025.2.1_Release_Notes.htm",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known Issues",
+   "body": ""
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "Post GA releases",
+   "body": "Here's a breakdown of our new features and updates released since the GA version of N-central.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-626897",
+     "Improved Probe Task Scheduling to Reduce Stale Service States",
+     "Several services monitored by probes were displaying as stale, particularly in high-load environments. This was indicated by missing or blank \"Last Scan Time\" values. The root cause was the probe's limited task scheduling capacity, which struggled to manage a large number of simultaneous tasks efficiently.",
+     "An enhanced task scheduler was introduced to optimize how the probe handles and prioritizes tasks."
+    ],
+    [
+     "Core",
+     "NCCF-574527",
+     "Data File Manager (DFM) Failure Due to Incorrect Azure Disk Path",
+     "The Data File Manager (DFM) stopped working after an upgrade due to an incorrect Azure disk path.",
+     "Updated the path logic to align with the latest Azure storage structure."
+    ],
+    [
+     "Core",
+     "NCCF-546488",
+     "Performance Boost During Mass Device Deletion",
+     "Deleting many devices caused lock contention on remote control properties.",
+     "Optimized backend handling to prevent database slowdowns when deleting large volumes of devices."
+    ],
+    [
+     "Core",
+     "NCCF-546103",
+     "Stabilized Feature Flagging",
+     "Missing customer creation timestamp caused flag system to fail.",
+     "Added validation and default fallback for missing creation times."
+    ],
+    [
+     "Core",
+     "NCCF-542240",
+     "Upgrade Failures on Unsupported CPUs",
+     "Upgrades failed silently on devices with unsupported CPUs.",
+     "Implemented CPU validation checks to block ineligible upgrades early."
+    ],
+    [
+     "Core",
+     "NCCF-538809",
+     "Faster Device Filtering",
+     "All Devices view loaded every device on the server instead of only those under the selected Service Organization.",
+     "Corrected scope to limit query to SO-visible devices only."
+    ],
+    [
+     "Core",
+     "NCCF-538614",
+     "ConnectWise: Customer mappings issues",
+     "Customer data was displayed incorrectly in ConnectWise integration.",
+     "Refined the data sync to ensure accurate mapping across systems."
+    ],
+    [
+     "Core",
+     "NCCF-535280",
+     "Correct PSA Ticket Closure Logic",
+     "PSA tickets without a completion date were being marked as deleted.",
+     "Fixed PSA sync to prevent incorrectly closing or removing tickets that were still open or lacked completion dates."
+    ],
+    [
+     "Core",
+     "NCCF-515334",
+     "Incorrect Time Zone Detection for CST devices",
+     "Devices in Central Standard Time reported incorrect local times.",
+     "Adjusted the time zone recognition logic to align with regional standards."
+    ],
+    [
+     "Core",
+     "NCCF-509157",
+     "Direct Tools Version String Exception",
+     "An unhandled exception occurred when version strings were malformed in the Direct Tools Application.",
+     "Added input validation to prevent crashes caused by invalid version strings."
+    ],
+    [
+     "Core",
+     "NCCF-502392",
+     "Discovery JSON handling error",
+     "System errors occurred when making changes to discovery. Json configuration files.",
+     "Improved change detection and exception handling to prevent configuration issues."
+    ],
+    [
+     "Core",
+     "NCCF-492760",
+     "Outdated SMS Registration Feature Removed",
+     "The SMS registration feature was linked to an outdated and non-functional service.",
+     "Deprecated the broken feature and removed legacy service references."
+    ],
+    [
+     "Core",
+     "NCCF-469541",
+     "Mac Agent Version Display Error in Analytics",
+     "Mac agent versions were incorrectly displayed in the Analytics dashboard.",
+     "Corrected version parsing logic to ensure accurate reporting."
+    ],
+    [
+     "Core",
+     "NCCF-462801",
+     "All Devices Sorting Incorrectly",
+     "Serial numbers were not sorted correctly in the All-Devices view.",
+     "Adjusted sorting logic to ensure accurate alphanumeric order."
+    ],
+    [
+     "Core",
+     "NCCF-461335",
+     "Backup Display Inconsistency",
+     "Backup results were displayed differently in the UI versus exported reports.",
+     "Standardized the backup display between the UI and exports (CSV/PDF)."
+    ],
+    [
+     "Core",
+     "NCCF-440860",
+     "Security Patch for Apache Struts",
+     "File uploads in the platform’s configuration tools were not processing as expected in some environments.",
+     "Upgraded to Apache Struts 6.4.0 and updated upload mechanism."
+    ],
+    [
+     "Core",
+     "NCCF-424742",
+     "Probe Cache Timeout During Upgrade",
+     "During upgrades, probes occasionally hung due to delayed cache access.",
+     "Implemented a reasonable timeout for probe cache operations."
+    ],
+    [
+     "Core",
+     "NCCF-421269",
+     "EDR Device Filter Missing Results",
+     "Devices not configured for EDR were excluded from filtered views.",
+     "Updated filtering logic to include all devices, even if not yet configured."
+    ],
+    [
+     "Core",
+     "NCCF-363817",
+     "Improved Input Validation for LAN Device Actions",
+     "LAN device actions lacked proper input validation, increasing error risk.",
+     "Added strict validation checks for all LAN device input fields."
+    ],
+    [
+     "Core",
+     "NCCF-309077",
+     "License Server Pull Failure Due to SSL",
+     "An SSL provider issue prevented the license server from syncing properly.",
+     "Replaced the problematic provider to restore license communication."
+    ],
+    [
+     "Core",
+     "NCCF-271691",
+     "Incorrect Export Dates When SO Eventing Enabled",
+     "Exported files showed incorrect dates when Service Organization Eventing was active.",
+     "Corrected date handling to reflect the actual event timestamps."
+    ],
+    [
+     "Core",
+     "NCCF-130244",
+     "Duplicate Message in Agent Removal Dialog",
+     "A confirmation message appeared twice when removing a local agent.",
+     "Removed the redundant message to streamline the UI interaction."
+    ],
+    [
+     "Managed Services for Apple Devices",
+     "MSAD-3254",
+     "DMA Agent Retry Logic Fixed",
+     "DMA Agent install commands weren't retried on failure.",
+     "Ensured DMA installation commands retry properly until they are confirmed as completed."
+    ],
+    [
+     "Ecoverse",
+     "FSN-11683",
+     "LDAP Username Field Now Valid",
+     "LDAP users were not allowed to be edited due to unnecessary username validation.",
+     "Fixed validation rules to allow editing LDAP user accounts without triggering incorrect username errors."
+    ]
+   ]
+  }
+ ]
+}

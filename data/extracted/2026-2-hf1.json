@@ -1,0 +1,848 @@
+{
+ "id": "2026-2-hf1",
+ "version": "2026.2 HF1",
+ "name": "N-central 2026.2 HF1",
+ "kind": "security",
+ "build": "2026.2.0.17",
+ "buildNote": "",
+ "date": "2026-07-30",
+ "dateNote": "Last updated 30-July-2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2026.2_HF1_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2026-2760",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2026-2760",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-2760"
+  }
+ ],
+ "notices": [],
+ "upgradePaths": [
+  "2025.4.0.16",
+  "2025.4.1.2",
+  "2026.1.0.518",
+  "2026.1.0.527"
+ ],
+ "features": [
+  {
+   "title": "AI Management & N-zo (Preview)",
+   "body": "We are introducing AI Management in N-central , giving administrators full control over access to N-zo AI capabilities within Ecoverse. N-zo is our AI assistant that provides contextual guidance and answers using natural language.",
+   "bullets": [
+    "Default Administrators can enable AI, manage users, and control settings.",
+    "Default Technicians can access and use N-zo based on assigned permissions.",
+    "Users without access will not see AI features in the UI."
+   ]
+  },
+  {
+   "title": "MCP Servers: Extending AI Workflows Beyond the Product",
+   "body": "In addition to N‑zo, N-able also offers MCP (Model Context Protocol) Servers , which enable external AI tools, such as Copilot, Claude, or ChatGPT, to securely interact with live N-central data.",
+   "bullets": []
+  },
+  {
+   "title": "Enhanced Device Filtering with Nested AND Conditions",
+   "body": "We’ve introduced a major improvement to device filtering in N-central by enhancing how AND conditions are evaluated. Many partners have reported inaccurate filtering results when using AND conditions across properties tied to the same entity (such as applications or services).",
+   "bullets": [
+    "Filtering for Microsoft Office AND version 16.0 could return devices where Microsoft Office exists, but version 16.0 belongs to a different application.",
+    "Filtering for Firefox AND version 1.2.3.4 could return devices where Firefox is installed, but the version condition is satisfied by another application."
+   ]
+  },
+  {
+   "title": "Enhanced SSO Security with Back-Channel Logout",
+   "body": "We’ve enhanced our Authentication Services within the N-able SSO infrastructure by introducing Back-Channel Logout, a new capability designed to strengthen session security and provide more consistent logout behavior across connected applications.",
+   "bullets": []
+  },
+  {
+   "title": "Help Desk Manager End-of-Life (EOL)",
+   "body": "Help Desk Manager, N-central’s legacy ticketing capability, has reached End of Life and is being phased out as part of our ongoing platform modernization efforts.",
+   "bullets": [
+    "Help Desk Manager will no longer be available to new customers or environments where it was not previously enabled.",
+    "Existing customers who are currently using or licensed for Help Desk Manager will continue to have access during the transition period.",
+    "Help Desk Manager UI elements will be removed for customers without access.",
+    "Partners are encouraged to transition to supported PSA integrations such as Halo PSA, ConnectWise, or Autotask for ongoing ticketing needs."
+   ]
+  },
+  {
+   "title": "New REST APIs for Agent Deployment & Organization Limits Management",
+   "body": "We’ve introduced new REST API capabilities in N-central to improve automation, streamline agent deployment, and enable programmatic management of organization limits.",
+   "bullets": [
+    "Generate agent installers for: Service Organization. Customer. Site.",
+    "Supports unauthenticated download links, enabling seamless integration with external tools and deployment workflows.",
+    "Ideal for automated provisioning, scripting, and large-scale deployments."
+   ]
+  },
+  {
+   "title": "API service logging enhancements",
+   "body": "Problem",
+   "bullets": [
+    "Limited visibility into API usage.",
+    "No clear trace of who is calling APIs or from where.",
+    "Slower debugging and reduced auditability."
+   ]
+  },
+  {
+   "title": "Default monitoring for Adlumin on Windows devices",
+   "body": "N-central now includes built-in, out-of-the-box monitoring for the Adlumin security platform through a new service and default template, available in the service repository:",
+   "bullets": [
+    "Monitoring service: Adlumin Status",
+    "Default service template: Adlumin Monitoring"
+   ]
+  },
+  {
+   "title": "Agent Improvements (15th May 2026)",
+   "body": "Introduced the new /dms/services2/ServerMMS3 API endpoint for agent communication after agents are updated. This update strengthens communication security and reliability and lays the groundwork for future platform enhancements.",
+   "bullets": []
+  },
+  {
+   "title": "N-central Mac agent v1.14.5 (30th July 2026)",
+   "body": "Added support for the SNI extension during the TLS handshake, resolving an issue that prevented the N-central Mac agent from registering with servers behind TLS-terminating proxies, including Cloudflare.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core Platform",
+   "items": [
+    [
+     "Core",
+     "NCCF-1634941",
+     "Improved remote control connectivity reliability.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Restored a stable SSH tunnel validation process and ensured correct HTTP fallback when SSH connections are unavailable.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1441572",
+     "Improved Windows OS detection accuracy.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Corrected the OS detection logic so affected Windows versions are identified correctly.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1216350",
+     "Improved device history reliability.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated device history processing to ensure records are created and retained properly.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1048144",
+     "Improved stability when opening Agent Settings.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Corrected underlying handling to prevent the error and allow Agent Settings to open reliably.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1001737",
+     "Improved propagation of custom device property changes.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated configuration handling to ensure custom property changes are pushed to agents as expected.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1001645",
+     "Improved reliability of threat routing and processing.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Improved routing timing to ensure threat checks are processed reliably.",
+   "items": [
+    [
+     "Core",
+     "NCCF-622091",
+     "Improved service availability calculations across daylight saving changes.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Corrected time handling to ensure accurate availability reporting.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1767348",
+     "Corrected role visibility when NAC integration is disabled.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated role handling so System Settings remains visible when NAC integration is disabled.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1302767",
+     "Resolved missing audit log entries for Remote Control Command Prompt sessions.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated audit logging to correctly capture and export Command Prompt session start events initiated through Remote Control.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1433638",
+     "Resolved an issue where custom server performance settings were reset during upgrades.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated the upgrade process to preserve custom thread limit settings, eliminating the need to reapply them after upgrading.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1620486",
+     "Resolved a Windows UAC hang on devices managed by the N-central agent.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated the Windows agent to resolve the internal conflict causing UAC operations to hang, ensuring UAC prompts complete successfully.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1724321",
+     "Resolved Physical Drive (HP) service mapping changes not applying after upgrade.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix : Updated the Physical Drive (HP) service XML version so that revised drive status mappings are correctly applied on upgrade.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1608235",
+     "Resolved an issue where Remote Control sessions unexpectedly went offline.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Resolved an internal session management issue to ensure Remote Control remains available and status icons reflect the correct state.",
+   "items": [
+    [
+     "Core",
+     "NCCF-88115",
+     "Submit Queue Thread Assignment Improvements.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: By spreading the payloads across different threads we are able to utilize Java threads efficiently to process more payloads and speed up the submission.",
+   "items": [
+    [
+     "Core",
+     "NCCF-2028662",
+     "Resolved an issue that could trigger a “6000 Invalid state/status combination” error during task processing.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Automation & Task Execution",
+   "items": [
+    [
+     "Core",
+     "NCCF-1533752",
+     "Improved reporting for automation task execution.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated reporting logic to correctly display the user identity executing the task.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1504077",
+     "Improved PowerShell detection accuracy.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated detection logic to prioritize valid registry entries and correctly detect installed versions.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1373077",
+     "Improved automation task cleanup.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Agents & Device Management",
+   "items": [
+    [
+     "Core",
+     "NCCF-1522323",
+     "Improved Linux agent upgrade compatibility.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated the upgrade process to retain required modules and maintain monitoring functionality.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1380645",
+     "Added DDR5 memory monitoring support.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Added support for DDR5 memory detection and monitoring.",
+   "items": [
+    [
+     "Core",
+     "NCCF-862919",
+     "Improved asset data updates for video controllers.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated asset data processing logic so valid updates are stored correctly.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1255333",
+     "Resolved a maintenance thread hang during Apple Business Manager device retrieval.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated the Apple Business Manager device retrieval process to prevent thread blocking without requiring a server restart.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1983444",
+     "Server reactivation on 2026.2 could result in credentials not updating as expected.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Reactivation handling was corrected to ensure credential updates are reliably applied.",
+   "items": [
+    [
+     "Core",
+     "PMCM-10116",
+     "Improved scheduling behavior for delayed agent installations.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "UI & User Experience",
+   "items": [
+    [
+     "Core",
+     "NCCF-1495918",
+     "Improved scheduled task creation experience.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Corrected UI logic so scheduled task fields remain editable without requiring a page refresh.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1403787",
+     "Improved Job Status page stability.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Implemented pagination to limit records loaded at once and improve performance.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1251372",
+     "Improved login session stability.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated login session initialization to ensure user profile data loads correctly.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1411065",
+     "Corrected the Take Control icon status for accounts with limited role permissions.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Patch",
+   "items": [
+    [
+     "Core",
+     "PMCM-11186",
+     "Patch Monitor V2 - \"An item with the same key has already been added.\"",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated logic to merge duplicate patches, prevent duplicate GUIDs, and improve matching.",
+   "items": [
+    [
+     "Core",
+     "PMCM-11306",
+     "Improved accuracy of patch install status reporting.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Refined matching logic to ensure install status is reported correctly.",
+   "items": [
+    [
+     "Core",
+     "PMCM-11359",
+     "Improved patch detection consistency across GUID changes.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Backups",
+   "items": [
+    [
+     "Core",
+     "NCCF-1300319",
+     "Restored SSL FTP backup support.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Restored support for SSL FTP configuration settings in the backup process so SSL-based transfers work as expected after upgrading to 2025.4 or later.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1702570",
+     "Resolved active exports not being detected during backup operations.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Discovery & Asset Collection",
+   "items": [
+    [
+     "Core",
+     "NCCF-1388715",
+     "Improved credential validation for discovery jobs.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Added validation checks to prevent invalid usernames and provide clear error messaging.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1222713",
+     "Improved asset discovery performance.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Removed outdated TeamViewer update logic to reduce database locking.",
+   "items": [
+    [
+     "Core",
+     "NCCF-826285",
+     "Improved asset job processing efficiency.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "PSA & Integrations",
+   "items": [
+    [
+     "Core",
+     "NCCF-1634249",
+     "Improved ConnectWise PSA customer mapping.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated mapping refresh logic to prevent validation errors.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1511047",
+     "Improved PSA export queue stability.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Improved queue handling logic to prevent locking and maintain queue processing.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1371235",
+     "Improved Halo PSA discovery notification handling.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated notification processing to safely handle recipients without device IDs.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1260135",
+     "Improved Halo PSA ticket recipient management.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Corrected permission and session validation handling.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1260099",
+     "Improved Halo PSA ticket closure handling.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated ticket cleanup logic to correctly process return-to-normal events.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1255378",
+     "Improved Halo PSA recipient name synchronization.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated synchronization logic so renamed recipients update consistently.",
+   "items": [
+    [
+     "Core",
+     "NCCF-975716",
+     "Improved Autotask API endpoint handling.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated integration logic to use the correct API zone endpoint.",
+   "items": [
+    [
+     "Core",
+     "NCCF-265726",
+     "Corrected PSA export behavior when devices are deleted.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated export logic to ensure only the correct profile processes deletion events.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1473706",
+     "Resolved the HaloPSA \"Do not reopen\" setting not being applied on recurring issues.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix : Updated the HaloPSA integration to correctly apply the Do not reopen setting when an issue reoccurs.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1718037",
+     "Resolved HaloPSA ticket creation failures caused by mandatory field validation.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Authentication & SSO",
+   "items": [
+    [
+     "Core",
+     "NCCF-903946",
+     "Improved MSP SSO notification settings handling.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated session handling to prevent session destruction during configuration updates.",
+   "items": [
+    [
+     "Core",
+     "NCCF-799206",
+     "Improved MSP SSO auto-provisioning reliability.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Notifications & Alerting",
+   "items": [
+    [
+     "Core",
+     "NCCF-1275775",
+     "Improved notification deletion behavior.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated deletion logic to properly cascade notification removals.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1263720",
+     "Improved notification template compatibility.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated template processing to preserve JSON formatting.",
+   "items": [
+    [
+     "Core",
+     "NCCF-486698",
+     "Improved notification count reconciliation.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Performance & Stability",
+   "items": [
+    [
+     "Core",
+     "NCCF-1094691",
+     "Improved handling of task semaphore delays.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Optimized semaphore handling to reduce wait times.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1035009",
+     "Improved remote control property lookup performance.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Optimized query logic to reduce lock contention.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1140520",
+     "Improved operational data storage management.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated configuration to store data in managed directories.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1842761",
+     "Improved stability of warranty update processing.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Added thread generation limits to prevent resource exhaustion.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1713374",
+     "Resolved a server-side memory leak that could cause performance degradation on versions 2025.4 and 2026.1.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated internal server components to correctly manage resource allocation, preventing memory accumulation and restoring consistent server performance.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1001741",
+     "Improved performance when loading active issues.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Streamlined validation logic to reduce delay and improve responsiveness.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1989795",
+     "Performance issues could cause services to appear stale for some customers.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Reporting",
+   "items": [
+    [
+     "Core",
+     "NCCF-956676",
+     "Improved license usage report accuracy.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: Updated report generation logic so emailed reports display accurate totals.",
+   "items": [
+    [
+     "Core",
+     "NCCF-1594571",
+     "Resolved inconsistent timezone formatting in the lastApplianceCheckinTime REST API field.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Intune",
+   "items": [
+    [
+     "Core",
+     "INTUNE-579",
+     "Intune devices could remain stuck in the Importing tab.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fix: The Intune import workflow was improved to correctly handle setup state and prevent conditions that blocked devices from completing the import.",
+   "items": [
+    [
+     "Core",
+     "INTUNE-580",
+     "Intune devices getting stuck in Importing.",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

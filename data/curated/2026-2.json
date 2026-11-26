@@ -1,0 +1,602 @@
+{
+ "id": "2026-2",
+ "version": "2026.2",
+ "name": "N-central 2026.2",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2026.2.0.17",
+ "buildNote": "N-central (not available for CMMC Compliance); page shows the HF1 build",
+ "date": "2026-04-28",
+ "dateNote": "GA announced 28-Apr-2026 (status.n-able.com); page last updated 31-Jul-2026",
+ "headline": "N-zo AI assistant and MCP servers (preview), nested AND filters, SSO back-channel logout, new REST APIs",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.2_Release_Notes.htm",
+ "supersededBy": "2026.2 HF1",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "High-risk issue in 2026.2 GA: probe SMBIOS ID conflict",
+   "body": "After an upgrade, if the Windows Software Probe is installed or reinstalled and shares an SMBIOS ID with another Agent or Probe, communication for the affected devices is blocked. Fixed by NCCF-2028662 in 2026.2 HF1; upgrade the server directly to 2026.2 HF1 (download from N-ableMe, login required)."
+  },
+  {
+   "type": "eol",
+   "title": "Help Desk Manager End-of-Life",
+   "body": "Help Desk Manager, the legacy ticketing feature, has reached End of Life. No longer available to new customers or environments where it wasn't enabled; existing users/licensees keep access during the transition. UI elements removed for customers without access. Recommended: PSA integrations such as Halo PSA, ConnectWise or Autotask."
+  },
+  {
+   "type": "known",
+   "title": "Legacy EDR upgrade restrictions",
+   "body": "When legacy EDR is detected, upgrades are restricted: administrators see an unsupported-configuration notice, a warning about proceeding without migrating, and extra confirmation steps. Guided migration helps partners move to the enhanced EDR integration first."
+  },
+  {
+   "type": "postga",
+   "title": "Agent improvements (15 May 2026)",
+   "body": "Updated agents communicate through the new /dms/services2/ServerMMS3 API endpoint, strengthening communication security and reliability."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Add your logo to Analytics reports (4 Jun 2026)",
+   "body": "Upload one logo that appears top-right on every page of PDF and Excel Analytics report exports."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: N-central Mac agent v1.14.5 (30 Jul 2026)",
+   "body": "Adds SNI support during the TLS handshake, fixing registration with servers behind TLS-terminating proxies such as Cloudflare."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4.0.16",
+  "2025.4.1.2",
+  "2026.1.0.518",
+  "2026.1.0.527",
+  "Others: upgrade to 2025.4.1.2 first"
+ ],
+ "features": [
+  {
+   "title": "AI Management & N-zo (Preview)",
+   "body": "New AI Management section under Administration to configure and monitor AI capabilities. Access to the N-zo assistant is role-based: Administrators enable AI and manage settings, Technicians use N-zo per permissions, others don't see AI features.",
+   "bullets": [
+    "Guided activation: review capabilities, limits and pricing; accept the AI Features Agreement; review settings (who activated and when, credit usage chart, toggles to disable AI and overage); confirmation banner with 0 monthly requests",
+    "\"Try Ask AI\" opens the Asset view with the \"Ask N-zo\" button",
+    "Use cases: executive briefing, slow-server troubleshooting, CVE exposure check, vulnerability risk prioritization, report discovery, documentation lookup",
+    "Planned: AI Audit Log, AI Conversation Log, AI Usage Dashboard"
+   ]
+  },
+  {
+   "title": "MCP Servers (Public Preview)",
+   "body": "N-able MCP (Model Context Protocol) Servers let external AI tools such as Copilot, Claude or ChatGPT securely query live N-central data and run supported actions.",
+   "bullets": [
+    "Preview announcement and N-able MCP developer guide linked"
+   ]
+  },
+  {
+   "title": "Enhanced Device Filtering with Nested AND Conditions",
+   "body": "AND conditions on properties of the same object (applications, services) were evaluated independently and could produce false positives, e.g. Office matching a version belonging to another app. Now evaluated per object.",
+   "bullets": [
+    "Nested sub-conditions: app name + version, OS type + version, service name + status",
+    "Filter builder groups properties (Device, Application, Custom Device Property); simple and advanced filters",
+    "Version-aware numeric OS comparisons and new OS Type selector",
+    "New System Filter 103 \"Modern Agent Eligible Windows Devices\" (Windows 10+, Classic Agent 23.5+)"
+   ]
+  },
+  {
+   "title": "SSO Back-Channel Logout",
+   "body": "OpenID Connect back-channel logout for N-able SSO sends server-to-server logout notifications when an SSO session ends, so all connected applications log out without relying on the browser.",
+   "bullets": [
+    "Users must review and acknowledge consent at each login"
+   ]
+  },
+  {
+   "title": "New REST APIs: Agent Download & Organization Unit Limits",
+   "body": "Automation for large environments.",
+   "bullets": [
+    "Agent Download API: direct unauthenticated agent download link scoped to SO, Customer or Site",
+    "Organization Unit Limits API: GET and PATCH limits (device counts, AV Defender, Backup, Probes) for SOs, Customers and Sites; partial updates supported"
+   ]
+  },
+  {
+   "title": "API Service Logging Enhancements",
+   "body": "api-service.log now records the username and external IP address of every API request.",
+   "bullets": []
+  },
+  {
+   "title": "Default Monitoring for Adlumin on Windows",
+   "body": "New Adlumin Status monitoring service and Adlumin Monitoring default service template apply to supported Windows laptops, workstations and servers.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core Platform",
+   "items": [
+    [
+     "Core",
+     "NCCF-1634941",
+     "Stable SSH tunnel validation and correct HTTP fallback for remote control.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1441572",
+     "Correct OS detection for certain Windows NT 6.x devices.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1216350",
+     "Device history records created and retained properly.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1048144",
+     "Agent Settings opens reliably without a system error.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1001737",
+     "Customer custom device property changes pushed to agents immediately.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1001645",
+     "Improved routing timing so threat checks aren't discarded.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-622091",
+     "Correct service availability calculations across daylight saving changes.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1767348",
+     "System Settings role stays visible when NAC integration is disabled.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1302767",
+     "Audit logs capture Command Prompt session starts from Remote Control.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1433638",
+     "Custom thread limit settings preserved during upgrades.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1620486",
+     "Windows UAC operations no longer hang on agent-managed devices.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1724321",
+     "Physical Drive (HP) service mapping changes apply on upgrade.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1608235",
+     "Remote Control stays available and icons show the correct state.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-88115",
+     "Submit queue spreads payloads across threads for faster processing.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Automation & Task Execution",
+   "items": [
+    [
+     "Core",
+     "NCCF-1533752",
+     "Tasks run as \"Currently Logged on User\" show the correct user identity.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1504077",
+     "PowerShell detection prioritizes valid registry entries when legacy entries exist.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1373077",
+     "Tasks deleted in N-central are removed from agents.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Agents & Device Management",
+   "items": [
+    [
+     "Agent",
+     "NCCF-1522323",
+     "Linux agent modules retained during server upgrades.",
+     "",
+     ""
+    ],
+    [
+     "Agent",
+     "NCCF-1380645",
+     "DDR5 memory detection and monitoring added.",
+     "",
+     ""
+    ],
+    [
+     "Agent",
+     "NCCF-862919",
+     "Valid video controller asset updates stored even when some values are zero.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1255333",
+     "Apple Business Manager device retrieval no longer hangs a maintenance thread.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1983444",
+     "Credential updates applied reliably during server reactivation.",
+     "",
+     ""
+    ],
+    [
+     "Patch",
+     "PMCM-10116",
+     "Delayed agent installation keeps the intended window when a probe delay is set.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "UI & User Experience",
+   "items": [
+    [
+     "Core",
+     "NCCF-1495918",
+     "Scheduled Tasks fields stay editable without a page refresh.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1403787",
+     "Job Status page uses pagination to avoid slowness and crashes with large job lists.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1251372",
+     "Null user profile no longer causes a 500 error during login redirects.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1411065",
+     "Take Control icon shows orange for failed agents with limited-role accounts.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Patch",
+   "items": [
+    [
+     "Patch",
+     "PMCM-11186",
+     "Duplicate patch identifiers merged, preventing the \"same key\" Patch Monitor V2 failure.",
+     "",
+     ""
+    ],
+    [
+     "Patch",
+     "PMCM-11306",
+     "Patch install status matched correctly across KB data sources.",
+     "",
+     ""
+    ],
+    [
+     "Patch",
+     "PMCM-11359",
+     "Patch data reconciled across different GUIDs.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Backups",
+   "items": [
+    [
+     "Core",
+     "NCCF-1300319",
+     "SSL FTP backup settings supported again after upgrading to 2025.4 or later.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1702570",
+     "Trailing newlines stripped so active exports are detected before backups start.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Discovery & Asset Collection",
+   "items": [
+    [
+     "Core",
+     "NCCF-1388715",
+     "Mac and Linux usernames with spaces produce validation errors instead of system errors.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1222713",
+     "Outdated TeamViewer logic removed to reduce database locking.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-826285",
+     "Asset job creation optimized to prevent excess jobs from frequent scans.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "PSA & Integrations",
+   "items": [
+    [
+     "ConnectWise",
+     "NCCF-1634249",
+     "ConnectWise customer mapping no longer shows \"Invalid Entry\" when toggled.",
+     "",
+     ""
+    ],
+    [
+     "PSA",
+     "NCCF-1511047",
+     "PSA export queue no longer locks and blocks submit queue processing.",
+     "",
+     ""
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1371235",
+     "Halo PSA discovery notifications handle recipients without device IDs.",
+     "",
+     ""
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1260135",
+     "Halo ticket recipients can be deleted (permission and session validation fixed).",
+     "",
+     ""
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1260099",
+     "Halo tickets close when monitored services return to normal.",
+     "",
+     ""
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1255378",
+     "Renamed Halo recipients update display names everywhere.",
+     "",
+     ""
+    ],
+    [
+     "Autotask PSA",
+     "NCCF-975716",
+     "Autotask requests use the correct zone endpoint.",
+     "",
+     ""
+    ],
+    [
+     "PSA",
+     "NCCF-265726",
+     "Device deletion exports go only to the configured PSA profile.",
+     "",
+     ""
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1473706",
+     "HaloPSA \"Do not reopen\" setting applied to recurring issues.",
+     "",
+     ""
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1718037",
+     "HaloPSA ticket creation succeeds when mandatory fields are configured.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Authentication & SSO",
+   "items": [
+    [
+     "Core",
+     "NCCF-903946",
+     "Editing MSP SSO notification settings no longer logs users out.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-799206",
+     "Auto-provisioned MSP SSO users are assigned to the correct organization.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Notifications & Alerting",
+   "items": [
+    [
+     "Core",
+     "NCCF-1275775",
+     "Deleting Service Organization notifications cascades to child notifications.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1263720",
+     "JSON-based PSA notification templates keep their formatting.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-486698",
+     "Notification counts reconciled so active notifications and return-to-normal events work.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Performance & Stability",
+   "items": [
+    [
+     "Core",
+     "NCCF-1094691",
+     "Semaphore handling optimized to reduce queue delays.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1035009",
+     "Remote control property lookups reduce lock contention.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1140520",
+     "Prometheus and NATS data stored in managed directories.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1842761",
+     "Thread generation limits added to warranty update processing.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1713374",
+     "Server-side memory leak fixed for 2025.4 and 2026.1.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1001741",
+     "Active issues load faster with streamlined remote control type validation.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-1989795",
+     "Service data processing improved so services no longer appear stale.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Reporting",
+   "items": [
+    [
+     "Core",
+     "NCCF-956676",
+     "Emailed license usage reports show accurate totals.",
+     "",
+     ""
+    ],
+    [
+     "API",
+     "NCCF-1594571",
+     "lastApplianceCheckinTime returns a consistent timezone-aware format across endpoints.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Intune",
+   "items": [
+    [
+     "Intune",
+     "INTUNE-579",
+     "Import workflow fixed so devices don't stay stuck in the Importing tab.",
+     "",
+     ""
+    ],
+    [
+     "Intune",
+     "INTUNE-580",
+     "Microsoft Intune Agent updates during N-central upgrades.",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

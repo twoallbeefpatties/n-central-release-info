@@ -1,0 +1,523 @@
+{
+ "id": "2024-4",
+ "version": "2024.4",
+ "name": "N-central 2024.4",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2024.4.0.11",
+ "buildNote": "N-central",
+ "date": "2024-08-08",
+ "dateNote": "GA announced 08-Aug-2024 (status.n-able.com); page last updated 06/11/2025",
+ "headline": "Ecoverse cloud asset view enablers, seven new Analytics fact tables, REST API additions, Entra ID sign-in post-GA",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/2024.4%20Release%20Notes.htm",
+ "supersededBy": "2024.6",
+ "security": [],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade notes",
+   "body": "Tasks may expire if a device's agent is upgraded while the task is scheduled; delays can occur if a restart is pending. Upgrading from before 2023.9 takes longer on on-premises servers due to the PostgreSQL upgrade. Do not reboot if the upgrade appears stuck; check the server console or contact Support."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Microsoft Entra ID in N-able Login (23 Oct 2024)",
+   "body": "Microsoft Entra ID added as a single sign-on authentication provider through N-able Login, starting with 2024.4."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Apple Agent v1.11.1 (7 Oct 2024)",
+   "body": "Improved memory monitoring calculations to better match Activity Monitor and reduce unnecessary alerts."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Analytics UI enhancements (20 Aug 2024)",
+   "body": "New Schedule Management tab listing all dashboard schedules in one place, and a new quarterly scheduling cadence."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: N-central Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that disrupted Mac agent communication with N-central servers."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Agents & Probes, 67778)",
+   "body": "Probes on Windows servers with multiple NICs may have communication issues. Workaround: See KBA20020 (Configuring a server with multiple NICs)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Automation Manager, 65712)",
+   "body": "Policies created in Automation Manager 1.6 or earlier may throw \"Failed to create an EndDate\" errors on computers using a different date format. Policies from 1.7+ are unaffected."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Custom Services, 65288)",
+   "body": "Services may show as misconfigured when the device system locale is not English (e.g. decimal comma). Workaround: Contact N-able Technical Support."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-11842)",
+   "body": "Installing on servers with an Nvidia video card (CentOS 7 Nouveau driver) may show a blank screen or Anaconda installer error."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-31030)",
+   "body": "Conditional Access Policies for Azure AD/Entra ID linked users prevent login. Workaround: Use Custom (OpenID Connect) instead."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-10855)",
+   "body": "HDM does not work with the \"Last 5 Tickets\" widget."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Dashboards, 70326)",
+   "body": "Modifying a dashboard tied to many services may cause performance issues in Firefox."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (PSA Integration, 65620)",
+   "body": "Tickets closed in the PSA are not cleared in N-central when the recipient profile uses \"Do not change the Ticket Status\". Workaround: Set a Return to Normal status plus an unused updatable status (or the same status as Return to Normal)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (UI, NCCF-162108)",
+   "body": "Cove icon not lit correctly in the device details features row when Cove Data Protection is installed."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (UI, 68149)",
+   "body": "After renaming, file or registry names may display incorrectly in the Tools tab (Internet Explorer)."
+  }
+ ],
+ "upgradePaths": [
+  "2023.4.0.32",
+  "2023.5.0.12",
+  "2023.6.0.9",
+  "2023.7.0.10+",
+  "2023.8.0.11+",
+  "2023.9.0.25",
+  "2023.9.0.26",
+  "2023.9.1.30",
+  "2024.1.0.17",
+  "2024.2.0.18",
+  "2024.2.0.20",
+  "2024.3.0.16"
+ ],
+ "features": [
+  {
+   "title": "Ecoverse Experience enablers",
+   "body": "Enabler work for the new cloud-based asset view. May sit behind a feature flag and not be enabled until later in Q3 2024.",
+   "bullets": [
+    "Integrate the new asset view into N-central and display cloud-served views",
+    "Send Roles and Access Groups info to N-able cloud services",
+    "Transfer customized device info and SO/Customer/Site info to the asset view service",
+    "Link the asset view to the single device details page and to selected devices in All Devices",
+    "Launch Take Control from the cloud asset view",
+    "Server mapping service for linking across multiple N-central servers",
+    "Capture audit events for asset view actions; N-able Login (SSO) token support"
+   ]
+  },
+  {
+   "title": "New data models in Analytics Direct Data Access",
+   "body": "Seven new fact tables for new data domains, usable with new and existing dimension tables.",
+   "bullets": [
+    "Device Incident",
+    "Network Error and Packet Loss",
+    "OS Reboot and Uptime History",
+    "OS Reboot and Uptime Latest",
+    "Hardware: Physical Storage",
+    "Hardware: Video Controller",
+    "Remote Execution/Automation Engine"
+   ]
+  },
+  {
+   "title": "REST API endpoint additions",
+   "body": "New endpoints and parameters for 2024.4.",
+   "bullets": [
+    "Device List: new \"select\" query parameter for RSQL-based device filtering",
+    "/api/appliance-tasks/{taskid}: details for service-monitoring tasks, such as agent last check-in time",
+    "/api/device-filters: new \"scope\" value to return all filters, not only UI dropdown filters",
+    "/api/org-units/{orgunit}/registration-token: org unit registration token for automatic agent installs"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core",
+   "items": [
+    [
+     "Core",
+     "NCCF-292373",
+     "N-central Eco-verse Experience Enablement - N-central Asset view N-able Login (SSO)token support",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-292055",
+     "EDR Housekeeping Crashes if One of the Devices Returns a Failed Response",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-292172",
+     "Redirect user to SSO login page when refresh token is expired",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-285540",
+     "Server performance issues related to Jetty crashes with SIGSEGV caused by virtual threads",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-282331",
+     "Training Videos Link change in N-central to navigate to the N-able U Product Training Site",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-280227",
+     "Agent status shows failed on Linux devices after upgrading",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-272214",
+     "Capture addition log for probe discovery data submission",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-269141",
+     "N-central Eco-verse Experience Enablement - N-central server mapping service to support linking from asset view across N-central multiple servers",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-267299",
+     "Agent Install fails due to CRL Download error in closed environments",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-266612",
+     "Exception caused by UserLoginLogoutAuditInterceptor when creating new users",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-258330",
+     "Increase PublisherProvider NettyChannelBuilder channelBuilder Inbound Message Size",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-254636",
+     "Dashboard performance improvements",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-250695",
+     "Extend setting proxy_server environment to reactive tools",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-246430",
+     "N-central Eco-verse Experience Enablement - Capture audit events from Fusion Asset view user actions, in N-central",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-246421",
+     "N-central Eco-verse Experience Enablement - Linking N-central integrated Take Control integrated from cloud asset view",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-243748",
+     "Pendo is not initializing correctly on first login, causing disruptions to Pendo guides in product",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-243064",
+     "EDR feature icon status showing \"reboot required\" even though the S1 Agent does not require a reboot",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-240607",
+     "Refactor DataKeeper to prevent issues with locking and synchronization of the submit queue",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-231679",
+     "Unable to set Default Scan Interval in new NAC For Agent Status",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225450",
+     "N-central Eco-verse Experience Enablement - New components to display cloud served views and supporting elements in N-central",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225431",
+     "N-central Eco-verse Experience Enablement - Transfer and update SO, Customer, and Site info from N-central to Eco-verse services",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225418",
+     "N-central Eco-verse Experience Enablement - Linking cloud based asset view to N-central single device details page",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225416",
+     "N-central Eco-verse Experience Enablement - Integration of new asset view into N-central",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225414",
+     "N-central Eco-verse Experience Enablement - Permissions information (Roles and Access Groups) from N-central to N-able cloud services",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225413",
+     "N-central Eco-verse Experience Enablement - Linking cloud service asset view to selected devices in N-central All Devices view",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225412",
+     "N-central Eco-verse Experience Enablement - Transfer of customized device information to the asset view cloud service",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-224148",
+     "Wrong error message when trying to connect to SSO provider",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-222001",
+     "EDR migration failing during pre-checks over slow internet connections due to timeout being hardcoded to 1sec",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-221170",
+     "Agent Self-Heal Not Triggering",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-202411",
+     "System Error Generated When Cloning A Rule In A Scheduled Task Profile",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-202299",
+     "Login audit records in auditlog and securityauditlog tables are missing user data when MFA is required",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-193963",
+     "Handle duplicate thirdpartydeviceids in EDR migration device data to prevent orphaned devices after migration",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-32684",
+     "N-central UI does not list the correct ciphers for Compatibility Mode",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Ecosystem",
+   "items": [
+    [
+     "Ecosystem",
+     "KUIP-6060",
+     "Ensure server logs are not being filled with exceptions after the data was migrated with our DNS filter provider",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Mac",
+   "items": [
+    [
+     "Mac",
+     "MSAD-3811",
+     "Add a firewall monitor for Mac Workstations and Mac Laptop devices",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3934",
+     "Disable or hide the \"Reinstall Agent via DMA?\" checkbox when at System level",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3992",
+     "Fix issues found with the reset print queue script",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3821",
+     "Give user option to choose between DMA and probe when reinstalling Apple agents",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3984",
+     "Improve logging/error message when mobile invitation has been reached or deleted when importing mobile devices",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3998",
+     "Improve mobile device imports to handle invalid invitations",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-4048",
+     "Laptops - Mac device class addition is causing issues with saving changes to Remote Connection Defaults",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-4006",
+     "Improve PSA integration wording to reference Halo PSA where needed",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3787",
+     "Send 'Install agent' command instantly rather than with ABM devices",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3941",
+     "Fix for Mac 'run managed patch\" report not reporting data",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-4002",
+     "Fix for mobile device column filter persistence in DMA",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3950",
+     "Fix Mac process control within tools being greyed out on agent 1.10+",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3929",
+     "Fix Mobile Device 'Managed By' and 'Supervision' column display issues",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Patch Management",
+   "items": [
+    [
+     "Patch Management",
+     "PMCM-8630",
+     "Improve patch vulnerability submissions to db to prevent performance issues",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-8744",
+     "[NC Server] Add description in patch profile page to mark \"Admin only\" WU access as deprecated in some environments",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-8844",
+     "[NC Server] Improve efficiency of patch approvals method to prevent timeouts and ensure patches get approved properly",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-7766",
+     "[NC server][UI] When cvss base values <1.0 are placed in the patch_vulnerability the leading decimal point is missing",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

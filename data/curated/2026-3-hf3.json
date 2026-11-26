@@ -1,0 +1,47 @@
+{
+ "id": "2026-3-hf3",
+ "version": "2026.3 HF3",
+ "name": "N-central 2026.3 Hotfix 3",
+ "kind": "security",
+ "status": "superseded",
+ "build": "2026.3.1.13",
+ "buildNote": "N-central and N-central for CMMC Compliance",
+ "date": "2026-09-05",
+ "dateNote": "Last updated 05-Sep-2026",
+ "headline": "Authentication bypass fixes for CVE-2026-86206 and CVE-2026-86207",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.3_HF3_Release_Notes.htm",
+ "supersededBy": "2026.3 HF4",
+ "security": [
+  {
+   "cve": "CVE-2026-86206",
+   "severity": "High",
+   "title": "Authentication bypass",
+   "body": "High-CVSS vulnerability that could allow an unauthorized party to bypass authentication controls and gain full access to the N-central platform. Responsibly disclosed by a third party; no confirmed exploitation in production at publication.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86206"
+  },
+  {
+   "cve": "CVE-2026-86207",
+   "severity": "High",
+   "title": "Authentication bypass",
+   "body": "High-CVSS vulnerability that could allow an unauthorized party to bypass authentication controls and gain full access to the N-central platform. Disclosed alongside CVE-2026-86206.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-86207"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Hosted N-central: no action required",
+   "body": "NCOD instances were patched automatically. On-premises deployments should upgrade immediately. Agents do not need upgrading for protection."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (HF1)",
+  "2026.3.1 (HF2)"
+ ],
+ "features": [],
+ "fixes": []
+}

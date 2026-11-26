@@ -1,0 +1,519 @@
+{
+ "id": "2026-3",
+ "version": "2026.3",
+ "name": "N-central 2026.3",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2026.3.0.13",
+ "buildNote": "N-central and N-central for CMMC Compliance",
+ "date": "2026-07-30",
+ "dateNote": "Last updated 30-Jul-2026",
+ "headline": "Filter preview rebuild, one-time reboots, asset-scan throttling, HDM and NetPath end of life",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/draft/Content/N-central_2026.3_Release_Notes.htm",
+ "supersededBy": "2026.3 HF1",
+ "security": [],
+ "notices": [
+  {
+   "type": "eol",
+   "title": "Full End of Life: Help Desk Manager (HDM)",
+   "body": "HDM is permanently disabled for all customers, On-Premises and Hosted (NCOD), including those with existing usage or licenses. Removed from PSA Integrations, all HDM menus, icons and configuration removed from the UI, and backend services disabled. HDM billing ceased in February 2026. Recommended action: move to a dedicated PSA or ITSM tool. (2026.2 had introduced a soft deprecation that hid it from non-users.)"
+  },
+  {
+   "type": "eol",
+   "title": "Full End of Life: NetPath",
+   "body": "NetPath (originally SolarWinds), the on-premises network path monitoring add-on, is fully decommissioned. There is no direct migration path within N-able; evaluate third-party network monitoring tools."
+  },
+  {
+   "type": "known",
+   "title": "Halo PSA: known limitations",
+   "body": "Devices that don't report a serial number may fail asset export where Halo makes serial mandatory. N-central does not support Halo workflows for ticket status updates; either set Halo's \"Changing of status outside of an action\" to Always allowed (Configuration > Tickets > General Settings) or use a dedicated workflow-free ticket type for N-central. After upgrading, run Sync Assets before enabling ticket automations or large exports."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: N-central Mac agent v1.14.5 (30 Jul 2026)",
+   "body": "Added SNI support during the TLS handshake, fixing Mac agent registration against servers behind TLS-terminating proxies such as Cloudflare."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4.0.16",
+  "2025.4.1.2",
+  "2026.1.0.527",
+  "2026.2.0.11",
+  "2026.2.0.13",
+  "2026.2.0.14",
+  "2026.2.0.15",
+  "2026.2.0.17",
+  "CMMC: 2026.1.1.1"
+ ],
+ "features": [
+  {
+   "title": "Modernized Filter & Rule Device Preview",
+   "body": "Filter Preview and Rule Show Devices move from building full device lists server-side to a fast in-memory evaluation framework with a shared modern preview grid.",
+   "bullets": [
+    "Maximum of 50 preview rows, no pagination",
+    "Full match count returned, e.g. \"Showing first 50 of 347 matching devices\"",
+    "Backend text filtering by Customer, Site, Device Name, Network Address and Device Class"
+   ]
+  },
+  {
+   "title": "Scalable Agent Upgrade Queue & Async Asset Discovery",
+   "body": "Post-upgrade asset discovery bursts are now durably queued and processed at a controlled rate instead of inline, removing the load spikes that forced strict concurrent-upgrade limits.",
+   "bullets": [
+    "Improves platform stability during large agent rollouts",
+    "Lays the groundwork to raise the concurrent upgrade queue size in a future release"
+   ]
+  },
+  {
+   "title": "Windows Agent Trust, Compatibility & Delivery",
+   "body": "Key Windows Agent runtime binaries produced by N-able are now digitally signed so customers and security tools can verify authenticity.",
+   "bullets": [
+    "Fewer \"unknown publisher\" warnings",
+    "Better trust with antivirus and firewall products",
+    "Helps protect against tampering"
+   ]
+  },
+  {
+   "title": "N-able Login User Deletion Event Support",
+   "body": "When a user is deleted in N-able Login, N-central receives the event, converts that user back to a local N-central user and locks the account.",
+   "bullets": [
+    "Consistent deprovisioning across products",
+    "Reduces orphaned or still-active accounts after SSO deletion",
+    "Locked account stays inaccessible until an administrator acts"
+   ]
+  },
+  {
+   "title": "DMS Framework Cache, Locking & Scalability",
+   "body": "Back-end optimization of the DMS ORM caching framework (devices, appliance tasks, business process data) to improve cache efficiency and cut lock contention for environments heading toward 40,000+ devices and 100,000+ endpoints.",
+   "bullets": [
+    "No user interface changes"
+   ]
+  },
+  {
+   "title": "Maintenance Windows: One-Time Scheduled Reboots",
+   "body": "Scheduled Reboot gains a \"Once\" schedule type. The reboot runs at the chosen date and time and the maintenance window is removed automatically afterwards.",
+   "bullets": [
+    "Available per device (Add Task > Maintenance > Add new Maintenance Window > Scheduled Reboot, or Settings > Maintenance Windows) and for multiple devices from All Devices",
+    "Cannot be scheduled in the past",
+    "List shows \"Once at HH on…\" vs \"HH every…\" for recurring",
+    "Existing notifications, postponement and reboot methods still apply; rule-based windows stay recurring"
+   ]
+  },
+  {
+   "title": "Asset Scanning Performance Improvements",
+   "body": "Recurring Scheduled Tasks with \"Update Asset Info When Finished\" no longer trigger a full asset scan on every run. A new Asset Scan Interval caps how often assets refresh per device.",
+   "bullets": [
+    "Configuration > Scheduled Tasks > Add/Delete, Schedule tab (Scripting and Automation Policy tasks)",
+    "Options: 1, 2, 4 (default) or 8 hours; existing tasks default to 4 hours after upgrade",
+    "Refreshes are staggered across devices and deduplicated across tasks",
+    "Server-side only; no agent behavior change. Large environments: consider 8 hours"
+   ]
+  },
+  {
+   "title": "Halo PSA Integration Reliability & Workflow",
+   "body": "Hardening of the native Halo PSA integration for ticketing, asset export and operational resilience.",
+   "bullets": [
+    "New Sync Assets bulk-matches existing Halo assets to devices by serial number",
+    "Export errors clear after a successful retry; detailed API errors shown in the export UI",
+    "Assets deleted in Halo are detected and recreated on re-export",
+    "Last logged-in user can sync to Halo asset records",
+    "More consistent reopen behavior; \"Do Not Reopen\", default assignee and status settings respected",
+    "Better reconciliation of orphaned tickets and assets"
+   ]
+  },
+  {
+   "title": "Analytics: Removed patches excluded from compliance",
+   "body": "Patches with Removed status are treated as Not Included and excluded from Patch Installation % and other compliance scores, while staying visible in Patch Details for auditing."
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core Platform",
+   "items": [
+    [
+     "Core",
+     "NCCF-2078544",
+     "Improved server performance during security token verification.",
+     "Under heavy load, token verification could reduce server responsiveness.",
+     "Updated verification handling to prevent performance degradation."
+    ],
+    [
+     "Core",
+     "NCCF-2067007",
+     "Corrected invalid status reporting for Lightweight services.",
+     "Lightweight services could be flagged as invalid despite operating normally.",
+     "Updated service validation to ensure status is reported correctly."
+    ],
+    [
+     "Core",
+     "NCCF-2066396",
+     "Improved reliability of Report Manager exports.",
+     "Exports could time out before completing in larger environments.",
+     "Updated export processing to prevent timeouts on large servers."
+    ],
+    [
+     "Core",
+     "NCCF-2047154",
+     "Prevented probe installation from affecting other appliances on shared hardware.",
+     "Installing or reinstalling a probe could unintentionally remove authentication tokens used by other appliances.",
+     "Updated probe installation logic to preserve existing appliance tokens."
+    ],
+    [
+     "Core",
+     "NCCF-2028662",
+     "Improved handling when devices exit maintenance windows.",
+     "Devices leaving a maintenance window while disconnected could trigger errors.",
+     "Updated processing to handle disconnected devices correctly when maintenance ends."
+    ],
+    [
+     "Core",
+     "NCCF-2027450",
+     "Improved stability during concurrent self-healing scans.",
+     "Running multiple self-healing scans at the same time could cause submit queue errors.",
+     "Resolved a database issue to prevent errors when scans overlap."
+    ],
+    [
+     "Core",
+     "NCCF-1989795",
+     "Improved service status freshness during heavy processing.",
+     "Submit queue backlogs could delay updates and make services appear stale.",
+     "Improved queue processing so service updates are applied reliably."
+    ],
+    [
+     "Core",
+     "NCCF-1983444",
+     "Corrected administrator credential handling during server reactivation.",
+     "Server reactivation could update the wrong administrator account.",
+     "Updated account selection logic to ensure the correct administrator account is updated."
+    ],
+    [
+     "Core",
+     "NCCF-1908560",
+     "Improved reliability of customer creation through the API under load.",
+     "Creating multiple customers at the same time via API could fail under heavy usage.",
+     "Updated API handling to better support concurrent customer creation."
+    ],
+    [
+     "Core",
+     "NCCF-1788756",
+     "Prevented customer custom properties from saving incorrect values.",
+     "Values from a previously viewed customer could be saved to a different customer.",
+     "Updated context handling to ensure values are saved to the correct customer."
+    ],
+    [
+     "Core",
+     "NCCF-1786040",
+     "Improved export reliability for service templates with large values.",
+     "Templates with very large parameter values could fail to export.",
+     "Updated export processing to support large parameter values."
+    ],
+    [
+     "Core",
+     "NCCF-1767348",
+     "Corrected System Settings permission visibility.",
+     "The System Settings permission could be hidden when it should be available.",
+     "Updated role handling so the permission remains visible as expected."
+    ],
+    [
+     "Core",
+     "NCCF-1048144",
+     "Improved stability when opening Agent Settings.",
+     "The Agent Settings page could fail to load in some scenarios.",
+     "Updated handling to ensure Agent Settings loads reliably."
+    ],
+    [
+     "Core",
+     "NCCF-1759873",
+     "Reduced unnecessary internal processing during background cleanup.",
+     "Repeated cleanup activity could increase processing overhead and slow the server.",
+     "Reduced redundant cleanup work to lower internal processing."
+    ],
+    [
+     "Core",
+     "NCCF-1759635",
+     "Improved resilience of internal message handling.",
+     "Oversized internal messages could disrupt server communications.",
+     "Added safeguards to prevent oversized messages from impacting operations."
+    ],
+    [
+     "Core",
+     "NCCF-1724321",
+     "Ensured updated HP Physical Drive status mappings apply after upgrades.",
+     "Updated HP Physical Drive status mappings were not applied during upgrades.",
+     "Updated service mapping metadata so changes apply correctly after upgrade."
+    ],
+    [
+     "Core",
+     "NCCF-2037707",
+     "Fixed customer save errors on servers with large rule sets.",
+     "Saving customer or site changes could trigger a system error in environments with large rule sets.",
+     "Updated customer save processing to prevent these errors and allow changes to save successfully."
+    ]
+   ]
+  },
+  {
+   "group": "Agents & Device Management",
+   "items": [
+    [
+     "Agent",
+     "NCCF-2013728",
+     "Improved handling of passwords in logs during probe-based remediation.",
+     "In some cases, passwords could be included in device history or Linux agent logs after remediation tasks were run through a probe.",
+     "Updated logging behaviour so passwords are properly hidden in device history and Linux agent logs."
+    ],
+    [
+     "Agent",
+     "NCCF-1873790",
+     "Improved syslog component updates during probe upgrades.",
+     "Syslog monitoring components were not updated during some probe upgrades.",
+     "Updated the probe upgrade process to ensure syslog components are updated."
+    ],
+    [
+     "Agent",
+     "NCCF-1815538",
+     "Added support for discovering Aruba network devices through SNMP.",
+     "Aruba network devices could not be discovered through SNMP.",
+     "Added SNMP discovery support for Aruba devices."
+    ],
+    [
+     "Agent",
+     "NCCF-1767153",
+     "Improved Remote Control session stability after tunnel switching.",
+     "Remote Control sessions could disconnect after switching to an HTTPS tunnel.",
+     "Updated session handling to maintain connectivity after tunnel changes."
+    ],
+    [
+     "Agent",
+     "NCCF-1504077",
+     "Improved automation policy execution on devices with older PowerShell configurations.",
+     "Automation policies could fail on devices with older PowerShell configurations.",
+     "Updated execution handling to improve compatibility with older PowerShell environments."
+    ]
+   ]
+  },
+  {
+   "group": "UI & User Experience",
+   "items": [
+    [
+     "Core",
+     "NCCF-1907401",
+     "Resolved an error when adding maintenance windows using a direct URL.",
+     "Adding a maintenance window from a bookmarked or direct link could result in an error.",
+     "Corrected request handling so maintenance windows can be added from direct links."
+    ],
+    [
+     "Core",
+     "NCCF-1896701",
+     "Corrected sorting behaviour for the Make column in the All-Devices view.",
+     "Sorting by manufacturer did not order devices correctly.",
+     "Updated sorting logic to order devices by manufacturer name."
+    ],
+    [
+     "Core",
+     "NCCF-1830274",
+     "Resolved an error when bulk editing devices from the All-Devices view.",
+     "Bulk edit actions could fail and display an error.",
+     "Updated bulk edit handling to prevent errors."
+    ],
+    [
+     "Core",
+     "NCCF-1813407",
+     "Corrected UI label rendering that affected reports and bulk edit workflows.",
+     "Some UI labels displayed incorrectly, impacting reporting and bulk edit.",
+     "Updated UI rendering logic to display labels correctly."
+    ],
+    [
+     "Core",
+     "NCCF-1812787",
+     "Improved stability of the notification profile page.",
+     "Certain special characters in profile names could cause the page to crash.",
+     "Updated input handling to safely process special characters."
+    ]
+   ]
+  },
+  {
+   "group": "Notifications & Alerting",
+   "items": [
+    [
+     "Core",
+     "NCCF-1921480",
+     "Corrected formatting for specific notification variables.",
+     "Some notification fields displayed without the intended spacing.",
+     "Updated variable formatting so notification content displays correctly."
+    ]
+   ]
+  },
+  {
+   "group": "Authentication & SSO",
+   "items": [
+    [
+     "Core",
+     "NCCF-1927906",
+     "Improved server stability during SSO token refresh.",
+     "Token refresh activity could stall and delay other server operations.",
+     "Updated refresh handling to prevent blocking behaviour."
+    ],
+    [
+     "Core",
+     "NCCF-1283474",
+     "Improved reliability of SSO login.",
+     "Users could experience intermittent SSO login failures.",
+     "Updated authentication handling to ensure consistent login behaviour."
+    ],
+    [
+     "Core",
+     "NCCF-1675717",
+     "Resolved a Settings page error for GSuite SSO users.",
+     "GSuite SSO users could encounter an error when accessing the device Settings page.",
+     "Updated access handling to allow Settings page access."
+    ]
+   ]
+  },
+  {
+   "group": "PSA & Integrations",
+   "items": [
+    [
+     "PSA",
+     "NCCF-1831625",
+     "Improved reliability of PSA ticket creation.",
+     "A timing issue could prevent tickets being created when notifications triggered.",
+     "Updated ticket creation handling to ensure notifications generate tickets reliably."
+    ],
+    [
+     "Custom PSA",
+     "NCCF-1805266",
+     "Improved reliability of Custom PSA ticket creation.",
+     "Intermittent connectivity issues could cause Custom PSA ticket creation to fail.",
+     "Updated connection handling to improve ticket submission reliability."
+    ],
+    [
+     "Custom PSA",
+     "NCCF-1439680",
+     "Improved server stability during Custom PSA operations.",
+     "Custom PSA activity could consume excessive server resources and impact stability.",
+     "Optimised processing to reduce resource usage during Custom PSA operations."
+    ],
+    [
+     "Halo PSA",
+     "NCCF-1718037",
+     "Resolved HaloPSA ticket creation failures caused by mandatory field validation.",
+     "Ticket creation could fail when mandatory field settings were enabled in HaloPSA.",
+     "Updated the integration so ticket creation succeeds when mandatory fields are configured."
+    ],
+    [
+     "Autotask PSA",
+     "NCCF-1681853",
+     "Prevented duplicate device entries when moving devices between customers.",
+     "Moving devices between customers could create duplicate records in Autotask PSA.",
+     "Updated export handling to prevent duplicate device records."
+    ]
+   ]
+  },
+  {
+   "group": "Patch",
+   "items": [
+    [
+     "Patch",
+     "NCCF-1874139",
+     "Removed old, non-applicable patches from Analytics views.",
+     "Some old patches could remain visible in Analytics dashboards after they were no longer relevant.",
+     "Updated Analytics processing to remove obsolete patch entries."
+    ]
+   ]
+  },
+  {
+   "group": "Analytics",
+   "items": [
+    [
+     "Analytics",
+     "DV-9005",
+     "Patch Management Dashboard: fixed incorrect 100% compliance reporting.",
+     "The Patch Management dashboard incorrectly displayed 100% patch compliance, even when devices still had pending patches or lacked maintenance windows to install them.",
+     "The dashboard now accurately reflects the actual patch installation status across all devices."
+    ],
+    [
+     "Analytics",
+     "NCCF-1785854",
+     "Improved scheduling behaviour for Analytics resynchronisation.",
+     "Analytics resynchronization could delay other scheduled tasks such as report generation.",
+     "Updated scheduling logic to reduce the impact of resync tasks on other operations."
+    ],
+    [
+     "Analytics",
+     "DV-8854",
+     "Patch Compliance Report: date range calculation corrected.",
+     "Relative date period options in the Patch Compliance Report were calculating incorrect date ranges.",
+     "The report header now reflects accurate ranges aligned with each option's expected definition."
+    ]
+   ]
+  },
+  {
+   "group": "API",
+   "items": [
+    [
+     "API",
+     "NCCF-1522953",
+     "Corrected pagination links returned by the active-issues API.",
+     "Pagination links were missing required parameters, preventing navigation through results.",
+     "Updated API responses to include complete pagination parameters."
+    ]
+   ]
+  },
+  {
+   "group": "Backups",
+   "items": [
+    [
+     "Core",
+     "NCCF-1702570",
+     "Resolved active exports not being detected during backup operations.",
+     "Backup operations could proceed while an export was already running.",
+     "Updated backup processing to detect active exports before starting a backup."
+    ],
+    [
+     "Core",
+     "NCCF-1300319",
+     "Restored secure FTP backup transfer support after upgrades.",
+     "SSL/TLS FTP backup transfers could stop working after upgrading the N-central server.",
+     "Updated backup transfer handling so secure FTP transfers work as expected after upgrade."
+    ]
+   ]
+  },
+  {
+   "group": "Reporting",
+   "items": [
+    [
+     "Core",
+     "NCCF-1484854",
+     "Improved stability of the Detailed Status Report in large environments.",
+     "Loading large amounts of report data could cause slow performance or browser instability.",
+     "Updated report data handling to improve performance and stability."
+    ]
+   ]
+  },
+  {
+   "group": "Performance & Stability",
+   "items": [
+    [
+     "Core",
+     "NCCF-1842761",
+     "Improved stability of warranty update processing.",
+     "Warranty updates could overwhelm the server and impact stability.",
+     "Added processing limits to prevent resource exhaustion during warranty updates."
+    ],
+    [
+     "Core",
+     "NCCF-1805490",
+     "Improved performance when downloading automation policy files.",
+     "Downloads could trigger short-term CPU and disk usage spikes on the server.",
+     "Updated download handling to reduce resource usage spikes."
+    ],
+    [
+     "Core",
+     "NCCF-1001741",
+     "Improved performance when loading Active Issues on large servers.",
+     "Loading the Active Issues page could be slow in large environments.",
+     "Updated validation and processing logic to improve responsiveness."
+    ]
+   ]
+  }
+ ]
+}

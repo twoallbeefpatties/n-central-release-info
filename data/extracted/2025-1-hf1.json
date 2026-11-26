@@ -1,0 +1,16 @@
+{
+ "id": "2025-1-hf1",
+ "version": "2025.1 HF1",
+ "name": "N-central 2025.1 HF1",
+ "kind": "hotfix",
+ "build": "2025.1.1.59",
+ "buildNote": "",
+ "date": "2025-08-14",
+ "dateNote": "Page lastModified 2025-08-14",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central%202025.1%20HF1.htm",
+ "security": [],
+ "notices": [],
+ "upgradePaths": [],
+ "features": [],
+ "fixes": []
+}

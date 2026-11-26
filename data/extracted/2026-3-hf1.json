@@ -1,0 +1,71 @@
+{
+ "id": "2026-3-hf1",
+ "version": "2026.3 HF1",
+ "name": "N-central 2026.3 HF1",
+ "kind": "security",
+ "build": "2026.3.1.7",
+ "buildNote": "N-central",
+ "date": "2026-08-02",
+ "dateNote": "Last updated 02-Aug-2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2026.3_HF1_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2026-18577",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2026-18577",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-18577"
+  }
+ ],
+ "notices": [],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "For full release information:",
+   "body": "To review all new features, enhancements, and fixes included in the 2026.3 release, see the 2026.3 Release Notes .",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-2124781",
+     "Veeam 13 Automatic Service Discovery N-central now detects and automatically onboards Veeam Backup & Replication 13 installations.",
+     "Previously, devices running Veeam 13 were not recognized by the service template discovery process, preventing Veeam monitoring services from being deployed automatically. Partners had to manually configure monitoring after installing Veeam 13.",
+     "The N-central Agent has been updated to recognize Veeam 13 and automatically deploy the appropriate Veeam monitoring service templates, restoring the expected onboarding experience."
+    ],
+    [
+     "Automation Manager",
+     "AM-6417",
+     "Updated Built-in Veeam Monitoring Services for Veeam 13 Updated the following built-in Veeam monitoring services to support Veeam Backup & Replication 13: Veeam Failed Jobs Veeam Job Monitor Veeam Sure Job Monitor",
+     "Veeam 13 requires PowerShell 7 (pwsh) for its PowerShell modules. The existing monitoring services used Windows PowerShell, preventing them from collecting monitoring data correctly in Veeam 13 environments.",
+     "The Automation Manager policies have been updated to execute using PowerShell 7, ensuring the built-in monitoring services function correctly with Veeam 13 while remaining compatible with earlier supported Veeam versions."
+    ],
+    [
+     "Automation Manager",
+     "AM-6515",
+     "AMP Monitoring: Resolved Invalid Script Format Errors Resolved an issue that could cause custom Automation Manager Policy (AMP) monitoring services to report a 201: Invalid Script Format error, even when the underlying scripts were valid.",
+     "In certain environments, an invalid Automation Manager token registry state could cause AMP to incorrectly interpret valid monitoring scripts as invalid, resulting in monitoring failures across affected devices.",
+     "This update corrects the Automation Manager token registry handling to prevent invalid registry states from impacting script execution. AMP monitoring services now process valid scripts correctly, eliminating these erroneous validation failures."
+    ],
+    [
+     "Patch Management",
+     "PMCM-11816",
+     "Patch Management: Immediate Pre-download Maintenance Windows No Longer Become Stuck Resolved an issue where immediate pre-download maintenance windows could become permanently stuck in the queue when there were no approved patches available to download.",
+     "Previously, if a pre-download maintenance window found no approved patches, the schedule could fail to complete correctly, preventing subsequent maintenance windows from running until manual intervention.",
+     "This update ensures immediate pre-download maintenance windows complete successfully even when there is nothing to download, allowing queued maintenance windows to continue processing as expected. Patch-on-Boot maintenance windows are unaffected by this change."
+    ],
+    [
+     "Security",
+     "NCCF-2544553",
+     "MFA reset and disable options unavailable for MSP SSO users Resolved an issue where administrators managing users configured with MSP SSO were unable to reset or disable multi-factor authentication (MFA) from the user interface.",
+     "In N-central, the \"Reset MFA\" and \"Disable Two-Factor Authentication\" options were missing for users configured with MSP SSO, preventing administrators from managing MFA through the UI.",
+     "Restored both the \"Reset MFA\" and \"Disable Two-Factor Authentication\" options for MSP SSO users."
+    ]
+   ]
+  }
+ ]
+}

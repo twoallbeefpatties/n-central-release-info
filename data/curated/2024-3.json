@@ -1,0 +1,953 @@
+{
+ "id": "2024-3",
+ "version": "2024.3",
+ "name": "N-central 2024.3",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2024.3.0.16",
+ "buildNote": "N-central",
+ "date": "2024-06-12",
+ "dateNote": "GA announced 12-Jun-2024 (status.n-able.com); page last updated 6/11/2025",
+ "headline": "Critical security fix, N-able Login for on-prem, new Analytics data domains, REST API and Apple management updates",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/2024.3%20Release%20Notes.htm",
+ "supersededBy": "2024.4",
+ "security": [
+  {
+   "cve": "CVE-2024-28200",
+   "severity": "Not stated",
+   "title": "Critical security fix",
+   "body": "Covered by the critical security fix in 2024.3; N-able urges partners to upgrade as soon as possible. The page gives no separate per-CVE description or rating.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2024-28200"
+  },
+  {
+   "cve": "CVE-2024-5322",
+   "severity": "Not stated",
+   "title": "Critical security fix",
+   "body": "Covered by the same critical security fix; no separate per-CVE description or rating on the page.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2024-5322"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade notes",
+   "body": "Tasks may expire if a device's agent is upgraded while the task is scheduled; delays can occur if a restart is pending. Upgrading from before 2023.9 takes longer on on-premises servers due to the PostgreSQL upgrade. Do not reboot if the upgrade appears stuck; check the server console or contact Support."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: N-central Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that disrupted Mac agent communication with N-central servers."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Agents & Probes, 67778)",
+   "body": "Probes on Windows servers with multiple NICs may have communication issues. Workaround: See KBA20020 (Configuring a server with multiple NICs)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Automation Manager, 65712)",
+   "body": "Policies created in Automation Manager 1.6 or earlier may throw \"Failed to create an EndDate\" errors on computers using a different date format. Policies from 1.7+ are unaffected."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Custom Services, 65288)",
+   "body": "Services may show as misconfigured when the device system locale is not English (e.g. decimal comma). Workaround: Contact N-able Technical Support."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-11842)",
+   "body": "Installing on servers with an Nvidia video card (CentOS 7 Nouveau driver) may show a blank screen or Anaconda installer error."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-31030)",
+   "body": "Conditional Access Policies for Azure AD/Entra ID linked users prevent login. Workaround: Use Custom (OpenID Connect) instead."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-10855)",
+   "body": "HDM does not work with the \"Last 5 Tickets\" widget."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Dashboards, 70326)",
+   "body": "Modifying a dashboard tied to many services may cause performance issues in Firefox."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (PSA Integration, 65620)",
+   "body": "Tickets closed in the PSA are not cleared in N-central when the recipient profile uses \"Do not change the Ticket Status\". Workaround: Set a Return to Normal status plus an unused updatable status (or the same status as Return to Normal)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (UI, NCCF-162108)",
+   "body": "Cove icon not lit correctly in the device details features row when Cove Data Protection is installed."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (UI, 68149)",
+   "body": "After renaming, file or registry names may display incorrectly in the Tools tab (Internet Explorer)."
+  }
+ ],
+ "upgradePaths": [
+  "2023.4.0.32",
+  "2023.5.0.12",
+  "2023.6.0.9",
+  "2023.7.0.10+",
+  "2023.8.0.11+",
+  "2023.9.0.25",
+  "2023.9.0.26",
+  "2023.9.1.30",
+  "2024.1.0.17",
+  "2024.2.0.18",
+  "2024.2.0.20"
+ ],
+ "features": [
+  {
+   "title": "N-able Login for on-prem partners",
+   "body": "N-able Login (MSP SSO) is now integrated into N-central; partners using local login are encouraged to switch.",
+   "bullets": [
+    "Security managed to ISO-certified standards with MFA",
+    "Quick access to partner success resources",
+    "Seamless movement to other N-able products (Cove, Take Control, Passportal)",
+    "Entra ID integration planned"
+   ]
+  },
+  {
+   "title": "New data domains in Analytics Direct Data Access",
+   "body": "New data domains available for direct querying or connecting to BI tools, e.g. last agent check-in, last logged-in user, OS version, AV status, CPU cores per server, managed devices by OS.",
+   "bullets": [
+    "Antivirus Status and Threats",
+    "Device Logins",
+    "Firewall Incidents",
+    "Network Bandwidth traffic",
+    "Patch Compliance",
+    "Remote Access",
+    "Usage"
+   ]
+  },
+  {
+   "title": "REST API endpoint additions",
+   "body": "New endpoints, viewable in Swagger at https://<your FQDN>/api-explorer/. New endpoints are released as Preview.",
+   "bullets": [
+    "Create Device Access Group; Create Org Unit Access Group",
+    "Device Custom Property Modify; Org Custom Property Modify",
+    "Create SO; Create Customer; Create Site",
+    "Get User Role by role ID; Add User Role; Users List",
+    "Device List by OrgUnitID"
+   ]
+  },
+  {
+   "title": "Device Management for Apple updates",
+   "body": "Changes to Mac and Apple device management, including DMA deployment at the customer level.",
+   "bullets": [
+    "Improved Mac UI and terminology",
+    "New Mobile Device columns: Status and Managed By",
+    "OS Update monitor for detecting new OS updates",
+    "Symlink to the latest Mac agent for a consistent download link",
+    "DMA available at customer level (previously SO level only)"
+   ]
+  },
+  {
+   "title": "Usability improvements",
+   "body": "Enhancements to device, dashboard and domain user views.",
+   "bullets": [
+    "Device count in the service template Associated Devices table",
+    "Search bar in Dashboard filters",
+    "Password Status and Last Reset Date split into separate columns in Domain User Management",
+    "\"Servers - Linux\" device class for AMP-based custom services",
+    "Serial number search in All Devices and Active Issues"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core",
+   "items": [
+    [
+     "Core",
+     "NCCF-48885",
+     "[Performance] Add additional ON CONFLICT syntax to prevent transaction rollback while processing data on the SubmitQueue",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-204274",
+     "[Performance] NullPointerException on DeviceGet API if device has agent with null reportedosversion",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-206743",
+     "[Performance] Delayed \"deviceList\" Calls Due to Integration Checks with LaunchDarkly causing poor server performance",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-217957",
+     "[Performance] Performance concerns regarding maintenance threads causing issues with RDP connections",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-219391",
+     "[Performance] Multiple users seeing 'Upstream connect error' due to maintenance threads being stuck",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225362",
+     "[Performance] Service degredation and issues sending data to the Analytics warehouse due to blocked threads on QueuedEventFileStore",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225484",
+     "[Performance] Slow load times and uploads due to EventBootstrapper not launched in the eventproduction NCLI command",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225513",
+     "[Performance] Analytics issues with blank dashboards: Startup of EventBufferController disables proper startup of QueuedEventFileStore",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-226794",
+     "[Performance] Slow server causing issues with backup file size and analytics data due to \"waitUntilAllAcknowledgementsAreProcessedForTable\" Timing Out",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-228333",
+     "[Performance] Issues creating custom dashboards from database connections holding for too long while scraping tables",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-239779",
+     "[Performance] Add Indexes to resolve performance issues with the submit queue that cause CPU spikes and unresponsive servers",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-242413",
+     "[Performance] Reduce ModelElementConverter use in repositories to improve performance of API calls",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-248657",
+     "[Performance] Add indexing to prevent slow loading of pages and filters, part one",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-250669",
+     "[Performance] Add indexing to prevent slow loading of pages and filters, part two",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-251896",
+     "[Performance] 'All Devices' view loading issues due to Getting reportedapplianceversion being slow from CustomerListScanTargets",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-253175",
+     "[Performance] Server offline caused by asset discovery submissions that cause service templates to re-apply",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-16285",
+     "[Usability] Add Device count to Service Template Associated Device table",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-16333",
+     "[Usability] Add search bar to dashboard filters",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-17326",
+     "[Usability] Break up Password Status column in Domain User Mgmt into 2 columns",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-17332",
+     "[Usability] Additional Device Class \"Servers - Linux\" Support for AMP-based Custom Services",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-208378",
+     "[Usability] Add search by serial number to the All Devices view",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-208379",
+     "[Usability] Add search by serial number to the Active Issues view",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-15098",
+     "Remove capability to clone Rules on Associations tabs",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-204193",
+     "EDR monitoring fix: Create NCLI command to send status checks of LWT EDR for proper monitoring deployment",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-141453",
+     "Agent Unable to Populate 'Services' and 'Applications' sub-tab of the 'Tools' tab",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-166018",
+     "Several vmware servers reporting that the CIM port is not responding",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-174965",
+     "Cannot Edit Customer or Site Due to XSS Validation on Folder Table",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-194017",
+     "Using Custom UI Port 7777 does not work causing upgrade to fail",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-195401",
+     "Domain User Management - Reset Password option is triggering the save action instead of showing password",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-202536",
+     "After Self Heal finishes, new data is not submitted which results in stale services",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-22403",
+     "System Error Provided, Instead of Permission Error Page for users without Patch permissions",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-226933",
+     "Custom Protocol Handler having to be re-installed every hour when using Remote Desktop",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-227042",
+     "Some agents don´t update to latest version even when configured to always update",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-234513",
+     "Events are not being sent due to hashmaps stating events should not be added to buffer",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-235557",
+     "Azure AD SSO not working with Key Vault configuration with error \"Authority Uri should not have empty path segments\"",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-240593",
+     "Remove mentions of SolarWinds from the Group Policy Deployment Script",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-242479",
+     "VMware-services for vCenter are showing Misconfigured although the actual oid value is a regular value since upgrading probes",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-76412",
+     "Prevent extra deviceIDs and devices to alleviate the loading of extra records during processing",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-117945",
+     "N-central \"Login Name\" Validation Error on Linked Azure AD Accounts",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-171384",
+     "Rare custom services can collide with serviceIDs of new EDR services, preventing their loading",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-215604",
+     "Housekeeping task for EDR failing to start, resulting in EDR monitoring checks not getting applied",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-223386",
+     "Remove deadlocks and improve thread synchronization in N-central eventing for Analytics",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-225324",
+     "Refactor the 'All Devices' page logic to remove redundant ServerUI calls when opening the devices screen",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-232532",
+     "N-central Upgrade Can fail to upgrade due to duplicate keys in `activityresult` database table",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-235960",
+     "Frequent disconnects mid session when using remote control without error",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-238753",
+     "EDR monitoring failing when there is a backlog of transactions waiting to complete",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-240481",
+     "LDAP user should not be available to link in the MSP SSO Provider -> Linked Users tab",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-241153",
+     "Fix redundancy in Last reset date for Password in Domain user Management page now that 'Last Reset Date' is its own column",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-242418",
+     "Errors when creating custom reports in Analytics",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-245333",
+     "Add LWT data reconciliation to EDR Housekeeping to ensure accurate EDR data is presented",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-245338",
+     "Add call to poll devices for missing third party id information to prevent missing EDR monitoring services",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Analytics",
+   "items": [
+    [
+     "Analytics",
+     "DV-5642",
+     "EU can edit the scheduler item's calendar with previous/old dates/months/years",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5726",
+     "UI - If user dismisses export while another is running, UI stops polling for second export",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5728",
+     "UI - exportRequest uses incorrect reportWorkspaceId after setup",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5747",
+     "UI - Report queries wrong dataset after report reset",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5752",
+     "Msvc - Sometimes exportRequests are accepted but exports list is empty",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5778",
+     "Bookmark(filters on report) is not reflecting in scheduler item's preview/sent mails for scheduler service v2",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5780",
+     "Bookmark(filters on report) is not reflecting in report's exports",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5786",
+     "\"nc-analytics/reports/exports/\" has been not calling after \"nc-analytics/reports/exportDismiss\" call",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5789",
+     "Getting 503 Service Unavailable more frequently in dev + stage envs",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5790",
+     "Scheduler Config window Calendar fields are not responding when switching the \"Repeat\" mode from Weekly to Monthly or viceversa",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5791",
+     "(Partially)Incorrect error message is showing when selecting same dates for \"Starting\" and \"Ending\" fields on Scheduler config dialog window",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5800",
+     "Scheduler Service - Insecure logging for ISTIO mtls ingress",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5802",
+     "UI - Requests report status with null workspaceId before workspace is setup",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5809",
+     "Scheduler config is not allowing \"Word\" format to create new scheduler item for Paginated Reports",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5810",
+     "Back button(<) action on Paginated Report's details screen is navigating back to Dashboards List screen instead Paginated Reports List screen",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5812",
+     "All exports buttons are getting enabled when Export is in progress for Paginated reports",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5814",
+     "Scheduler mail delivery getting failed in dev env",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5822",
+     "\"Starting\" and \"Ending\" calendar fields are populating with field validation messages when changing \"Repeat\" type for existing scheduler item",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5823",
+     "\"Send On\" calendar field validation message for \"Repeat\" value \"Does not repeat\" is getting disappeared when clicking out of the calendar field even for invalid date range",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5837",
+     "\"Reload Report\" action for Paginated report's is spinning forever and blocking further actions on report",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5838",
+     "Duplicated toaster message when changing between tabs",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5851",
+     "UI - Not querying status when user opens already refreshing dashboard",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5852",
+     "UI - Stops querying dashboard status while refreshing",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5853",
+     "UI - don't trigger loader on dashboards/reports list after setup process",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5859",
+     "Add missing header to feature flag request",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5862",
+     "Sync in report's details screen is populating with \"Next possible sync:null\" value",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5867",
+     "RequestExportService is not picking up the scheduler item's Report ID(reports/report-schedule-config/list) from the PowerBI Proxy for Paginated Reports",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5891",
+     "\"/reports/exportRequest\" is being aborted when EU navigating back to Reports List screen or switching the paginated report from reports dropdown menu while \"Export config is being collected\"",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5892",
+     "Export download toaster is showing as \"Dashboard\" instead of \"Report\" for Paginated reports",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5906",
+     "Scheduler config with Monthly is not getting processed by scheduler service sending corn",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5908",
+     "\"WORD\" format Paginated Report's Scheduler items are not getting processed by the Scheduler Service in dev",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5909",
+     "Scheduler email attachment suffix is showing as \".undefined\" instead of \".pptx\" for config format type \"Power Point\" for both Dashboards and Reports",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5929",
+     "\"/reports/exportDismiss\" should be removed after successful \"/exportFetch\"",
+     "",
+     ""
+    ],
+    [
+     "Analytics",
+     "DV-5949",
+     "Duplicate Export Download Toaster is appearing on the dashboard/report list screen",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Ecosystem",
+   "items": [
+    [
+     "Ecosystem",
+     "KUIP-4664",
+     "ServerMMS2:componentStatusUpdate Error with processEcosystemUpdate",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem",
+     "KUIP-5889",
+     "Time stamp recorded for migration status for non DNSF integrations in ecosystemm_customer_integration table",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem",
+     "KUIP-5897",
+     "For success calls from new API, the response format is incorrect",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Mac",
+   "items": [
+    [
+     "Mac",
+     "MSAD-3568",
+     "Resize the Mac Command Log iframe to make the 'Close' button visible",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3648",
+     "Enable Self-Healing tab in Monitor details for Mac Devices",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3649",
+     "Update the Self-Healing Action page for Mac devices to have Mac specific options",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3671",
+     "Hide unused Asset tabs that do not apply to Mac devices",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3695",
+     "Add the DMA status icon to the Device Details view",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3696",
+     "The system information icon for Mac OS's was displaying the wrong icon",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3697",
+     "Add DMA 'Commands' dropdown in Mobile devices screen",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3725",
+     "Use the 'Status' column to display if we have gotten a response from DMA about the device",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3727",
+     "Disable 'Old MDM' action buttons if there are no Old MDM devices present",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3743",
+     "Self-Healing for Mac with User provided scripts",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3744",
+     "Self-Healing for Mac audit logging",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3747",
+     "Create Symlink to latest Mac Agent version to generate a consistent download link to latest mac agent",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3769",
+     "Change DMA iframe route in N-central",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3770",
+     "Rename DMA permissions to reflect new DMA UI tab names",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3775",
+     "Add OS Update Monitoring for out-of-the-box Mac Monitoring",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3798",
+     "Add DMA to Customer level in configuration menu for users with appropriate permissions",
+     "",
+     ""
+    ],
+    [
+     "Mac",
+     "MSAD-3851",
+     "Fetch enrollment profile API call doesn't have correct permissions",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Patch Management",
+   "items": [
+    [
+     "Patch Management",
+     "PMCM-5540",
+     "Patches not installing because schedule runs with old classifications",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-7077",
+     "Patches not installing because OnSchedule patches are filtered out on immediate maintenance window + removal of lastKnownClassifications",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-7078",
+     "When the Agent processes immediate windows through the scheduled job, \"OnSchedule\" patches could be installed rather than \"Now\" ones",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-7774",
+     "Prioritize multiple immediate patch windows the proper way",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

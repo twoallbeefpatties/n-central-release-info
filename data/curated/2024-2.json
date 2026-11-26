@@ -1,0 +1,527 @@
+{
+ "id": "2024-2",
+ "version": "2024.2",
+ "name": "N-central 2024.2",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2024.2.0.20",
+ "buildNote": "N-central",
+ "date": "2024-04-18",
+ "dateNote": "GA 18-Apr-2024 per N-able status announcement (page last updated 11-Jun-2025)",
+ "headline": "12 new REST endpoints, CVSS colour coding, Laptop – Mac device class, Cove stock templates, bulk asset updates",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/2024.2%20Release%20Notes.htm",
+ "supersededBy": "2024.3",
+ "security": [
+  {
+   "cve": "CVE-2024-28200",
+   "severity": "Not stated",
+   "title": "Security hardening first shipped in 2023.9 HF1",
+   "body": "Further hardening for the critical fix first shipped in 2023.9 HF1.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2024-28200"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "PostgreSQL upgrade on older versions",
+   "body": "Upgrades from versions before 2023.9 take longer because of the PostgreSQL upgrade. Do NOT reboot the N-central server if the upgrade appears to be stuck. Scheduled tasks may expire if a device's agent is upgraded when the task runs."
+  },
+  {
+   "type": "info",
+   "title": "Performance code drop on 2024.1",
+   "body": "On-prem partners on 2024.1 with the performance code drop should contact support for an additional code drop after upgrading."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Agents & Probes, 67778)",
+   "body": "Probes on Windows servers with multiple NICs may have communication issues. See KBA20020 (Configuring a Server with Multiple NICs)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Automation Manager, 65712)",
+   "body": "Policies built with Automation Manager 1.6 or earlier may fail with EndDate errors on computers using a different date format. Policies from 1.7 or later are not affected."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Custom Services, 65288)",
+   "body": "Custom services may show as misconfigured when the device system locale is not English. Contact N-able Technical Support."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-11842)",
+   "body": "Installing on servers with an Nvidia video card can cause a blank console or Anaconda Installer error (CentOS 7 Nouveau driver bug)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-31030)",
+   "body": "Azure AD/Entra ID linked users cannot log in when Conditional Access Policies are used. Workaround: use Custom (OpenID Connect)."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Core, NCCF-10855)",
+   "body": "The HDM 'Last 5 Tickets' widget does not work."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (Dashboards, 70326)",
+   "body": "Modifying a dashboard linked to many services may cause performance issues in Firefox."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (PSA Integration, 65620)",
+   "body": "Tickets closed in the PSA may not clear in N-central, blocking new tickets for the same issue. Workaround: set a Return to Normal status and a non-used updatable status."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (UI, NCCF-162108)",
+   "body": "The Cove icon in device details may not light up when Cove Data Protection is installed."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (UI, 68149)",
+   "body": "File and Registry names may not display correctly after renaming in the Tools tab in Internet Explorer."
+  },
+  {
+   "type": "known",
+   "title": "Known issue (User Access Management, NCCF-29648)",
+   "body": "Opening N-central in a new tab can show the login screen even though the user is already logged in."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: PME 2.11.2RC (13 May 2024)",
+   "body": "Uses the latest Windows 11 version when upgrading from Windows 10; offline cumulative updates prefer MSU over CAB installers; fixes wrong registry settings applied for the \"Limited to Administrators Only\" profile setting (N-central only)."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.11.0.562 (13 May 2024)",
+   "body": "Adds a firewall status monitor and improves asset information gathering."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: MSP SSO for hosted partners (3 May 2024)",
+   "body": "N-able login with MFA available for hosted partners, with a recommendation to move from local login."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Analytics patch model (30 Apr 2024)",
+   "body": "Patches no longer required (e.g. No Approval or Pending status) are removed from Analytics views and compliance scores."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that disrupted agent-to-server connectivity."
+  }
+ ],
+ "upgradePaths": [
+  "2022.7.1.44",
+  "2023.4.0.32",
+  "2023.5.0.12",
+  "2023.6.0.9",
+  "2023.7.0.10+",
+  "2023.8.0.11+",
+  "2023.9.0.25",
+  "2023.9.0.26",
+  "2023.9.1.30",
+  "2024.1.0.17"
+ ],
+ "features": [
+  {
+   "title": "Security enhancements",
+   "body": "Further hardening for the critical fix first shipped in 2023.9 HF1 (CVE-2024-28200).",
+   "bullets": []
+  },
+  {
+   "title": "New REST API endpoints",
+   "body": "Twelve new GET endpoints, marked \"Preview\" in Swagger at /api-explorer/ (also linked from My Links).",
+   "bullets": [
+    "Organization Units Custom Properties; Device Custom Properties",
+    "Devices List by FilterID; Access Groups; Active Issues; Job Statuses",
+    "User Roles; Organization Units Children; Devices Service Monitor Status",
+    "Standard PSA Credentials Validation; Custom PSA Ticket Details; System Version Information"
+   ]
+  },
+  {
+   "title": "Patch CVSS colour indicators",
+   "body": "CVSS scores in the patch interface get colour indicators, e.g. red for critical (9.0–10.0) and green for low (0.1–3.9).",
+   "bullets": []
+  },
+  {
+   "title": "Laptop – Mac device class",
+   "body": "New \"Laptop – Mac\" class separate from \"Workstations – Mac\", with updated rules and filters and many new out-of-the-box Mac automation scripts.",
+   "bullets": []
+  },
+  {
+   "title": "Cove stock service templates",
+   "body": "Templates with Cove Backup Job Status and Cove App Monitoring services, applied when Cove backup is detected.",
+   "bullets": []
+  },
+  {
+   "title": "Bulk Update Asset Info",
+   "body": "Run Update Asset Info across multiple selected devices from All Devices or Active Issues.",
+   "bullets": []
+  },
+  {
+   "title": "Service template performance",
+   "body": "Applying and re-applying service templates is faster thanks to cached data.",
+   "bullets": []
+  },
+  {
+   "title": "Take Control Mac Viewer 6.00.57",
+   "body": "Viewer update with several fixes.",
+   "bullets": [
+    "Update process issues fixed",
+    "Folder names with special characters",
+    "Faster, more reliable viewer loading",
+    "Dock icon display",
+    "New storage location for session recordings",
+    "German localization fixes"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Core",
+   "items": [
+    [
+     "Core",
+     "NCCF-216121",
+     "Added ThreadLocal caching for integration checks to speed up customerListScanTargets.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-215537",
+     "AssetDiscoJobSubmit returns a query-failed error instead of an invalid session error.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-205439",
+     "Improved performance of applying and reapplying service templates.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-184739",
+     "UI call repeatedly hammered the sysConfigGetByKeys API after the 2023.9 upgrade.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-15119",
+     "String.intern() used by CustomElement beans was slow.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-23375",
+     "Hidden Backup Manager profile added overhead to bulk device changes.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-188756",
+     "ChatGPT script advice now appears in its own box in AI Assisted Scripting.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-17945",
+     "Global Notifications on/off state was hard to distinguish after rebranding.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-15829",
+     "Bulk 'Update Asset Info' button should only show to users with Manage permission.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-72854",
+     "Agent Version filter ignored reportedapplianceversion, returning incorrect results.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-33148",
+     "Agent uninstall requests failed if the device was offline.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-32981",
+     "Interface Health and Traffic services did not load the selected interface on repeat access.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-215925",
+     "Patch Status v2 service was missing from the device monitoring status page.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-209391",
+     "Probe-monitored Windows asset scan did not update Motherboard Serial Number.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-20749",
+     "Bulk device deletion caused a system error (5000 cascading delete).",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-202278",
+     "LaunchDarkly Java SDK upgraded from v6.0 to v7.0.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-202277",
+     "LaunchDarkly SDK upgraded from 5.x to 6.0.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-195486",
+     "Links to SOAP ServerEI/ServerEI2 API JavaDoc were broken.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-193938",
+     "Imported Active Directory users could not be linked to Azure AD SSO provider.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-193075",
+     "WSDL link wrongly redirected using the custom UI port.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192297",
+     "EDR migration status now starts as In_Progress to avoid false error reports.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-191590",
+     "Filtering for devices with Cove in all sites missed Cove devices after upgrade.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-188618",
+     "LaunchDarkly getCustomersWithFeatureEnabled misbehaved on Hosted instances.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-188614",
+     "Deleted EDR services did not reappear after housekeeping maintenance.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-188386",
+     "Added an API Explorer link to the My Links menu.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-187541",
+     "EDR Install Status icon was sometimes hidden on the All Devices page.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-183262",
+     "Take Control deep link missing a parameter caused a NullPointerException.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-169795",
+     "Install did not grant analytics report manage permission to Default admin and other roles.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-163622",
+     "Probe updater now terminates running N-able processes before updating.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-162108",
+     "Device details page now correctly shows whether the Cove feature is enabled.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-15587",
+     "Daylight saving time caused incorrect session expiry, misconfiguring Agent Status services.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-146113",
+     "Windows certificate validation failed in closed environments without revocation server access.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-139883",
+     "Created an agent module to handle Cove Backup Job services.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-137418",
+     "Saving Remote Control settings without a timeout value showed an error popup.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-132839",
+     "ConnectWise API changes required dropping unsupported fields.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-130662",
+     "Filter imports could not detect the name of the filter being imported.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-129738",
+     "Certain PSA customer mapping options made records disappear until refreshed.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-123609",
+     "Created stock service templates for Cove Backup Job Status and Cove App Monitoring.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-121754",
+     "Some manufacturers don't populate Win32_SystemEnclosure, so serial numbers were missing.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-121305",
+     "\"Cannot Sign in Generic SSO user\" error occurred with a Custom IDP provider.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-121065",
+     "Unenroll warning text was not visible when deleting iOS devices.",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-105937",
+     "Agent/probe download screen now shows Debian 11 support.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Ecosystem",
+   "items": [
+    [
+     "Ecosystem",
+     "KUIP-5666",
+     "Ecosystem agent should uninstall after EDR migration if no other integrations are enabled.",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem",
+     "KUIP-5625",
+     "Duplicate ecosystem file downloads caused high network use after agent installation.",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Patch Management",
+   "items": [
+    [
+     "Patch Management",
+     "PMCM-7077",
+     "OnSchedule patches were filtered out of immediate maintenance windows, blocking installs.",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-6926",
+     "Added color indicators to the CVSS column in the patch interface.",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-5924",
+     "Improved locking around Approvals to fix delta approval retrieval issues.",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

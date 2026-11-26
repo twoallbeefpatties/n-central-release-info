@@ -1,0 +1,344 @@
+{
+ "id": "2025-3",
+ "version": "2025.3",
+ "name": "N-central 2025.3",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2025.3.1.09",
+ "buildNote": "Build shown on the 2025.3 page",
+ "date": "2025-07-16",
+ "dateNote": "GA announced 16-Jul-2025 (status.n-able.com)",
+ "headline": "More audit events in Syslog export, SSO session enforcement, discovery pre-check warnings, duplicate MAC exclusion",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.3_Release_Notes.htm",
+ "supersededBy": "2025.3.1",
+ "security": [],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade to 2025.3.1 for a critical security fix",
+   "body": "The page strongly recommends upgrading to 2025.3.1, which includes a critical security fix for a vulnerability that could put the N-central environment at risk. No CVE identifier is given on this page."
+  },
+  {
+   "type": "info",
+   "title": "OS migration when upgrading from before 2025.1",
+   "body": "N-central 2025.1 replaced the underlying OS from CentOS to AlmaLinux. On-premises upgrades from a version earlier than 2025.1 perform a full operating system migration, take longer and have new system requirements; review them before upgrading."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Patch Management Engine 2.13.2 GA (05 Aug 2025)",
+   "body": "FIPS compliance enhancements; engine control over whether end users get Windows Update alerts in the system tray; Foxit Reader detection updated for the rename to \"Foxit PDF Reader\" (registry key change); better handling of incorrect or missing Microsoft product GUIDs in patch metadata."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "User Audit Log Export: additional audit events",
+   "body": "Syslog export now audits more actions.",
+   "bullets": [
+    "Discovery Job creation, editing and deletion",
+    "Device creation via agent install",
+    "Scheduled task creation"
+   ]
+  },
+  {
+   "title": "Session enforcement improvements",
+   "body": "Sessions end when a user's SSO identity changes.",
+   "bullets": [
+    "Linking a user to a new identity provider (e.g. Microsoft Azure) ends the current session and requires a new login",
+    "Removing an SSO provider, manually or by backend constraint, ends sessions for linked users",
+    "Applies to Azure and Generic SSO only; N-able SSO cannot be unlinked"
+   ]
+  },
+  {
+   "title": "Device import warning",
+   "body": "A warning appears when selected devices failed discovery pre-checks for core services (WMI, SNMP, NetBIOS, SSH, Registry Query or Admin Share), since this may cause inaccessibility or mapping issues. You can continue after confirming.",
+   "bullets": []
+  },
+  {
+   "title": "Duplicate MAC address management in Discovery Defaults",
+   "body": "A new table lists MAC addresses assigned to multiple distinct devices, with customer/site name, MAC and device count.",
+   "bullets": [
+    "Select entries and click Exclude to add them to \"MAC Addresses to Exclude\" (removable later)",
+    "Excluded devices are filtered from future scans and from Discovered Assets",
+    "Applies at Partner, SO and Customer levels"
+   ]
+  },
+  {
+   "title": "Continued development of CMMC-compliant N-central",
+   "body": "Work continues on a CMMC-compliant version for partner-hosted on-premises instances, supporting CMMC Level 2 and U.S. DoD cybersecurity requirements.",
+   "bullets": []
+  },
+  {
+   "title": "Ongoing Analytics improvements",
+   "body": "Further investment in scalable analytics groundwork for data-driven decisions and future analytics features.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Most impactful fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-663428",
+     "Blocked reports from Envoy restrictions.",
+     "Some reports failed to load after an Envoy configuration blocked the /reportAction.do endpoint.",
+     "Updated backend configurations to restore access to the affected reports."
+    ],
+    [
+     "Core",
+     "NCCF-626897",
+     "Stale service monitoring from probes.",
+     "Monitoring data appeared outdated when probe communication was interrupted.",
+     "Corrected probe-side handling for continuous, accurate monitoring."
+    ],
+    [
+     "Core",
+     "NCCF-661120",
+     "GSuite login redirect.",
+     "After upgrading to 2025.2.1.8, GSuite users were not redirected to the Google SSO page as expected.",
+     "Fixed redirect logic so users are routed to Google SSO after entering their email."
+    ]
+   ]
+  },
+  {
+   "group": "Performance & UI",
+   "items": [
+    [
+     "Core",
+     "NCCF-649734",
+     "Analytics reporting for an NCOD instance.",
+     "Some hosted environments lacked Analytics data, blocking dashboards and reports.",
+     "Enabled Analytics data capture and availability for the instance."
+    ],
+    [
+     "Core",
+     "NCCF-546488",
+     "Slow device deletion.",
+     "Bulk device deletion slowed due to database locking.",
+     "Optimized the deletion process to reduce database contention."
+    ],
+    [
+     "Core",
+     "NCCF-546103",
+     "LaunchDarkly crash on legacy customers.",
+     "The client crashed for older customers missing creation timestamps.",
+     "Added fallback logic for a missing creation time."
+    ],
+    [
+     "Core",
+     "NCCF-538809",
+     "All Devices view filtering.",
+     "Filtering ignored Service Organization (SO) boundaries.",
+     "Corrected filter logic to respect SO segregation."
+    ],
+    [
+     "Core",
+     "NCCF-566023",
+     "All Devices page performance.",
+     "The page slowed when using the \"More Devices\" filter.",
+     "Optimized the filter for large datasets."
+    ],
+    [
+     "Core",
+     "NCCF-533915",
+     "Take Control early reinstalls.",
+     "Devices were flagged for reinstall prematurely due to recovery logic errors.",
+     "Improved recovery checks to avoid unnecessary reinstalls."
+    ],
+    [
+     "Core",
+     "NCCF-459877",
+     "Device selection in custom property updates.",
+     "Device selections stayed active after custom property edits.",
+     "Selections now clear after changes are applied."
+    ],
+    [
+     "Core",
+     "NCCF-674771",
+     "Slow performance on some hosted instances.",
+     "Hosted servers experienced lag and degraded performance.",
+     "Refined background job processing and cache handling."
+    ],
+    [
+     "Core",
+     "NCCF-39532",
+     "DAO bottleneck causing hangs and event delays.",
+     "In large environments (especially NCOD), background tasks contended for the DAO layer, causing hangs of up to 15 minutes.",
+     "Reworked access paths so tasks run in parallel, removing the bottleneck."
+    ],
+    [
+     "Core",
+     "NCCF-635316",
+     "Inconsistent patch data eventing.",
+     "Patch data events were delayed, requiring manual rescrapes.",
+     "Improved the eventing mechanism to emit patch data in real time."
+    ],
+    [
+     "Core",
+     "NCCF-555050",
+     "High API load from Active Issues scrolling.",
+     "Hierarchy and customer data were occasionally missing from the reporting warehouse.",
+     "Addressed ETL gaps and enforced data completeness checks."
+    ],
+    [
+     "Core",
+     "NCCF-611967",
+     "Excessive API calls in All Devices scrolling.",
+     "Selecting devices triggered one API call per device instead of per page.",
+     "Updated pagination to batch API calls per page."
+    ],
+    [
+     "Core",
+     "NCIP-12385",
+     "Unassigned customers visible in Analytics schedule preview.",
+     "Users could preview schedules involving customers they lacked permission to access.",
+     "Restricted Schedule Management to schedules created by the user."
+    ]
+   ]
+  },
+  {
+   "group": "Integrations & Experience",
+   "items": [
+    [
+     "Core",
+     "NCCF-535280",
+     "Autotask ticket closures.",
+     "Tickets did not close automatically during maintenance events.",
+     "Updated closure logic for consistent Autotask handling."
+    ],
+    [
+     "Core",
+     "NCCF-674670",
+     "Error creating customers with correlated notifications.",
+     "Setup failed because the system looked up a nonexistent profile ID.",
+     "The system now uses the correct correlated profile ID."
+    ],
+    [
+     "Core",
+     "NCCF-652816",
+     "PSA integration stability (ConnectWise / Autotask).",
+     "The export profile was deleted when its customer was removed from ConnectWise or Autotask.",
+     "Changed deletion logic to retain export profiles."
+    ],
+    [
+     "Core",
+     "NCCF-559109",
+     "ConnectWise export data types.",
+     "Exports ignored the difference between Text and Number fields.",
+     "Field export logic now respects data type definitions."
+    ],
+    [
+     "Core",
+     "NCCF-638003",
+     "Asset scans off schedule.",
+     "Scheduled asset scans did not trigger at expected intervals.",
+     "Fixed internal scheduling mechanisms."
+    ],
+    [
+     "Core",
+     "NCCF-606073",
+     "User access control / permissions.",
+     "Misconfigured permissions gave users access to privileged pages.",
+     "Applied permission restrictions to prevent escalated access."
+    ],
+    [
+     "Core",
+     "NCCF-600010",
+     "LDAP to SSO account migration.",
+     "Standard LDAP accounts were wrongly migrated to MSP SSO.",
+     "Refined migration rules to exclude standard LDAP users."
+    ],
+    [
+     "Core",
+     "NCCF-555283",
+     "EDR service assignment.",
+     "EDR monitoring was not assigned automatically to newly onboarded devices.",
+     "Ensured automatic EDR assignment during provisioning."
+    ],
+    [
+     "Core",
+     "NCCF-541976",
+     "Server connectivity to EDS.",
+     "Periodic disconnections from the External Data Store (EDS).",
+     "Improved connection stability and retry mechanisms."
+    ],
+    [
+     "Core",
+     "NCCF-125587",
+     "SNMP parsing for Linux custom types.",
+     "Custom \"String\" entries on Linux systems were parsed incorrectly.",
+     "Fixed string-type handling in SNMP implementations."
+    ]
+   ]
+  },
+  {
+   "group": "Ecoverse, MSAD & Other",
+   "items": [
+    [
+     "Ecoverse",
+     "FSN-11683",
+     "LDAP login name validation after import.",
+     "The non-editable Login Name field showed a validation error, blocking updates.",
+     "Disabled the field for imported LDAP accounts and removed the erroneous validation."
+    ],
+    [
+     "Ecoverse/Core",
+     "NCCF-530680",
+     "Device provisioning and remote access.",
+     "After 2024.6, missing Ecoverse URLs stopped devices from receiving configuration, breaking tools and Take Control.",
+     "Added fallback logic and error handling so provisioning continues."
+    ],
+    [
+     "Core",
+     "NCCF-723031",
+     "PSA system error with Halo customer mapping.",
+     "Errors occurred when mapping customers through Halo PSA.",
+     "Adjusted field validation to resolve the mapping inconsistency."
+    ],
+    [
+     "Core",
+     "NCCF-679715",
+     "Android app 2FA entry clears login fields.",
+     "Switching to an authenticator app cleared server, username and password fields on some Android 15 devices.",
+     "Resolved in the latest Android app version."
+    ],
+    [
+     "MSAD",
+     "MSAD-4688, MSAD-5041",
+     "NC Agent/Probe startup failure.",
+     "Services failed to start when the AM Agent service executable was missing.",
+     "Updated the installer to deploy and verify the executable during startup."
+    ],
+    [
+     "Core",
+     "NCCF-672962",
+     "Incorrect invalidation of agent sessions.",
+     "Agent sessions were misclassified as UI sessions and terminated unnecessarily.",
+     "Updated logic to identify agent-originated sessions."
+    ],
+    [
+     "Core",
+     "NCCF-663257",
+     "Devices not loading from incorrect Cove Backup check.",
+     "Faulty Cove Backup Manager detection stopped all devices from loading.",
+     "Replaced with stricter detection; a Cove sync maintenance task auto-corrects affected devices after Jetty starts."
+    ],
+    [
+     "Core",
+     "NCCF-666647",
+     "Missing audit logs on NCOD servers.",
+     "Certain audit events were not logged in NCOD-hosted environments.",
+     "Restored event capture paths for reliable log generation."
+    ],
+    [
+     "Core",
+     "NCCF-535851",
+     "Scheduled task suspension deleting agent task.",
+     "Suspending a task deleted it from the agent, so re-enabling it ran the task immediately.",
+     "Updated task handling to suspend the agent-side task instead of deleting it."
+    ]
+   ]
+  }
+ ]
+}

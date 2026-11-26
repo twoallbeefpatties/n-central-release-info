@@ -1,0 +1,36 @@
+{
+ "id": "2026-3-hf2",
+ "version": "2026.3 HF2",
+ "name": "N-central 2026.3 HF2",
+ "kind": "security",
+ "build": "2026.3.1.10",
+ "buildNote": "N-central",
+ "date": "2026-08-06",
+ "dateNote": "Last updated 06-Aug-2026",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2026.3_HF2_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2026-18577",
+   "severity": "Not stated",
+   "title": "N-central 2026.3 Hotfix 2 – Additional Mitigation for CVE-2026-18577",
+   "body": "This release supersedes N-central 2026.3 Hotfix 1 (build 2026.3.1.7). To find out everything contained in the 2026.3 release, click this link for the full 2026.3 release notes. For details on what else is included in this hotfix release itself, please click these release notes .",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-18577"
+  }
+ ],
+ "notices": [],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1)"
+ ],
+ "features": [
+  {
+   "title": "N-central 2026.3 Hotfix 2 – Additional Mitigation for CVE-2026-18577",
+   "body": "This release supersedes N-central 2026.3 Hotfix 1 (build 2026.3.1.7). To find out everything contained in the 2026.3 release, click this link for the full 2026.3 release notes. For details on what else is included in this hotfix release itself, please click these release notes .",
+   "bullets": []
+  }
+ ],
+ "fixes": []
+}

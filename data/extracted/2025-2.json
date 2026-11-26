@@ -1,0 +1,297 @@
+{
+ "id": "2025-2",
+ "version": "2025.2",
+ "name": "N-central 2025.2",
+ "kind": "feature",
+ "build": "2025.2.0.13",
+ "buildNote": "",
+ "date": "2026-02-12",
+ "dateNote": "Page lastModified 2026-02-12",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2025.2_Release_Notes.htm",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known Issues",
+   "body": ""
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "N-able SSO Login for Mobile App",
+   "body": "We’ve enhanced N-central Mobile App login by introducing N-able Login (MSP SSO) support, including Multi-Factor Authentication (MFA) and N-able Login configured third-party Identity Providers (IDPs).",
+   "bullets": [
+    "Support for N-able Login (SSO): Users can now authenticate using MSP SSO, including MFA and N-able Login configured third-party IDPs.",
+    "Seamless Authentication Experience: The app now differentiates between local login and SSO login for a streamlined login process."
+   ]
+  },
+  {
+   "title": "User Audit Log Export-Additional Audit Events",
+   "body": "In previous releases, we introduced the ability to export user audit records to a Syslog server capturing specific user-initiated auditing events. Building on this foundation, we are now broadening the scope of our auditing capabilities by adding more events to be recorded and exported to provide greater visibility into user actions and security-related events.",
+   "bullets": [
+    "User Access Group: Creation, cloning, merging, modification, and deletion of groups by customers and devices.",
+    "Service Template: Creation, modification, and deletion of service templates.",
+    "Filter: Creation, cloning, importing, modification, and deletion of filters.",
+    "User Role: Assignment and unassignment of user roles."
+   ]
+  },
+  {
+   "title": "N-central Agent Expanded Linux OS Compatibility",
+   "body": "",
+   "bullets": [
+    "The latest update of the N-Central Linux Agent now offers enhanced support for modern Linux environments, ensuring streamlined installation and robust performance across a broad range of distributions.",
+    "Added support for Linux distributions: AlmaLinux 9 CentOS 9 RHEL 9 Debian 12 Ubuntu 24"
+   ]
+  },
+  {
+   "title": "CVSS Auto-Approval for Patches",
+   "body": "",
+   "bullets": [
+    "The Approve Patch Rule screen now includes an option to define a CVSS (Common Vulnerability Scoring System) score range for automatic patch approvals.",
+    "Users can specify a threshold (e.g., 7.0 to 10.0) to ensure patches addressing high-severity vulnerabilities are approved without manual intervention. This enhancement helps streamline the patching process while allowing organizations to align approvals with their security policies and risk tolerance."
+   ]
+  },
+  {
+   "title": "Asset Details View",
+   "body": "",
+   "bullets": [
+    "Additional \"Managed\" Column in Asset Views to make it easier for users to track and manage active devices: This column will indicate whether a device is Managed or Unmanaged within the Asset View. When a device is deleted and marked as unmanaged in N-central, the Managed column in Asset View will update to \"Unmanaged\", and users can filter to hide or show unmanaged devices. If a previously unmanaged device is re-added, its Managed status will change back to \"Managed\". Users will have the ability to filter out or display \"Unmanaged\" devices."
+   ]
+  },
+  {
+   "title": "Analytics Data Veracity, Consistency & Performance Enhancements",
+   "body": "",
+   "bullets": [
+    "This release introduces major improvements to data reconciliation, monitoring, and performance to ensure greater data accuracy between N-central and Analytics. Also, we have optimized event production processes for better system performance & real-time data accuracy."
+   ]
+  },
+  {
+   "title": "Duplicate Device Names Filtering",
+   "body": "This feature enhances device management in N-central by introducing a new filtering option for duplicate device names and improving visibility into suspected duplicates.",
+   "bullets": [
+    "New \"Duplicate Names\" Filter: Users can now filter out devices with duplicate names for improved data accuracy and streamlined management.",
+    "Device Details View Update: Suspected duplicates are now clearly indicated when a device name matches another in the System Information widget of the Overview tab"
+   ]
+  },
+  {
+   "title": "Expanded Export PDF & CSV",
+   "body": "",
+   "bullets": [
+    "You can now Export the Discovered device list in PDF & CSV formats from Import Discovered Assets view",
+    "Following columns are now added in PDF & CSV exports on All Devices view for detailed device information and improved reporting: Device Serial Number Make Model"
+   ]
+  },
+  {
+   "title": "New “Modify” Capability for Patch Maintenance Windows REST API",
+   "body": "In version 24.6, we introduced a REST API for Patch Maintenance Windows with Create, Delete, and Retrieve capabilities. With version 25.2, we are enhancing this API by adding the ability to Modify existing maintenance windows.",
+   "bullets": []
+  },
+  {
+   "title": "Patch Management Engine (PME) 2.13.1",
+   "body": "This release addresses the issue where ESU updates are detected on devices where they are not supported and then fail to install.",
+   "bullets": [
+    "Patch Management Engine (PME) 2.13.1 GA (May 19th 2025)"
+   ]
+  },
+  {
+   "title": "Removed BSA Most and Least Available Tabs from the Executive Summary Dashboard",
+   "body": "We no longer offer the \"BSA - Most Available Service\" and \"BSA - Least Available Service\" tabs in the Executive Summary Dashboard.",
+   "bullets": []
+  },
+  {
+   "title": "Post GA releases",
+   "body": "Here's a breakdown of our new features and updates released since the GA version of N-central.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-508449",
+     "Fixed an issue where invalid cloud-based requests could prevent DMS from initializing",
+     "DMS wouldn’t start because of incorrect cloud requests, especially when a partner’s ID changed.",
+     "Added checks to handle authorization errors properly and allow DMS to start."
+    ],
+    [
+     "Core",
+     "NCCF-487485",
+     "Improved device cache performance to resolve slowdown issues",
+     "System performance was slow because of too much load on device cache processing.",
+     "Optimized the way data is stored and accessed to improve speed."
+    ],
+    [
+     "Core",
+     "NCCF-469705",
+     "Fixed incorrect query behavior causing unnecessary database searches",
+     "Some database searches were returning too many results, slowing things down.",
+     "Adjusted query rules to return only relevant results"
+    ],
+    [
+     "Core",
+     "NCCF-456137",
+     "Updated syslog settings to ensure correct log filtering",
+     "Some system logs weren’t being captured due to an incorrect configuration.",
+     "Changed the log filtering method to ensure all necessary logs are collected."
+    ],
+    [
+     "Core",
+     "NCCF-418476",
+     "Fixed issue where device names were not reported when executing remote discovery scripts",
+     "Remote discovery scripts were executing but failing to report device names, leading to missing asset data.",
+     "Modified the discovery script to ensure device names are captured and reported correctly."
+    ],
+    [
+     "Core",
+     "NCCF-418089",
+     "Prevented duplicate device records in Enhanced EDR integration",
+     "Duplicate device records were appearing due to missing validation.",
+     "Added a rule to prevent the same device from being added twice."
+    ],
+    [
+     "Core",
+     "NCCF-416878",
+     "Stopped PSA export profiles from being accidentally deleted",
+     "Deleting a customer sometimes removed their PSA export profiles.",
+     "Adjusted the system to keep export profiles unless specifically removed."
+    ],
+    [
+     "Core",
+     "NCCF-347891",
+     "Fixed incorrect formatting in correlated notifications",
+     "Some notifications were incorrectly formatted, making them hard to read.",
+     "Ensured notifications are properly formatted for better readability."
+    ],
+    [
+     "Core",
+     "NCCF-346473",
+     "Fixed intermittent errors in N-able Backup Product Status reporting",
+     "The backup product status sometimes showed as “Unknown,” even when working.",
+     "Improved how status updates are handled to ensure accuracy."
+    ],
+    [
+     "Core",
+     "NCCF-340770",
+     "Ensured notifications reach the right PSA ticket recipients",
+     "Some PSA notifications were not going to the correct recipient.",
+     "Fixed the way task IDs are mapped so notifications go to the right place."
+    ],
+    [
+     "Core",
+     "NCCF-339624",
+     "Fixed issue where \"Update Asset Info When Finished\" wasn’t saved",
+     "The \"Update Asset Info\" setting wasn’t being stored properly, preventing updates.",
+     "Ensured this setting is correctly passed so assets update as expected."
+    ],
+    [
+     "Core",
+     "NCCF-320929",
+     "Optimized probe performance to prevent overload",
+     "Too many tasks were running at once, slowing down the system.",
+     "Adjusted task execution to balance workload and improve system stability."
+    ],
+    [
+     "Core",
+     "NCCF-297292",
+     "Resolved failures occurring during EDR upgrades after updating to N-central 2024.3",
+     "Some upgrades to EDR failed due to missing settings or dependencies.",
+     "Fixed the upgrade process to ensure smooth updates."
+    ],
+    [
+     "Core",
+     "NCCF-215993",
+     "Fixed missing PSA customer mapping records until refresh",
+     "Customer mapping records didn’t appear in PSA until manually refreshed.",
+     "Adjusted caching so records show up immediately."
+    ],
+    [
+     "Core",
+     "NCCF-204222",
+     "Stopped Enhanced EDR data from being accidentally deleted",
+     "If no updates were received, old LWT data was sometimes deleted incorrectly.",
+     "Ensured data is kept even when no new updates come in."
+    ],
+    [
+     "Core",
+     "NCCF-291534",
+     "Fixed Unexpected EDR Redeployment Issue",
+     "EDR was redeploying unexpectedly by ensuring the LWT execution status updates correctly after uninstalling.",
+     "EDR-enabled devices followed the proper installation sequence, while disabled EDR devices correctly updated their status to \"Not Installed\" after uninstallation."
+    ],
+    [
+     "Core",
+     "NCCF-175481",
+     "Removed unnecessary pop-up for Analytics asset inheritance",
+     "Users were getting an unnecessary pop-up when deleting accounts, even when no analytics assets were tied to them.",
+     "Removed the pop-up to simplify user management."
+    ],
+    [
+     "Core",
+     "NCCF-124635",
+     "Fixed error when deleting modified AMP tasks",
+     "Some scheduled task deletions failed because directories weren’t empty.",
+     "Updated the cleanup process to handle non-empty directories correctly."
+    ],
+    [
+     "Core",
+     "NCCF-37336",
+     "Fixed device name displays issues due to hidden characters",
+     "Some Mac and Linux devices added hidden characters to names, breaking UI display.",
+     "Improved input processing to remove unwanted characters."
+    ],
+    [
+     "Core",
+     "NCCF-13307",
+     "Fixed agent installer crashes when checking for duplicate asset tags",
+     "The agent installer crashed if it tried to check for a duplicate asset tag after a failed registration.",
+     "Improved error handling to prevent crashes"
+    ],
+    [
+     "Core",
+     "NCCF-478741",
+     "Fixed Missing M365 Backup Devices in Integrated Cove Backup at SO Level",
+     "Integrated Cove Backup did not display all M365 backup devices at the SO level for end-customers/sites with only M365 devices.",
+     "Optimized how M365 devices are displayed, ensuring better coverage for partners with over 400 customers."
+    ],
+    [
+     "Managed Services for Apple Devices",
+     "MSAD-3254",
+     "Ensured failed agent install commands retry properly",
+     "If an agent install command failed once, it wouldn’t retry.",
+     "Set the system to keep retrying until the installation succeeds."
+    ],
+    [
+     "Core",
+     "NCCF-508372",
+     "Intermittent Login Errors in N-central via MSP SSO",
+     "Users occasionally experience login failures when accessing N-central through MSP SSO. The two commonly observed issues encountered were \"Cannot Sign in MSP SSO User\" errors or unexpected \"Permission Requested\" prompts due to session state handling",
+     "Improved token management by renewing it automatically and session persistence to prevent unintended session loss."
+    ],
+    [
+     "Patch Management",
+     "PMCM-9658",
+     "Fixed agent upgrade resetting Windows Update Registry Keys on devices without Patch Management",
+     "On some devices not using N-able Patch Management an agent upgrade would reset Windows Update Registry Keys",
+     "Ensured devices that do not have Patch Management enabled do not have their registry keys reset."
+    ],
+    [
+     "Autotask PSA",
+     "NCCF-535280",
+     "Fixed: Autotask PSA Integration – Ticket Association Issue in 2025.1.0.57",
+     "Partners using the Autotask PSA integration were previously advised not to upgrade to 2025.1.0.57 due to an issue that caused the removal of the ticket association between Autotask and N-central. This issue prevented tickets from automatically closing when issues were resolved or reopening from N-central.",
+     "Partners can safely proceed with the upgrade without affecting Autotask ticket associations. Automatic ticket closure and reopening functionality have been restored."
+    ],
+    [
+     "Mobile",
+     "MSPA-12678",
+     "Mobile App(iOS & Android) login Authentication Error",
+     "After upgrading N-Central server to 2025.2.0 users were not able to login to the N-Central Mobile App.",
+     "An MFA related Authentication Error has been fixed and users are able to successfully login"
+    ]
+   ]
+  }
+ ]
+}

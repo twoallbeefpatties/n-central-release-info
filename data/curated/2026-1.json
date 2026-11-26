@@ -1,0 +1,411 @@
+{
+ "id": "2026-1",
+ "version": "2026.1",
+ "name": "N-central 2026.1",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2026.1.0.527",
+ "buildNote": "N-central; 2026.1.1.1 for N-central for CMMC Compliance",
+ "date": "2026-03-16",
+ "dateNote": "GA announced 16-Mar-2026 (page last updated 31-Jul-2026)",
+ "headline": "CMMC Compliance edition, UI refresh, authenticated support chat, Script Repository preview, NetPath retirement",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.1_Release_Notes.htm",
+ "supersededBy": "2026.2",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Azure: reboot before upgrading",
+   "body": "Azure partners should reboot their N-central server before starting the 2026.1 upgrade."
+  },
+  {
+   "type": "eol",
+   "title": "NetPath end of support",
+   "body": "NetPath retires on March 2, 2026 and N-central ends support for it in all versions, on-premises and hosted. Existing licensed or active users keep access after upgrading; others no longer see NetPath options, and new installs and Service Organizations don't show it."
+  },
+  {
+   "type": "info",
+   "title": "Upgrading from before 2025.1",
+   "body": "On-premises upgrades from versions earlier than 2025.1 require a full OS migration from CentOS to AlmaLinux, new system requirements, and more time than a standard upgrade."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: agent endpoint change (15 May 2026)",
+   "body": "After updating, agents communicate through a new API endpoint (/dms/services2/ServerMMS3) for better security and reliability."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.14.5 (30 Jul 2026)",
+   "body": "Adds SNI support in the TLS handshake so the Mac agent can register with servers behind TLS-terminating proxies such as Cloudflare."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4.0.16",
+  "2025.4.1.2",
+  "Others: go to 2025.4.1.2 first"
+ ],
+ "features": [
+  {
+   "title": "N-central for CMMC Compliance (on-premises)",
+   "body": "A dedicated version for environments that require CMMC Level 2 compliance.",
+   "bullets": [
+    "Cannot be upgraded in place from a non-CMMC installation; requires a clean install",
+    "Build 2026.1.1.1"
+   ]
+  },
+  {
+   "title": "UI refresh (phased)",
+   "body": "Layout and navigation refresh with no functional changes.",
+   "bullets": [
+    "Lighter pages with less bold text and fewer icons; white general buttons, Apex Teal primary actions",
+    "All Devices: action buttons in one horizontally scrollable row, hidden until a device is selected (Active Issues later)",
+    "Restyled dropdowns, combo boxes and tables; slightly larger buttons",
+    "Left menu starts collapsed, sub-menu logos removed, selected item highlighted, collapse button moved to bottom-right"
+   ]
+  },
+  {
+   "title": "Authenticated in-product support chat",
+   "body": "The chat button now starts a session tied to the user's N-able Login (SSO) and N-able Me account.",
+   "bullets": [
+    "Signed-in users go straight to chat",
+    "Users without an N-able Me account are prompted to create one and get a welcome email",
+    "On-prem customers must upgrade to 2026.1 to regain in-product chat"
+   ]
+  },
+  {
+   "title": "Script Repository and on-demand scripts (Public Preview)",
+   "body": "First phase of a new scripting experience.",
+   "bullets": [
+    "Create, upload, edit and view PowerShell, PowerShell Core, Bash, Shell and Python scripts; categorize by type and OS; assign to SO, Customer or Site",
+    "Run scripts on individual Windows, macOS and Linux devices from the Assets view Actions column, with local or custom credentials",
+    "Scripts tab in the Assets fly-out shows status, start/end, duration and downloadable JSON output",
+    "Planned: bulk execution, centralized task views, scheduling, AI-assisted script generation, multi-layered script policies"
+   ]
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Analytics",
+   "items": [
+    [
+     "Analytics",
+     "DW-682",
+     "Unapplied deleted patches in reporting.",
+     "Deleted \"Not Installed\" patches were still counted in Analytics.",
+     "Excluded them from Analytics; counts may shift."
+    ]
+   ]
+  },
+  {
+   "group": "Patch Management",
+   "items": [
+    [
+     "Patch Management",
+     "PMCM-10788",
+     "Wrong reboot countdown.",
+     "The timer was wrong after postponing.",
+     "Timer shows the correct countdown."
+    ],
+    [
+     "Patch Management",
+     "NCCF-1123978",
+     "Agents can't download from probe cache.",
+     "Probe cache handling issue.",
+     "Corrected cache handling."
+    ]
+   ]
+  },
+  {
+   "group": "Core",
+   "items": [
+    [
+     "Core",
+     "NCCF-1146711",
+     "SSO sign-in failures.",
+     "Some login responses couldn't be parsed.",
+     "Improved SSO token handling."
+    ],
+    [
+     "Core",
+     "NCCF-1094947",
+     "ConnectWise device mapping.",
+     "\"Create New\" returned a 404.",
+     "Fixed the connection path."
+    ],
+    [
+     "Core",
+     "NCCF-1076908",
+     "Agent upgrade failures.",
+     "An outdated internal file.",
+     "Updated file references."
+    ],
+    [
+     "Core",
+     "NCCF-1049176",
+     "Custom services not running.",
+     "Scheduled services were skipped or didn't self-heal.",
+     "Fixed scheduling."
+    ],
+    [
+     "Core",
+     "NCCF-1043379",
+     "EDR/LWT timeouts.",
+     "API timeouts were too short.",
+     "Added longer, configurable timeouts."
+    ],
+    [
+     "Core",
+     "NCCF-1014460",
+     "Tigerpaw setup blocked.",
+     "Outdated version checks.",
+     "Updated validation."
+    ],
+    [
+     "Core",
+     "NCCF-1003837",
+     "Mass device deletion errors.",
+     "Cleanup failed on large batches.",
+     "Improved batch processing."
+    ],
+    [
+     "Core",
+     "NCCF-1003629",
+     "Wrong users provisioned.",
+     "Deselected users were still provisioned.",
+     "Final selections are honored."
+    ],
+    [
+     "Core",
+     "NCCF-988410",
+     "Backup Manager info wouldn't load.",
+     "Empty version numbers broke the UI.",
+     "UI handles missing version data."
+    ],
+    [
+     "Core",
+     "NCCF-962079",
+     "Remote Control failures.",
+     "Corrupted packets stopped the handler.",
+     "Added packet validation."
+    ],
+    [
+     "Core",
+     "NCCF-957016",
+     "Slow All Devices page.",
+     "Version lookups slowed loading.",
+     "Optimized lookups."
+    ],
+    [
+     "Core",
+     "NCCF-932612",
+     "EDR monitoring issues.",
+     "Large responses exceeded limits.",
+     "Increased capacity."
+    ],
+    [
+     "Core",
+     "NCCF-923864",
+     "Group removal errors.",
+     "Permission updates failed.",
+     "Fixed the update process."
+    ],
+    [
+     "Core",
+     "NCCF-879871",
+     "Permission issues shown as system errors.",
+     "Access-denied responses looked like failures.",
+     "Clear permission messages."
+    ],
+    [
+     "Core",
+     "NCCF-881473",
+     "Customer/SO view not refreshing.",
+     "Restricted users saw incomplete updates.",
+     "Refresh always loads the correct view."
+    ],
+    [
+     "Core",
+     "NCCF-859660",
+     "Old task logs not cleaned up.",
+     "Logs without finish times were skipped.",
+     "Logs now expire correctly."
+    ],
+    [
+     "Core",
+     "NCCF-840762",
+     "Azure installs missing waagent.",
+     "Package omitted in some deployments.",
+     "Installed in all Azure setups."
+    ],
+    [
+     "Core",
+     "NCCF-762243",
+     "Scandinavian characters garbled.",
+     "Encoding issue with å, ä, ö.",
+     "Updated encoding."
+    ],
+    [
+     "Core",
+     "NCCF-744241",
+     "EDR not removed when disabled.",
+     "Uninstall didn't trigger.",
+     "Workflow now removes EDR."
+    ],
+    [
+     "Core",
+     "NCCF-746033",
+     "Customer-level notification errors.",
+     "Validation failed on save.",
+     "Updated validation."
+    ],
+    [
+     "Core",
+     "NCCF-302846",
+     "Customer notifications applied to sites.",
+     "Re-saving pushed settings to sites.",
+     "Corrected scoping."
+    ],
+    [
+     "Core",
+     "NCCF-859523",
+     "HTML in self-healing email subjects.",
+     "HTML tags were not stripped.",
+     "Cleaned subject formatting."
+    ],
+    [
+     "Core",
+     "NCCF-594320",
+     "API special characters corrupted.",
+     "ü, ä, ö were saved incorrectly.",
+     "Updated encoding."
+    ],
+    [
+     "Core",
+     "NCCF-1441572",
+     "Windows NT 6.x misidentified.",
+     "OS detection logic error.",
+     "Updated classification."
+    ],
+    [
+     "Core",
+     "NCCF-1403787",
+     "Browser crash on large job lists.",
+     "Job Status had no pagination.",
+     "Added pagination."
+    ],
+    [
+     "Core",
+     "NCCF-1260135",
+     "Halo recipients can't be deleted.",
+     "Recipient logic error.",
+     "Corrected deletion."
+    ],
+    [
+     "Core",
+     "NCCF-1260099",
+     "Halo tickets not auto-closing.",
+     "Service state handling error.",
+     "Tickets close properly."
+    ],
+    [
+     "Core",
+     "NCCF-1255378",
+     "Halo recipient first name not updating.",
+     "Not synced to the user table.",
+     "Updates synchronize."
+    ],
+    [
+     "Core",
+     "NCCF-1094691",
+     "Submit queue delays.",
+     "Long TaskSemaphore waits.",
+     "Improved concurrency."
+    ],
+    [
+     "Core",
+     "NCCF-1090874",
+     "Agent communication fails when the CRL site is blocked.",
+     "Certificate validation issue.",
+     "Improved validation handling."
+    ],
+    [
+     "Core",
+     "NCCF-1090455",
+     "Halo PSA can't create assets.",
+     "Asset creation logic error after 2025.4.0.11.",
+     "Corrected workflow logic."
+    ],
+    [
+     "Core",
+     "NCCF-1080385",
+     "Remote connection limit errors.",
+     "Connection handling issue.",
+     "Improved resource management."
+    ],
+    [
+     "Core",
+     "NCCF-1042177",
+     "Azure SSO sessions expire.",
+     "Sessions expired after 5 minutes following the 2025.4 upgrade.",
+     "Corrected session management."
+    ],
+    [
+     "Core",
+     "NCCF-1052703",
+     "REST API custom org properties error.",
+     "Deserialization failure.",
+     "Improved response handling."
+    ],
+    [
+     "Core",
+     "NCCF-1006162",
+     "False pre-upgrade memory warning.",
+     "Memory validation error.",
+     "Corrected validation."
+    ],
+    [
+     "Core",
+     "NCCF-1001614",
+     "SSH remote control fails under load.",
+     "Poor load handling.",
+     "Improved SSH load handling."
+    ],
+    [
+     "Core",
+     "NCCF-999546",
+     "XMPP roster fails to load.",
+     "Roster loading issue in NCOD.",
+     "Resolved loading logic."
+    ],
+    [
+     "Core",
+     "NCCF-980339",
+     "Session lock contention.",
+     "Index Keeper lock contention.",
+     "Improved session locking."
+    ],
+    [
+     "Core",
+     "NCCF-826285",
+     "Asset update slowdowns.",
+     "Lock contention at task completion.",
+     "Cleaned jobs and optimized locking."
+    ],
+    [
+     "Core",
+     "NCCF-813057",
+     "Azure Edition not recognized.",
+     "Windows Server 202x Datacenter: Azure Edition was unsupported.",
+     "Updated OS recognition."
+    ],
+    [
+     "Core",
+     "NCCF-873999",
+     "Submit queue instability.",
+     "Token refresh impact.",
+     "Improved token refresh."
+    ]
+   ]
+  }
+ ]
+}

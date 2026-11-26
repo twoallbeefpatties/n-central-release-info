@@ -1,0 +1,56 @@
+name: Check for new N-central release notes
+
+on:
+  schedule:
+    - cron: "0 9 * * 1,4" # Mondays and Thursdays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install beautifulsoup4
+
+      - name: Extract release notes (stage 1)
+        run: python3 scripts/extract_releases.py --report /tmp/extract-report.md
+
+      - name: Inject into index.html (stage 3)
+        run: python3 scripts/inject_releases.py | tee /tmp/inject-log.txt
+
+      - name: Build PR body
+        run: |
+          {
+            echo "Automated sync from documentation.n-able.com."
+            echo
+            cat /tmp/extract-report.md
+            echo
+            echo '```'
+            cat /tmp/inject-log.txt
+            echo '```'
+            echo
+            echo "**Before merging:** enrich any release listed above as new/verbatim —"
+            echo "see \`scripts/ENRICHMENT.md\` (stage 2), then re-run"
+            echo "\`python3 scripts/inject_releases.py\` on this branch."
+          } > /tmp/pr-body.md
+
+      - name: Open pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/release-notes-sync
+          commit-message: "Sync N-central release notes data"
+          title: "New/updated N-central release notes detected"
+          body-path: /tmp/pr-body.md
+          add-paths: |
+            data/extracted/
+            index.html

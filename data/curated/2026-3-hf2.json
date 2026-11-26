@@ -1,0 +1,39 @@
+{
+ "id": "2026-3-hf2",
+ "version": "2026.3 HF2",
+ "name": "N-central 2026.3 Hotfix 2",
+ "kind": "security",
+ "status": "superseded",
+ "build": "2026.3.1.10",
+ "buildNote": "N-central and N-central for CMMC Compliance",
+ "date": "2026-08-06",
+ "dateNote": "Last updated 06-Aug-2026",
+ "headline": "Additional hardening for CVE-2026-18577; required even if HF1 was applied",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.3_HF2_Release_Notes.htm",
+ "supersededBy": "2026.3 HF3",
+ "security": [
+  {
+   "cve": "CVE-2026-18577",
+   "severity": "Not stated",
+   "title": "Additional mitigation",
+   "body": "As the investigation into CVE-2026-18577 continues, N-able is expanding protections in response to ongoing monitoring of threat actors as they evolve their attack techniques. This is not a duplicate of earlier communication: HF2 is required even if the earlier hotfix was applied. Hosted (NCOD) instances were mitigated automatically. Agents do not need upgrading for protection, though upgrading is recommended.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-18577"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Hotfix details on the status page",
+   "body": "The page links to a separate status post for the rest of what this hotfix contains: status.n-able.com/2026/08/06/n-central-2026-3-hotfix-2-additional-mitigation-for-cve-2026-18577"
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (HF1)"
+ ],
+ "features": [],
+ "fixes": []
+}

@@ -1,0 +1,43 @@
+{
+ "id": "2025-1-hf1",
+ "version": "2025.1 HF1",
+ "name": "N-central 2025.1 Hotfix 1",
+ "kind": "hotfix",
+ "status": "superseded",
+ "build": "2025.1.1.59",
+ "buildNote": "N-central",
+ "date": "2025-03-11",
+ "dateNote": "Build named in the 11-Mar-2025 GA announcement; page last updated 14-Aug-2025",
+ "headline": "Restores the Autotask ticket link so tickets auto-close and reopen again",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central%202025.1%20HF1.htm",
+ "supersededBy": "2025.2",
+ "security": [],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade to 2025.3.1 recommended",
+   "body": "The page strongly recommends upgrading to 2025.3.1, which includes a critical security fix. No CVE is listed on this page."
+  },
+  {
+   "type": "info",
+   "title": "Autotask PSA partners",
+   "body": "Autotask PSA partners should only upgrade to 2025.1.1.59 or later."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Bug Fixes",
+   "items": [
+    [
+     "Autotask PSA",
+     "NCCF-535280",
+     "Restored Autotask ticket association.",
+     "A 2025.1 issue could remove the ticket link between Autotask and N-central, so tickets didn't close automatically when issues resolved and couldn't be reopened from N-central.",
+     "Fixed in 2025.1.1.59 and later."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "2025-4-hf1",
+ "version": "2025.4 HF1",
+ "name": "N-central 2025.4 Hotfix 1",
+ "kind": "hotfix",
+ "status": "superseded",
+ "build": "2025.4.1.2",
+ "buildNote": "N-central; fixes 2025.4 builds 2025.4.0.9 – 2025.4.0.16",
+ "date": "2025-12-08",
+ "dateNote": "Last updated 08/12/2025 (read as 8-Dec-2025; page metadata modified 22-Dec-2025)",
+ "headline": "Fixes PME patching failures through Windows Software Probe patch cache",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.4_HF1_Release_Notes.htm",
+ "supersededBy": "2026.1",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Don't upgrade to the original 2025.4",
+   "body": "A Windows Software Probe defect (2025.4.0.9+) broke PME patching when patch cache was enabled; patch downloads and cache retrieval were interrupted. macOS and Linux probe patching unaffected. Partners should not upgrade to the original 2025.4 release; those already on it should apply HF1 as soon as possible."
+  },
+  {
+   "type": "info",
+   "title": "Installation",
+   "body": "Install the hotfix on the N-central server. N-central then automatically deploys the updated probe components to Windows Software Probes on 2025.4.0.9 or later and restarts the needed probe services."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Bug Fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-1123978",
+     "Agents were unable to download patches from the N-able probe cache.",
+     "Windows Software Probe caching defect interrupted patch downloads and cache retrieval.",
+     "Updated caching libraries and probe communication modules."
+    ],
+    [
+     "Patch Management",
+     "PMCM-11051",
+     "Corrected communication failures between the File Cache Service Agent (FCSA) and the probe.",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-11059",
+     "Delivered the complete FCSA–probe fix using updated, optimized DLL files.",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

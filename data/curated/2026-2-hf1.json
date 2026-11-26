@@ -1,0 +1,56 @@
+{
+ "id": "2026-2-hf1",
+ "version": "2026.2 HF1",
+ "name": "N-central 2026.2 Hotfix 1",
+ "kind": "hotfix",
+ "status": "superseded",
+ "build": "2026.2.0.17",
+ "buildNote": "N-central server only (not available for CMMC Compliance)",
+ "date": "2026-05-05",
+ "dateNote": "Earliest published HF1 notes dated 05-May-2026 (RC page); GA page last updated 30-Jul-2026",
+ "headline": "Server-only fix for probe SMBIOS ID conflicts blocking device communication",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.2_HF1_Release_Notes.htm",
+ "supersededBy": "2026.3",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "High-risk issue in 2026.2 GA: probe SMBIOS ID conflict",
+   "body": "After an upgrade, if the Windows Software Probe is installed or reinstalled and shares an SMBIOS ID with another Agent or Probe, communication for the affected devices is blocked. Fixed by NCCF-2028662 in 2026.2 HF1; upgrade the server directly to 2026.2 HF1 (download from N-ableMe, login required)."
+  },
+  {
+   "type": "info",
+   "title": "Server-only hotfix",
+   "body": "Agents are not upgraded and stay on their current version; only the server moves to 2026.2.0.17. The HF1 page otherwise repeats the full 2026.2 feature list and bug fix table, shown under 2026.2."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4.0.16",
+  "2025.4.1.2",
+  "2026.1.0.518",
+  "2026.1.0.527",
+  "Others: upgrade to 2025.4.1.2 first"
+ ],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Core Platform",
+   "items": [
+    [
+     "Core",
+     "NCCF-2028662",
+     "Windows Software Probe sharing an SMBIOS ID no longer blocks device communication.",
+     "After installing or reinstalling a Windows Software Probe that shares an SMBIOS ID with another Agent or Probe, communication for affected devices was blocked.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-2028662",
+     "\"6000 Invalid state/status combination\" error fixed.",
+     "Task processing could fail with a 6000 Invalid state/status combination error.",
+     "Corrected task state handling."
+    ]
+   ]
+  }
+ ]
+}

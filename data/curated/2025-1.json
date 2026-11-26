@@ -1,0 +1,159 @@
+{
+ "id": "2025-1",
+ "version": "2025.1",
+ "name": "N-central 2025.1",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2025.1.0.57",
+ "buildNote": "N-central",
+ "date": "2025-03-11",
+ "dateNote": "GA announced 11-Mar-2025 on status.n-able.com; page shows Last updated 08/02/2026",
+ "headline": "OS moves from CentOS 7 to AlmaLinux 9.4; remote control drops Java for the protocol handler",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.1_Release_Notes.htm",
+ "supersededBy": "2025.1 HF1",
+ "security": [],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade to 2025.3.1 recommended",
+   "body": "The page strongly recommends upgrading to 2025.3.1, which includes a critical security fix. No CVE is listed on this page."
+  },
+  {
+   "type": "known",
+   "title": "Azure: data loss when upgrading to 2025.1 or 2025.2",
+   "body": "Customers hosted in Azure may lose data when upgrading to 2025.1 or 2025.2, with no known recovery method. Azure customers are advised to postpone these upgrades until a fix is released."
+  },
+  {
+   "type": "info",
+   "title": "Upgrade is a full OS migration",
+   "body": "Upgrading includes a full operating system migration and system setting changes. Review system requirements, known issues, backups and a recovery plan first."
+  },
+  {
+   "type": "known",
+   "title": "AlmaLinux 9 needs x86-64-v2 CPUs (NCCF-542240)",
+   "body": "Some CPUs, and Hyper-V VMs with certain processor compatibility settings, may not meet the x86-64-v2 requirement."
+  },
+  {
+   "type": "known",
+   "title": "\"Update Asset Info When Finished\" not saved (NCCF-453455)",
+   "body": "The selection on new scheduled tasks is not saved after Save."
+  },
+  {
+   "type": "known",
+   "title": "Upgrading from 2024.6 and below",
+   "body": "Upload the NSP upgrade file through the NAC on port 10000 when upgrading from a version below 2024.6.0.19."
+  },
+  {
+   "type": "known",
+   "title": "Remote control: SSH path not refreshed on Windows (NCCF-506138)",
+   "body": "Web SSH, SSH and Custom remote control on Windows don't ask for an updated path when the saved path is wrong, and show a terminal error instead."
+  },
+  {
+   "type": "known",
+   "title": "Remote control: SSH fails from Mac/Linux clients (NCCF-414079)",
+   "body": "Web SSH, SSH and Custom remote control don't work from Mac or Linux clients."
+  },
+  {
+   "type": "known",
+   "title": "Upgrade disk-space calculation",
+   "body": "The upgrade space calculation depends on the last system backup including historical data (or on deleting backups). A \"Not enough space on the root (/) volume\" error can also block the OS upgrade."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that disrupted agent communication with N-central servers."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Patch Management Engine 2.13 (13 Feb 2025)",
+   "body": "Hybrid online/offline patch detection improves coverage for devices with corrupted Windows Update registry keys, and MSU files are prioritized over CAB for installs."
+  }
+ ],
+ "upgradePaths": [
+  "2024.1.0.0 (pre-AlmaLinux package, NAC port 10000)",
+  "2024.2.0.0 (NAC port 10000)",
+  "2024.3.0.0 (NAC port 10000)",
+  "2024.4.0.0 (NAC port 10000)",
+  "2024.6.0.0",
+  "2025.1.0.X (post-AlmaLinux package)"
+ ],
+ "features": [
+  {
+   "title": "AlmaLinux 9.4 migration",
+   "body": "The N-central server OS moves from CentOS 7 to AlmaLinux 9.4, with updated system requirements and several underlying libraries updated.",
+   "bullets": [
+    "New installs require 64-bit UEFI firmware; restores must target UEFI systems",
+    "SNMP monitoring of host hardware dropped for bare-metal HPE ProLiant Gen9 or older",
+    "USB-connected APC/UPS devices no longer supported on bare-metal servers"
+   ]
+  },
+  {
+   "title": "Remote control uses the Protocol Handler",
+   "body": "Web and Custom Remote Control now use the Protocol Handler, like Remote Desktop, removing the dependency on the deprecated Java file, .jnlp files and the Java Runtime Environment for better compatibility and session reliability.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Included updates",
+   "items": [
+    [
+     "Core",
+     "NCCF-438692",
+     "Take Control automatic installation failure.",
+     "Take Control auto-install failed, and devices showed \"not configured\" even after a successful manual install.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-428597",
+     "Jetty garbage collection and restarts.",
+     "Jetty ran unexpected garbage collection and restarts, making N-central inaccessible on a specific NCOD.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-415461",
+     "Filters on agent check-in not loading.",
+     "Filters on agent check-in did not load in certain cases.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-415121",
+     "Cache write-lock contention.",
+     "GenericDAO.updateCache() took write locks on the whole cache, causing contention, and locked redundantly during unneeded deletion attempts.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-384631",
+     "Analytics Dashboard report missing devices.",
+     "The Analytics Dashboard report did not show all devices or device data.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-380228",
+     "Cache causing page load delays.",
+     "The N-central cache caused page load delays.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-371550",
+     "High API call volume hurting performance.",
+     "High volumes of API calls affected server performance.",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-294612",
+     "System Error on Update Asset Discovery.",
+     "A System Error occurred when running Update Asset Discovery.",
+     ""
+    ]
+   ]
+  }
+ ]
+}

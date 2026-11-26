@@ -1,0 +1,40 @@
+{
+ "id": "2024-2",
+ "version": "2024.2",
+ "name": "N-central 2024.2",
+ "kind": "feature",
+ "build": "2024.2.0.20",
+ "buildNote": "",
+ "date": "2025-11-06",
+ "dateNote": "Last updated 6/11/2025",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/2024.2%20Release%20Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2024-28200",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2024-28200",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2024-28200"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known Issues",
+   "body": "These items for the current version of the N-able N-central software is composed of material issues significantly impacting performance whose cause has been replicated by N-able and where a fix has not yet been released. The list is not exclusive and does not contain items that are under investigation. Any known limitations set forth herein may not impact every customer environment. The N-able N-central software is being provided as it operates today. Any potential modifications, including a specific bug fix or any potential delivery of the same, are not considered part of the current N-able N-central software and are not guaranteed."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "Post GA releases",
+   "body": "",
+   "bullets": [
+    "Security managed by our ISO certified security standards with MFA.",
+    "Quick access to our partner success resources such as knowledge, support, N-able University training, communities, and Market Builder.",
+    "Seamlessly movement between other N-able products such as Cove, Take Control, Passportal, and more."
+   ]
+  }
+ ],
+ "fixes": []
+}

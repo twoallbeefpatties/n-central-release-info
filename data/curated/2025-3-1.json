@@ -1,0 +1,178 @@
+{
+ "id": "2025-3-1",
+ "version": "2025.3.1",
+ "name": "N-central 2025.3.1",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2025.3.1.9",
+ "buildNote": "N-central",
+ "date": "2025-08-13",
+ "dateNote": "GA announced 13-Aug-2025 (status.n-able.com)",
+ "headline": "Security fixes for CVE-2025-8875 and CVE-2025-8876, Device API additions, audit export events",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.3.1_Release_Notes.htm",
+ "supersededBy": "2025.4",
+ "security": [
+  {
+   "cve": "CVE-2025-8875",
+   "severity": "Not stated",
+   "title": "Authenticated vulnerability",
+   "body": "Fixed in 2025.3.1. Exploitation requires authentication, but unpatched on-premises environments remain at risk; on-premises customers must upgrade. CVE details were to follow three weeks after release. N-able recommends enabling MFA, especially on admin accounts.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2025-8875"
+  },
+  {
+   "cve": "CVE-2025-8876",
+   "severity": "Not stated",
+   "title": "Authenticated vulnerability",
+   "body": "Fixed in 2025.3.1 alongside CVE-2025-8875. Exploitation requires authentication; on-premises customers must upgrade.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2025-8876"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known issue: pre-upgrade memory check (NCCF-836008)",
+   "body": "Pre-upgrade checks on 2025.3 servers may report insufficient memory because the kernel upgrade lowered reported system memory. Workarounds: remove unneeded virtual devices, temporarily add 1 GB of memory, or temporarily use a larger cloud instance."
+  },
+  {
+   "type": "info",
+   "title": "OS-Upgrade NSP for 2024.6 HF1 and earlier",
+   "body": "From 2024.6 HF1 and earlier, use the OS-Upgrade NSP file. Choose the NSP file that matches your current version (downloads require login)."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent 1.12.2 (27/08/2025)",
+   "body": "Hotfix for Mac devices intermittently failing to reach N-central servers."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: PME update (15/09/2025, RC only)",
+   "body": "Improved patch history queries, refined ESU detection, and removal of preview patches lacking supersedence metadata."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Analytics (30/09/2025)",
+   "body": "Configuration UI refreshes, Site filters on several reports, and fixes for Network Assessment, Software Inventory and Hardware Inventory (removed external storage no longer counted in Total Disk)."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: PME 2.13.5.5568 (RC 14/10/2025, GA 20/10/2025)",
+   "body": "Fixes supersedence handling for Windows Update Agent cumulative updates so older CUs aren't offered when newer ones are installed."
+  }
+ ],
+ "upgradePaths": [
+  "2025.1.0",
+  "2025.2.x",
+  "2025.3.0",
+  "2024.6.0 (to 2025.3.1)"
+ ],
+ "features": [
+  {
+   "title": "Audit log export (Syslog) additions",
+   "body": "New audit events in the syslog export.",
+   "bullets": [
+    "SSH login/logout",
+    "Scheduled task edit, delete, enable and disable",
+    "Script create, modify and delete"
+   ]
+  },
+  {
+   "title": "Device Management API",
+   "body": "New and extended REST endpoints.",
+   "bullets": [
+    "POST /api/device creates devices",
+    "GET /api/device/{deviceid}/asset now includes application.displayName"
+   ]
+  },
+  {
+   "title": "CMMC-compliant N-central (in development)",
+   "body": "Development continues on a CMMC-compliant on-premises N-central version for CMMC Level 2 alignment.",
+   "bullets": []
+  },
+  {
+   "title": "Asset Metrics (Preview, 08/14/2025)",
+   "body": "CPU and memory graphs under Asset Details > Metrics, with timeframes from the last hour to the last week (default: last day).",
+   "bullets": []
+  },
+  {
+   "title": "Assets View (08/14/2025)",
+   "body": "All columns can be resized and minimized, and Asset Details spacing was improved.",
+   "bullets": []
+  },
+  {
+   "title": "Analytics (08/14/2025)",
+   "body": "Updates to Hardware Inventory, Software Inventory, Patch Compliance and Network Assessment reports. The Patch Status dashboard was removed.",
+   "bullets": [
+    "New Site slicers",
+    "New Patch Compliance data points such as Days Since Approval, Pending (Failed Install) and Days Since Publish Date"
+   ]
+  },
+  {
+   "title": "Patch Management Engine 2.13.3 GA (08/15/2025)",
+   "body": "Improved supersedence handling for incomplete metadata and better applicability for cumulative updates.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug Fixes",
+   "items": [
+    [
+     "Integration and Remote Support",
+     "NCCF-762305",
+     "PSA export fails with long passwords.",
+     "",
+     "Long strings are truncated and sanitized."
+    ],
+    [
+     "Core",
+     "NCCF-533915",
+     "Customer info missing from warehouse.",
+     "",
+     "Improved recovery checks avoid unnecessary reinstalls."
+    ],
+    [
+     "Core",
+     "NCCF-602350",
+     "Take Control setup fails during remote support.",
+     "",
+     "Improved default configuration handling."
+    ],
+    [
+     "Performance, Audit & Data",
+     "NCCF-679885",
+     "HP stock drive mappings cause malformed data.",
+     "",
+     "Updated drive mapping logic and parser validation."
+    ],
+    [
+     "Core",
+     "NCCF-506131",
+     "Duplicate \"DeletedID\" prefix in asset names.",
+     "",
+     "Redundant prefix logic removed and records cleaned up."
+    ],
+    [
+     "Core",
+     "NCCF-230181",
+     "Scheduled tasks stuck on network share.",
+     "",
+     "File lock issues resolved; task completion logic improved."
+    ],
+    [
+     "Core",
+     "NCCF-703826",
+     "Task updates failing due to ID limit.",
+     "",
+     "ID limit increased; a server restart may be needed."
+    ],
+    [
+     "Core",
+     "NCCF-734812",
+     "SSL_read error handling and OpenSSL compatibility.",
+     "",
+     "Enhanced error handling and added OpenSSL error code support."
+    ]
+   ]
+  }
+ ]
+}

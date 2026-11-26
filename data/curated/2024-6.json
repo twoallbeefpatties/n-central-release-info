@@ -1,0 +1,1043 @@
+{
+ "id": "2024-6",
+ "version": "2024.6",
+ "name": "N-central 2024.6",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2024.6.0.19",
+ "buildNote": "GA build (earlier 2024.6 builds .0.11, .0.15, .0.16 also listed)",
+ "date": "2024-12-06",
+ "dateNote": "GA announced 06-Dec-2024 on status.n-able.com; page last updated 06/11/2025",
+ "headline": "Assets View and Analytics reports, Live Chat, audit log export to Syslog, FileVault, Take Control upgrades",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2024.6_Release_Notes.htm",
+ "supersededBy": "2024.6 HF1",
+ "security": [],
+ "notices": [
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that affected agent-to-server communication."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Assets View reboot (10/12/2025)",
+   "body": "Devices can be rebooted from Assets View; the reboot is performed by the UFA."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Lost Mode for N-able DMA (12/2/2025)",
+   "body": "Remote device locking, custom messages and location tracking for lost or stolen assets."
+  },
+  {
+   "type": "info",
+   "title": "Upgrade notes",
+   "body": "Tasks may expire if a device's agent is upgraded while the task is scheduled. Upgrades from versions before 2023.9 include a PostgreSQL upgrade that can take longer; do not reboot the server if the upgrade appears stuck, check the console or contact Support."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: probe servers with multiple NICs (67778)",
+   "body": "Communication issues on Windows probe servers with multiple NICs."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: duplicate Device Import audit records (NCCF-404136)",
+   "body": "Audit export to Syslog may generate duplicate Device Import records."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: Nvidia video card install screen (NCCF-11842)",
+   "body": "Installation on hardware with an Nvidia video card may show a blank or Anaconda screen."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: Conditional Access with Entra ID linked users (NCCF-31030)",
+   "body": "Conditional Access Policies with Azure AD/Entra ID linked users can block logins. Workaround: use Custom OpenID Connect."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: HDM \"Last 5 Tickets\" widget (NCCF-10855)",
+   "body": "HDM does not work with the \"Last 5 Tickets\" widget."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: Firefox dashboard performance (70326)",
+   "body": "Performance issues in Firefox when modifying dashboards with many services."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: PSA tickets not clearing (65620)",
+   "body": "Tickets closed in the PSA may not clear in N-central under certain recipient profile settings."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: custom services under non-English locales (65288)",
+   "body": "Custom services may show as misconfigured under non-English locales."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: old Automation Manager policies (65712)",
+   "body": "Policies from Automation Manager v1.6 or earlier may fail on date format differences."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: Cove icon in device details (NCCF-162108)",
+   "body": "The Cove Data Protection icon may not display correctly in device details."
+  },
+  {
+   "type": "known",
+   "title": "Known issue: Internet Explorer file and registry names (68149)",
+   "body": "File and registry name display issues in Internet Explorer."
+  }
+ ],
+ "upgradePaths": [
+  "2023.4.0.32",
+  "2023.5.0.12",
+  "2023.6.0.9",
+  "2023.7.0.10+",
+  "2023.8.0.11+",
+  "2023.9.0.25",
+  "2023.9.0.26",
+  "2023.9.1.30",
+  "2024.1.0.17",
+  "2024.2.0.18",
+  "2024.2.0.20",
+  "2024.3.0.16",
+  "2024.4.0.11",
+  "2024.6.0.16"
+ ],
+ "features": [
+  {
+   "title": "Assets View and Ecoverse Experience",
+   "body": "More data columns and visual summaries in the new Assets View.",
+   "bullets": [
+    "Columns: external IP, CPU details, OS install date, MAC addresses, logged-in users, cloud info",
+    "Donut and bar chart summaries; saved custom views",
+    "Can show devices across multiple qualifying instances",
+    "On-prem preview requires 2024.6, N-able Login and Analytics opt-in"
+   ]
+  },
+  {
+   "title": "Linux agent moves to the modern unified agent",
+   "body": "The Linux agent is updated to the new unified agent so Linux devices appear in the new Assets View.",
+   "bullets": []
+  },
+  {
+   "title": "Analytics (Preview): printable reports",
+   "body": "A Reports tab joins Dashboards with ten reports, such as AV Status, Hardware Inventory and Managed Devices Summary.",
+   "bullets": [
+    "Export to Excel, CSV, Word, PDF or PowerPoint"
+   ]
+  },
+  {
+   "title": "Live Chat",
+   "body": "Chat with end users in real time through Take Control without starting a full remote session.",
+   "bullets": [
+    "Faster resolution",
+    "Non-intrusive support"
+   ]
+  },
+  {
+   "title": "User Audit Log Export",
+   "body": "Exports user audit records to a Syslog server in near real time for forwarding to a SIEM.",
+   "bullets": []
+  },
+  {
+   "title": "N-central Agent Visibility",
+   "body": "Agent last check-in date and time on All Devices and Device Details.",
+   "bullets": [
+    "Discovery check status (WMI, SNMP, NetBIOS, Admin Share, SSH) visible before device import"
+   ]
+  },
+  {
+   "title": "Apple FileVault Management",
+   "body": "Enable and enforce FileVault encryption on macOS, monitor encryption status, and generate and retrieve recovery keys.",
+   "bullets": []
+  },
+  {
+   "title": "API enhancements",
+   "body": "New REST endpoints.",
+   "bullets": [
+    "Patch maintenance windows: add, delete, retrieve",
+    "Warranty information: add, modify, retrieve",
+    "Agent last check-in time"
+   ]
+  },
+  {
+   "title": "Take Control: out-of-session chat and video",
+   "body": "A Device Details button starts chat, video chat or screen sharing without a full session.",
+   "bullets": []
+  },
+  {
+   "title": "Take Control: Support Toolkit",
+   "body": "A central store for scripts, applications and files to use during remote sessions.",
+   "bullets": []
+  },
+  {
+   "title": "Take Control: multi-monitor support",
+   "body": "Switch monitors in one click; thumbnails reflect the end user's actual monitor layout.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Fixed in GA (build 2024.6.0.19)",
+   "items": [
+    [
+     "Core",
+     "NCCF-428597",
+     "Auditing export performance improvements",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fixed in (build 2024.6.0.16)",
+   "items": [
+    [
+     "Core",
+     "NCCF-415461",
+     "Custom filters updated based on Last Check-in Date",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fixed in (build 2024.6.0.15)",
+   "items": [
+    [
+     "Core",
+     "NCCF-407333",
+     "Last Check-In column does not sort by last check-in time (usability)",
+     "",
+     ""
+    ]
+   ]
+  },
+  {
+   "group": "Fixed in (build 2024.6.0.11)",
+   "items": [
+    [
+     "Automation Manager",
+     "AM-4313",
+     "Exceptions on Probe install (Windows Server 2019/2022) and AM upgrades resolved",
+     "",
+     ""
+    ],
+    [
+     "Automation Manager",
+     "AM-4320",
+     "Leftover Pendo components removed from agent/probe installers",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem Framework",
+     "KUIP-5787",
+     "Auto-uninstall Ecosystem Agent on DNSF standalone devices after migration with no other integrations",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem Framework",
+     "KUIP-6005",
+     "Connection thread handling improved for entity file retrieval",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem Framework",
+     "KUIP-6006",
+     "Connection thread handling improved for middleware communication",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem Framework",
+     "KUIP-6007",
+     "Connection thread handling improved for DNSF communication",
+     "",
+     ""
+    ],
+    [
+     "Ecosystem Framework",
+     "KUIP-6009",
+     "Connection thread handling improved for DNSF communication (second entry)",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-64266",
+     "Verify system-specific agent and probe software downloads at system level",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-64275",
+     "Agent session ID issues corrected",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-72407",
+     "Timeout delay on reports resolved",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-80335",
+     "Syslog audit export configuration limited to users with appropriate permissions",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-104520",
+     "Linux agent hides SSH remote control username in nagent.log",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-132417",
+     "Stored XSS in device configuration summary report fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-132423",
+     "Stored XSS in access role fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-149918",
+     "Sorting performance optimized for Remote Control column with many Take Control devices",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-166675",
+     "Audit: IDP user login tracking",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-166693",
+     "Audit: IDP user logout tracking",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-167438",
+     "Audit: password change events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-169226",
+     "Audit: user profile edit events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-188639",
+     "Audit: user logout events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190243",
+     "Audit: user locked events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190252",
+     "Audit: user unlocked events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190253",
+     "Audit: user enabled events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190254",
+     "Audit: user disabled events",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190256",
+     "Audit: failed login events with attempt count",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190262",
+     "Audit: user deleted from service organization",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190269",
+     "Audit: user deleted from customer",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190271",
+     "Audit: user removed from sites",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190272",
+     "Audit: device manually created by user",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190273",
+     "Audit: device auto-imported via discovery",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190276",
+     "Audit: unmanaged device created by user",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190282",
+     "Audit: device deleted by user",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190287",
+     "Audit: remote control session initiated",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190293",
+     "Audit: remote control session terminated",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190297",
+     "Audit: remote control option enabled",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-190309",
+     "Audit: remote control option disabled",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192224",
+     "Audit: MFA enabled for user",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192225",
+     "Audit: MFA disabled for user",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192231",
+     "Audit: user role created or cloned",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192232",
+     "Audit: user role edited",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192271",
+     "Audit: user role deleted",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192287",
+     "Audit: rule created or cloned",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192288",
+     "Audit: rule edited",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-192289",
+     "Audit: rule deleted",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-193285",
+     "Cancel button on password change fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-204222",
+     "Maintenance task no longer clears LWT data tables",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-215993",
+     "PSA customer mapping records no longer disappear until refreshed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-220165",
+     "JobStatusList NumberFormatException on null string parsing fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-236471",
+     "EDR migration deletes only EDR ecosystem rules",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-253293",
+     "User auditing enabled for hosted instances",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-258511",
+     "Excessive Autotask ticket generation fixed with new REST API",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-259233",
+     "Invalid regular expression error (PSQLException) on parsing fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-260926",
+     "Customer and site unique-name validation corrected",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-261439",
+     "Probe not updating on Assign Probe fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-261897",
+     "Compatibility with Windows Server 2022 Datacenter Azure Edition fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-265642",
+     "device_id always null in custom property value table fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-265884",
+     "Audit: originating N-central IP added to test message",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-267247",
+     "Endpoint added to expose agent status",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-275865",
+     "License usage date column sorting in Professional Mode fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-283429",
+     "Take Control reinstall CryptographicException fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-284080",
+     "Stored XSS via WMI namespace fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-284934",
+     "Analytics timeout and crash after 10 hours fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-289825",
+     "CSRF token validation with null token or request error fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-290738",
+     "Automated OS package update (July 1, 2024)",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-291091",
+     "Blank SSO providers page in Firefox fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-291146",
+     "User list retrieval performance improved",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-296474",
+     "External audit event severity aligned for hosted user actions",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-297292",
+     "EDR upgrade failure after 2024.3 fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-297728",
+     "Uniqueness ensured for LWT integration ID and service type table",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-300691",
+     "Custom protocol handler extended for SSH remote control",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-300696",
+     "Custom protocol handler extended for Telnet remote control",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-300700",
+     "Custom protocol handler for tunneling remote controls on Windows",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-301782",
+     "Custom protocol handler extended for Web remote control",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-301783",
+     "Custom protocol handler extended for Custom remote control",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-302865",
+     "Duplicate device history events in Ecoverse device sync fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-303947",
+     "Windows agent install SSL/TLS trust relationship error fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-306859",
+     "ServerEI devicePropertyList performance improved",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-308879",
+     "Deleting custom services from agent fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-309710",
+     "EDR agent health and threat status checks restored",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-312161",
+     "Incorrect NULL check in isDiscEncryptionEnabled fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-320904",
+     "API pagination beyond page 1 fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-325473",
+     "Agent last check-in time shown on All Devices and Device Details (usability)",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-325753",
+     "Device last check-in times added to public REST API",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-328551",
+     "Password reset link handling in UserCreateEditAuditor fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-328616",
+     "dms_apiaudit.log renamed to dmsservice_apiaudit.log",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-330842",
+     "Path traversal vulnerability fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-333850",
+     "User deprovisioning processed only for externally provisioned users",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-335163",
+     "Monitoring application issue with SQL Server 2022 services fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-339624",
+     "Asset info update setting not passed to DMS fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-341448",
+     "EDR install failure on new computers from aborted LWT install fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-341468",
+     "Audit: originating IP added to all audit messages",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-341509",
+     "Audit: user login events include access level",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-342018",
+     "New table for probe discovery access results",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-343120",
+     "Audit: originating IP address stored",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-344565",
+     "SNMP column shown on Import Discovered Assets screen",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-345693",
+     "Audit: user role creation merged into audit logs",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-355441",
+     "NetBIOS column shown on Import Discovered Assets screen",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-355759",
+     "ADMIN Share column shown on Import Discovered Assets screen",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-355760",
+     "SSH column shown on Import Discovered Assets screen",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-355761",
+     "Registry Query column shown on Import Discovered Assets screen",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-356099",
+     "Error changing filter access from SO-level to Everyone fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-358905",
+     "Front-end XSS mitigation revisions",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-359544",
+     "New log file for agent/probe precheck",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-359678",
+     "Server freeze from Applicancetask DAO cache contention fixed",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-360055",
+     "WMI precheck modified to test using a WMI query",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-361557",
+     "EDS/Fusion audit events include email ID and SO name when missing",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-363763",
+     "Reboot events captured and logged",
+     "",
+     ""
+    ],
+    [
+     "Core",
+     "NCCF-366221",
+     "Device modification audit messages clarified",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-8942",
+     "Patch ordering by CVSS value corrected",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9347",
+     "Unchecking Manage Windows Patching no longer alters Windows Update settings",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9386",
+     "Set maintenance window on device",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9388",
+     "Get maintenance windows for device",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9399",
+     "REST endpoint for deleting maintenance window by schedule ID",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9425",
+     "Delete maintenance window by schedule ID implemented in DMS",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9475",
+     "Successful POST responses return a more descriptive message",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9536",
+     "GET fails on non-patch maintenance windows fixed",
+     "",
+     ""
+    ],
+    [
+     "Patch Management",
+     "PMCM-9645",
+     "Delete maintenance window API permissions corrected",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}

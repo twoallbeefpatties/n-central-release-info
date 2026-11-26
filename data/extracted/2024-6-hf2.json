@@ -1,0 +1,31 @@
+{
+ "id": "2024-6-hf2",
+ "version": "2024.6 HF2",
+ "name": "N-central 2024.6 HF2",
+ "kind": "security",
+ "build": "2024.6.2.5",
+ "buildNote": "",
+ "date": "2025-08-13",
+ "dateNote": "Last updated 13/08/2025",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/N-central_2024.6_HF2_Release_Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2025-8875",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2025-8875",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2025-8875"
+  },
+  {
+   "cve": "CVE-2025-8876",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2025-8876",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2025-8876"
+  }
+ ],
+ "notices": [],
+ "upgradePaths": [],
+ "features": [],
+ "fixes": []
+}

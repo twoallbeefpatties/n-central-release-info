@@ -1,0 +1,321 @@
+{
+ "id": "2025-2",
+ "version": "2025.2",
+ "name": "N-central 2025.2",
+ "kind": "feature",
+ "status": "superseded",
+ "build": "2025.2.0.13",
+ "buildNote": "N-central",
+ "date": "2025-04-03",
+ "dateNote": "GA announced 03-Apr-2025 on status.n-able.com; page last updated 13-Aug-2025",
+ "headline": "N-able Login for mobile, CVSS-based patch auto-approval, Linux OS support, duplicate-name detection",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2025.2_Release_Notes.htm",
+ "supersededBy": "2025.2.1",
+ "security": [],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Upgrade to 2025.3.1 recommended",
+   "body": "The page strongly recommends upgrading to 2025.3.1, which includes a critical security fix. No CVE is listed on this page."
+  },
+  {
+   "type": "known",
+   "title": "Azure: data loss when upgrading to 2025.1 or 2025.2",
+   "body": "Customers hosted in Azure may lose data when upgrading to 2025.1 or 2025.2, with no known recovery method. Azure customers are advised to postpone these upgrades until a fix is released."
+  },
+  {
+   "type": "info",
+   "title": "OnPrem: OS migration from versions before 2025.1",
+   "body": "Upgrading to 2025.2 from anything other than 2025.1 is a full OS migration from CentOS to AlmaLinux, needing more time and new system requirements. Review requirements, back up, have a recovery plan, and consider a parallel upgrade to avoid downtime."
+  },
+  {
+   "type": "eol",
+   "title": "Removed: BSA availability tabs",
+   "body": "The \"BSA - Most Available Service\" and \"BSA - Least Available Service\" tabs were removed from the Executive Summary Dashboard."
+  },
+  {
+   "type": "known",
+   "title": "Upgrades from 2024.6 and earlier",
+   "body": "The NSP upgrade file must be uploaded through the NAC console, which does not support 2FA or SSO."
+  },
+  {
+   "type": "known",
+   "title": "Scheduled backups after fresh install (NCCF-597226)",
+   "body": "Scheduled system backups may not run after a fresh install of 2025.1 or 2025.2. On-demand backups work."
+  },
+  {
+   "type": "known",
+   "title": "Remote control: SSH path not refreshed on Windows (NCCF-506138)",
+   "body": "Web SSH, SSH and Custom remote control on Windows don't ask for an updated path when the saved path is wrong, and show a terminal error instead."
+  },
+  {
+   "type": "known",
+   "title": "Remote control: SSH fails from Mac/Linux clients (NCCF-414079)",
+   "body": "Web SSH, SSH and Custom remote control don't work from Mac or Linux clients."
+  },
+  {
+   "type": "known",
+   "title": "Upgrade disk-space calculation",
+   "body": "The upgrade space calculation depends on the last system backup including historical data (or on deleting backups). A \"Not enough space on the root (/) volume\" error can also block the OS upgrade."
+  },
+  {
+   "type": "postga",
+   "title": "Post-GA: Mac agent v1.12.1 (11 Jun 2025)",
+   "body": "Hotfix for a certificate revocation check issue that disrupted agent communication with N-central servers."
+  }
+ ],
+ "upgradePaths": [
+  "2025.1.0.0",
+  "2025.1.1.0",
+  "2025.2.0.0",
+  "Migration: 2023.9.0.0",
+  "2023.9.1.0",
+  "2024.1.0.0",
+  "2024.2.0.0",
+  "2024.3.0.0",
+  "2024.4.0.0",
+  "2024.6.0.0",
+  "2024.6.1.0"
+ ],
+ "features": [
+  {
+   "title": "N-able SSO for the Mobile App",
+   "body": "The mobile app supports N-able Login (MSP SSO), including MFA and third-party identity providers such as Entra ID. Requires the latest app version.",
+   "bullets": []
+  },
+  {
+   "title": "Expanded audit log export to Syslog",
+   "body": "Syslog audit export adds events for user access groups, service templates, filters and user role assignments.",
+   "bullets": []
+  },
+  {
+   "title": "Linux agent OS support",
+   "body": "Adds AlmaLinux 9, CentOS 9, RHEL 9, Debian 12 and Ubuntu 24.",
+   "bullets": []
+  },
+  {
+   "title": "CVSS auto-approval for patches",
+   "body": "Patch approval rules can use a CVSS score range, such as 7.0 to 10.0, to auto-approve high-severity patches.",
+   "bullets": []
+  },
+  {
+   "title": "\"Managed\" column in Asset Views",
+   "body": "Shows whether devices are managed or unmanaged, with filtering.",
+   "bullets": []
+  },
+  {
+   "title": "Analytics data accuracy",
+   "body": "Improved reconciliation, monitoring and performance between N-central and Analytics.",
+   "bullets": []
+  },
+  {
+   "title": "Duplicate device name detection",
+   "body": "Adds a \"Duplicate Names\" filter and flags suspected duplicates in Device Details.",
+   "bullets": []
+  },
+  {
+   "title": "Expanded exports",
+   "body": "Discovered device lists export to PDF and CSV; All Devices exports add serial number, make and model.",
+   "bullets": []
+  },
+  {
+   "title": "Patch Maintenance Windows REST API",
+   "body": "Adds the ability to modify existing patch maintenance windows.",
+   "bullets": []
+  },
+  {
+   "title": "Patch Management Engine 2.13.1",
+   "body": "Checks WMI for Extended Support licensing before installing ESU updates, preventing failed installs on unsupported OSes.",
+   "bullets": []
+  }
+ ],
+ "fixes": [
+  {
+   "group": "Bug Fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-508449",
+     "Invalid cloud requests, especially after a partner ID change, stopped DMS from starting.",
+     "",
+     "Added checks for authorization errors so DMS can start."
+    ],
+    [
+     "Core",
+     "NCCF-487485",
+     "Heavy load on device cache processing slowed the system.",
+     "",
+     "Optimized how device cache data is stored and accessed."
+    ],
+    [
+     "Core",
+     "NCCF-469705",
+     "Some database searches returned too many results and slowed things down.",
+     "",
+     "Adjusted query rules to return only relevant results."
+    ],
+    [
+     "Core",
+     "NCCF-456137",
+     "Some system logs weren't captured because of a syslog configuration error.",
+     "",
+     "Changed the log filtering method so all necessary logs are collected."
+    ],
+    [
+     "Core",
+     "NCCF-418476",
+     "Remote discovery scripts ran but didn't report device names, causing missing asset data.",
+     "",
+     "Modified the discovery script to capture and report device names correctly."
+    ],
+    [
+     "Core",
+     "NCCF-418089",
+     "Duplicate device records appeared in Enhanced EDR integration due to missing validation.",
+     "",
+     "Added a rule to prevent the same device from being added twice."
+    ],
+    [
+     "Core",
+     "NCCF-416878",
+     "Deleting a customer sometimes removed their PSA export profiles.",
+     "",
+     "Export profiles are now kept unless specifically removed."
+    ],
+    [
+     "Core",
+     "NCCF-347891",
+     "Some notifications were formatted poorly and were hard to read.",
+     "",
+     "Improved notification formatting."
+    ],
+    [
+     "Core",
+     "NCCF-346473",
+     "Backup product status sometimes showed \"Unknown\" even when backups were working.",
+     "",
+     "Improved how status updates are handled."
+    ],
+    [
+     "Core",
+     "NCCF-340770",
+     "Some PSA notifications went to the wrong recipient.",
+     "",
+     "Corrected how task IDs are mapped so notifications reach the right place."
+    ],
+    [
+     "Core",
+     "NCCF-339624",
+     "The \"Update Asset Info When Finished\" setting wasn't saved, which blocked asset updates.",
+     "",
+     "Ensured the setting is passed correctly so assets update as expected."
+    ],
+    [
+     "Core",
+     "NCCF-320929",
+     "Too many tasks running at once slowed the system.",
+     "",
+     "Adjusted task execution to balance workload."
+    ],
+    [
+     "Core",
+     "NCCF-297292",
+     "Some EDR upgrades after updating to N-central 2024.3 failed due to missing settings or dependencies.",
+     "",
+     "Fixed the upgrade process."
+    ],
+    [
+     "Core",
+     "NCCF-215993",
+     "PSA customer mapping records didn't appear until manually refreshed.",
+     "",
+     "Adjusted caching so records appear immediately."
+    ],
+    [
+     "Core",
+     "NCCF-204222",
+     "Old Enhanced EDR data was sometimes deleted when no new updates arrived.",
+     "",
+     "Data is now kept even when no new updates come in."
+    ],
+    [
+     "Core",
+     "NCCF-291534",
+     "EDR redeployed unexpectedly after uninstalling because the LWT execution status wasn't updated correctly.",
+     "",
+     "EDR-enabled devices follow the correct install sequence, and disabled EDR devices update to \"Not Installed\" after uninstall."
+    ],
+    [
+     "Core",
+     "NCCF-175481",
+     "An unnecessary pop-up appeared when deleting accounts, even with no Analytics assets tied to them.",
+     "",
+     "Removed the pop-up."
+    ],
+    [
+     "Core",
+     "NCCF-124635",
+     "Some scheduled task deletions failed because directories weren't empty.",
+     "",
+     "Updated the cleanup process to handle non-empty directories."
+    ],
+    [
+     "Core",
+     "NCCF-37336",
+     "Hidden characters added to Mac and Linux device names broke UI display.",
+     "",
+     "Improved input processing to remove unwanted characters."
+    ],
+    [
+     "Core",
+     "NCCF-13307",
+     "The agent installer crashed when checking for a duplicate asset tag after a failed registration.",
+     "",
+     "Improved error handling to prevent the crash."
+    ],
+    [
+     "Core",
+     "NCCF-478741",
+     "Integrated Cove Backup didn't show all M365 backup devices at the SO level for customers or sites with only M365 devices.",
+     "",
+     "Optimized how M365 devices are displayed, improving coverage for partners with over 400 customers."
+    ],
+    [
+     "Managed Services for Apple Devices",
+     "MSAD-3254",
+     "A failed agent install command didn't retry.",
+     "",
+     "Set the system to keep retrying until installation succeeds."
+    ],
+    [
+     "Core",
+     "NCCF-508372",
+     "Users intermittently got MSP SSO login failures, such as \"Cannot Sign in\" errors or unexpected permission prompts.",
+     "",
+     "Improved token management with automatic renewal and better session persistence."
+    ],
+    [
+     "Patch Management",
+     "PMCM-9658",
+     "On devices without Patch Management, an agent upgrade reset Windows Update registry keys.",
+     "",
+     "Devices without Patch Management enabled no longer have their registry keys reset."
+    ],
+    [
+     "Autotask PSA",
+     "NCCF-535280",
+     "In 2025.1.0.57, an issue removed the ticket association between Autotask and N-central, stopping automatic ticket closure and reopening.",
+     "",
+     "Restored the ticket association and automatic closure and reopening."
+    ],
+    [
+     "Mobile",
+     "MSPA-12678",
+     "After upgrading the server to 2025.2.0, users couldn't log in to the Mobile App (iOS and Android).",
+     "",
+     "Fixed an MFA-related authentication error so users can log in."
+    ]
+   ]
+  }
+ ]
+}

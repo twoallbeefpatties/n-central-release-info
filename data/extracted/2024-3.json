@@ -1,0 +1,43 @@
+{
+ "id": "2024-3",
+ "version": "2024.3",
+ "name": "N-central 2024.3",
+ "kind": "feature",
+ "build": "2024.3.0.16",
+ "buildNote": "",
+ "date": "2025-11-06",
+ "dateNote": "Last updated 6/11/2025",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/RC/Content/2024.3%20Release%20Notes.htm",
+ "security": [
+  {
+   "cve": "CVE-2024-28200",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2024-28200",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2024-28200"
+  },
+  {
+   "cve": "CVE-2024-5322",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2024-5322",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2024-5322"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Known Issues",
+   "body": "These items for the current version of the N-able N-central software is composed of material issues significantly impacting performance whose cause has been replicated by N-able and where a fix has not yet been released. The list is not exclusive and does not contain items that are under investigation. Any known limitations set forth herein may not impact every customer environment. The N-able N-central software is being provided as it operates today. Any potential modifications, including a specific bug fix or any potential delivery of the same, are not considered part of the current N-able N-central software and are not guaranteed."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [
+  {
+   "title": "Post GA releases",
+   "body": "Here's a breakdown of our new features and updates released since the GA version of N-central.",
+   "bullets": []
+  }
+ ],
+ "fixes": []
+}

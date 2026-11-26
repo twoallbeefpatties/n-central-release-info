@@ -1,0 +1,66 @@
+{
+ "id": "2026-3-hf1",
+ "version": "2026.3 HF1",
+ "name": "N-central 2026.3 Hotfix 1",
+ "kind": "hotfix",
+ "status": "superseded",
+ "build": "2026.3.1.7",
+ "buildNote": "N-central",
+ "date": "2026-08-02",
+ "dateNote": "Last updated 02-Aug-2026 (page lists expected release date as TBD)",
+ "headline": "Veeam 13 discovery and monitoring, AMP script-format errors, stuck pre-download windows, MFA controls",
+ "url": "https://documentation.n-able.com/N-central/Release_Notes/draft/Content/N-central_2026.3_HF1_Release_Notes.htm",
+ "supersededBy": "2026.3 HF2",
+ "security": [],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Windows Agent installer doubles to 180 MB",
+   "body": "The Windows Agent installer is now 180 MB, up from 90 MB. Plan for higher bandwidth use and stagger agent upgrades to reduce network load."
+  }
+ ],
+ "upgradePaths": [],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Bug Fixes",
+   "items": [
+    [
+     "Core",
+     "NCCF-2124781",
+     "Veeam 13 Automatic Service Discovery: N-central now detects and automatically onboards Veeam Backup & Replication 13 installations.",
+     "Devices running Veeam 13 were not recognized by service template discovery, so Veeam monitoring services were not deployed automatically and had to be configured by hand.",
+     "The agent now recognizes Veeam 13 and automatically deploys the appropriate Veeam monitoring service templates."
+    ],
+    [
+     "Automation Manager",
+     "AM-6417",
+     "Updated built-in Veeam monitoring services (Veeam Failed Jobs, Veeam Job Monitor, Veeam Sure Job Monitor) for Veeam 13.",
+     "Veeam 13 requires PowerShell 7 (pwsh) for its modules; the existing services used Windows PowerShell and could not collect data.",
+     "The Automation Manager policies now run under PowerShell 7 and stay compatible with earlier supported Veeam versions."
+    ],
+    [
+     "Automation Manager",
+     "AM-6515",
+     "AMP monitoring: resolved erroneous \"201: Invalid Script Format\" errors.",
+     "An invalid Automation Manager token registry state could make AMP treat valid monitoring scripts as invalid, causing monitoring failures across affected devices.",
+     "Corrected token registry handling so valid scripts are processed correctly."
+    ],
+    [
+     "Patch Management",
+     "PMCM-11816",
+     "Immediate pre-download maintenance windows no longer get stuck.",
+     "If an immediate pre-download window found no approved patches, it could stay stuck in the queue and block later maintenance windows until manual intervention.",
+     "These windows now complete even when there is nothing to download. Patch-on-Boot windows are unaffected."
+    ],
+    [
+     "Security",
+     "NCCF-2544553",
+     "MFA reset and disable options restored for MSP SSO users.",
+     "\"Reset MFA\" and \"Disable Two-Factor Authentication\" were missing for users configured with MSP SSO.",
+     "Restored both options for MSP SSO users."
+    ]
+   ]
+  }
+ ]
+}
