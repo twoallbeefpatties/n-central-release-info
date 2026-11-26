@@ -2,16 +2,24 @@
  "id": "2026-3-hf1",
  "version": "2026.3 HF1",
  "name": "N-central 2026.3 Hotfix 1",
- "kind": "hotfix",
+ "kind": "security",
  "status": "superseded",
  "build": "2026.3.1.7",
  "buildNote": "N-central",
  "date": "2026-08-02",
  "dateNote": "Last updated 02-Aug-2026 (page lists expected release date as TBD)",
- "headline": "Veeam 13 discovery and monitoring, AMP script-format errors, stuck pre-download windows, MFA controls",
+ "headline": "Mitigation for CVE-2026-18577, plus Veeam 13 discovery, AMP script-format and MFA fixes",
  "url": "https://documentation.n-able.com/N-central/Release_Notes/draft/Content/N-central_2026.3_HF1_Release_Notes.htm",
  "supersededBy": "2026.3 HF2",
- "security": [],
+ "security": [
+  {
+   "cve": "CVE-2026-18577",
+   "severity": "High",
+   "title": "Authentication bypass and account takeover (initial mitigation)",
+   "body": "An incomplete patch for CVE-2026-18556 allows authentication bypass and account takeover. HF1 ships the initial mitigation; HF2 adds further hardening as attacker techniques evolved.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-18577"
+  }
+ ],
  "notices": [
   {
    "type": "known",

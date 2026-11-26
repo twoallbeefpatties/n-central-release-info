@@ -171,6 +171,13 @@
      "SSL_read error handling and OpenSSL compatibility.",
      "",
      "Enhanced error handling and added OpenSSL error code support."
+    ],
+    [
+     "Core",
+     "NCCF-836008",
+     "Pre-upgrade checks could report insufficient memory when upgrading 2025.3 to 2025.3.1.",
+     "",
+     ""
     ]
    ]
   }

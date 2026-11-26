@@ -1,0 +1,180 @@
+{
+ "id": "2026-4-hf3",
+ "version": "2026.4 HF3",
+ "name": "N-central 2026.4 Hotfix 3",
+ "kind": "security",
+ "build": "2026.4.1.39",
+ "buildNote": "",
+ "date": "2026-11-16",
+ "dateNote": "Last updated November 16, 2026",
+ "url": "https://status.n-able.com/2026/11/16/n-central-2026-4-hf3-release-notes/",
+ "security": [
+  {
+   "cve": "CVE-2026-129271",
+   "severity": "High",
+   "title": "N-central Patch Management Local Privilege Escalation",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129271"
+  },
+  {
+   "cve": "CVE-2026-129272",
+   "severity": "Critical",
+   "title": "MMS3 appliance authentication bypass via predictable passcode",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129272"
+  },
+  {
+   "cve": "CVE-2026-129273",
+   "severity": "High",
+   "title": "Audit Export syslog injection allows root command execution",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129273"
+  },
+  {
+   "cve": "CVE-2026-129274",
+   "severity": "High",
+   "title": "ServerMMS2 task result submission missing authentication",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129274"
+  },
+  {
+   "cve": "CVE-2026-129275",
+   "severity": "High",
+   "title": "repositoryItemGet missing authentication discloses policies",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129275"
+  },
+  {
+   "cve": "CVE-2026-129276",
+   "severity": "Medium",
+   "title": "ServerMMS2 asset data submission missing authentication",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129276"
+  },
+  {
+   "cve": "CVE-2026-129277",
+   "severity": "Medium",
+   "title": "ServerMMS maintenance action read missing authentication",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129277"
+  },
+  {
+   "cve": "CVE-2026-129278",
+   "severity": "Medium",
+   "title": "Take Control audit log tampering without authentication",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129278"
+  },
+  {
+   "cve": "CVE-2026-129279",
+   "severity": "Medium",
+   "title": "Password reset response discrepancy allows user enumeration",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129279"
+  },
+  {
+   "cve": "CVE-2026-129280",
+   "severity": "Critical",
+   "title": "ServerUI SOAP operations missing authorisation checks",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129280"
+  },
+  {
+   "cve": "CVE-2026-129281",
+   "severity": "High",
+   "title": "View-only users can set DeviceExecute configuration",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129281"
+  },
+  {
+   "cve": "CVE-2026-129282",
+   "severity": "High",
+   "title": "Test email sendmail argument injection, missing authorisation",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129282"
+  },
+  {
+   "cve": "CVE-2026-129283",
+   "severity": "High",
+   "title": "N-central custom service import XML external entity injection",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129283"
+  },
+  {
+   "cve": "CVE-2026-129284",
+   "severity": "Medium",
+   "title": "Report Manager and Data Export settings SSRF",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129284"
+  },
+  {
+   "cve": "CVE-2026-129285",
+   "severity": "Medium",
+   "title": "XMPP action response origin validation error",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129285"
+  },
+  {
+   "cve": "CVE-2026-129286",
+   "severity": "Critical",
+   "title": "SIS GenericFiles version path traversal leads to RCE",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129286"
+  },
+  {
+   "cve": "CVE-2026-129287",
+   "severity": "High",
+   "title": "SIS repository parser XML external entity injection",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-129287"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Remote control not available",
+   "body": "Remote control functionality other than Take Control is disabled (re-enabled in HF4). Take Control continues to work as expected."
+  },
+  {
+   "type": "info",
+   "title": "Hosted N-central: no server action required",
+   "body": "NCOD instances are upgraded by N-able; you must still upgrade your Agents and Probes to the latest version."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1)",
+  "2026.3.1 (Hotfix 2)",
+  "2026.3.1 (Hotfix 3)",
+  "2026.3.1 (Hotfix 4)",
+  "2026.4",
+  "2026.4 (Hotfix 1, build 2026.4.0.32)",
+  "2026.4 (Hotfix 2, build 2026.4.1.26)"
+ ],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Core Platform",
+     "NCCF-3359011",
+     "Sign-in page used the wrong server URL for single sign-on and HTTPS redirects.",
+     "On some 2026.4.1 builds the sign-in page used the server’s internal address instead of the configured one.",
+     "Updated the sign-in page to use the configured server address."
+    ],
+    [
+     "Performance & Stability",
+     "NCCF-3299655",
+     "Server component could slow down shortly after every start.",
+     "On large servers a server component’s code cache could fill up.",
+     "Updated the server configuration to improve performance after startup."
+    ]
+   ]
+  }
+ ],
+ "headline": "17 CVE fixes hardening authentication, SOAP authorisation and agent communication"
+}

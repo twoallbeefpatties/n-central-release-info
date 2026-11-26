@@ -1,0 +1,86 @@
+{
+ "id": "2026-4-hf2",
+ "version": "2026.4 HF2",
+ "name": "N-central 2026.4 Hotfix 2",
+ "kind": "security",
+ "build": "2026.4.1.26",
+ "buildNote": "N-central",
+ "date": "2026-11-10",
+ "dateNote": "Last updated November 10, 2026",
+ "headline": "Seven CVE fixes: XXE, OGNL injection, path-traversal RCE; built-in remote control temporarily disabled",
+ "url": "https://status.n-able.com/2026/11/10/n-central-2026-4-hf2-release-notes/",
+ "security": [
+  {
+   "cve": "CVE-2026-125883",
+   "severity": "Critical",
+   "title": "Multiple XXE vulnerabilities",
+   "body": "XML external entity injection issues in N-central XML processing.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125883"
+  },
+  {
+   "cve": "CVE-2026-125878",
+   "severity": "High",
+   "title": "Multiple OGNL injection vulnerabilities",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125878"
+  },
+  {
+   "cve": "CVE-2026-125879",
+   "severity": "High",
+   "title": "Local privilege escalation to root via nable-writable syslog-ng config",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125879"
+  },
+  {
+   "cve": "CVE-2026-125880",
+   "severity": "High",
+   "title": "Stored XSS via MMS3 patch metadata (admin context)",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125880"
+  },
+  {
+   "cve": "CVE-2026-125881",
+   "severity": "Critical",
+   "title": "Schema-hint SSRF via service import schema validation",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125881"
+  },
+  {
+   "cve": "CVE-2026-125882",
+   "severity": "High",
+   "title": "RCE via file repository upload path traversal",
+   "body": "Remote code execution via path traversal in file repository uploads. Credit: Nate Fair, Sprocket Security.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125882"
+  },
+  {
+   "cve": "CVE-2026-91000",
+   "severity": "High",
+   "title": "Insecure IPC channels lead to local privilege escalation",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-91000"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "Built-in remote control temporarily disabled",
+   "body": "N-central's built-in remote-control functionality is unavailable and will be re-enabled in a future fix (re-enabled in HF4). Take Control continues to work as expected."
+  },
+  {
+   "type": "info",
+   "title": "Hosted N-central: no server action required",
+   "body": "NCOD instances are upgraded by N-able; you must still upgrade your Agents and Probes."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1 to Hotfix 4)",
+  "2026.4 (build 2026.4.0.27)",
+  "2026.4 (Hotfix 1, build 2026.4.0.32)"
+ ],
+ "features": [],
+ "fixes": []
+}

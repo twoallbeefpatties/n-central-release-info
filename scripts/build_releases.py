@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Stage 3 of the release-notes pipeline: INJECT.
+"""Stage 3 of the release-notes pipeline: BUILD.
 
 Merges data/extracted/ (verbatim facts from stage 1) with data/curated/
-(AI/human-enriched overlays from stage 2) and rewrites the
-`const RELEASES = [...]` blob in index.html.
+(AI/human-enriched overlays from stage 2) and writes data/releases.json,
+which index.html fetches at load time. CVE enrichment from data/cve/
+(stage 2b, scripts/enrich_cves.py) is bundled into the same file.
 
 Merge rules, per release id:
   * A curated file wins for every field it defines (headline, features,
@@ -18,10 +19,10 @@ Merge rules, per release id:
     "current", everything before it in the chain is "superseded").
 
 Usage:
-    python3 scripts/inject_releases.py [--index PATH] [--check]
+    python3 scripts/build_releases.py [--out PATH] [--check]
 
---check verifies index.html is already up to date (exit 1 if not) without
-writing — useful in CI.
+--check verifies data/releases.json is already up to date (exit 1 if not)
+without writing — useful in CI.
 """
 
 from __future__ import annotations
@@ -30,11 +31,14 @@ import argparse
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 EXTRACTED_DIR = REPO_ROOT / "data" / "extracted"
 CURATED_DIR = REPO_ROOT / "data" / "curated"
+CVE_DIR = REPO_ROOT / "data" / "cve"
+DEFAULT_OUT = REPO_ROOT / "data" / "releases.json"
 
 FIELD_ORDER = [
     "id", "version", "name", "kind", "status", "build", "buildNote",
@@ -71,49 +75,12 @@ def auto_headline(rec: dict) -> str:
     return ", ".join(titles) if titles else "Feature release"
 
 
-def merge_release(extracted: dict | None, curated: dict | None) -> tuple[dict, list[str]]:
-    """Curated overlay wins for every field it defines; extracted fills the rest.
-
-    Facts are never force-merged into curated records — instead drift notes
-    are returned so the enrichment step (scripts/ENRICHMENT.md) can decide.
-    """
+def merge_release(extracted: dict | None, curated: dict | None) -> dict:
+    """Curated overlay wins for every field it defines; extracted fills the rest."""
     base = dict(extracted or {})
     overlay = dict(curated or {})
     rec = {**base, **overlay}
-    drift: list[str] = []
-
-    if extracted and curated:
-        def split_keys(field: str) -> set[str]:
-            return {k for k in re.split(r"[,\s]+", field) if k}
-
-        curated_keys = {
-            k for g in curated.get("fixes", []) for it in g.get("items", [])
-            for k in split_keys(it[1])
-        }
-        extracted_keys = {
-            k for g in extracted.get("fixes", []) for it in g.get("items", [])
-            for k in split_keys(it[1])
-        }
-        new_keys = extracted_keys - curated_keys
-        if new_keys:
-            drift.append(
-                f"{rec['version']}: source page has fix keys not in curated data: "
-                + ", ".join(sorted(new_keys))
-            )
-
-        curated_cves = {s["cve"] for s in curated.get("security", [])}
-        new_cves = {s["cve"] for s in extracted.get("security", [])} - curated_cves
-        if new_cves:
-            drift.append(
-                f"{rec['version']}: source page mentions CVEs not in curated data: "
-                + ", ".join(sorted(new_cves))
-            )
-
-        if extracted.get("build") and curated.get("build") and extracted["build"] != curated["build"]:
-            drift.append(
-                f"{rec['version']}: build differs (source {extracted['build']} "
-                f"vs curated {curated['build']})"
-            )
+    rec.pop("driftIgnore", None)  # curation metadata, not site data
 
     rec.setdefault("headline", auto_headline(rec))
     for key, default in (
@@ -122,9 +89,56 @@ def merge_release(extracted: dict | None, curated: dict | None) -> tuple[dict, l
     ):
         rec.setdefault(key, default)
     ordered = {k: rec[k] for k in FIELD_ORDER if k in rec} | {
-        k: v for k, v in rec.items() if k not in FIELD_ORDER
+        k: v for k, v in rec.items() if k not in FIELD_ORDER and k != "driftIgnore"
     }
-    return ordered, drift
+    return ordered
+
+
+def fix_keys(rec: dict) -> set[str]:
+    return {
+        k for g in rec.get("fixes", []) for it in g.get("items", [])
+        for k in re.split(r"[,\s]+", it[1]) if k
+    }
+
+
+def compute_drift(extracted: dict, curated: dict, curated_all: dict[str, dict]) -> list[str]:
+    """Facts are never force-merged into curated records — drift notes let the
+    enrichment step (scripts/ENRICHMENT.md) decide.
+
+    Suppressed as non-drift:
+      * fix keys that another curated release of the same family already has
+        (hotfix pages roll up their parent's whole table);
+      * CVEs / keys listed in the curated file's "driftIgnore" field
+        (e.g. a CVE that only appears as example text on the source page).
+    """
+    drift: list[str] = []
+    version = curated.get("version") or extracted.get("version", "?")
+    ignore = curated.get("driftIgnore", {})
+    family = base_family(version)
+    family_keys: set[str] = set()
+    for other in curated_all.values():
+        if base_family(other.get("version", "")) == family:
+            family_keys |= fix_keys(other)
+
+    new_keys = (fix_keys(extracted) - fix_keys(curated) - family_keys
+                - set(ignore.get("keys", [])))
+    if new_keys:
+        drift.append(f"{version}: source page has fix keys not in curated data: "
+                     + ", ".join(sorted(new_keys)))
+
+    curated_cves = {s["cve"] for s in curated.get("security", [])}
+    new_cves = ({s["cve"] for s in extracted.get("security", [])} - curated_cves
+                - set(ignore.get("cves", [])))
+    if new_cves:
+        drift.append(f"{version}: source page mentions CVEs not in curated data: "
+                     + ", ".join(sorted(new_cves)))
+
+    if extracted.get("build") and curated.get("build") and \
+            extracted["build"] != curated["build"] and \
+            extracted["build"] != ignore.get("build"):
+        drift.append(f"{version}: build differs (source {extracted['build']} "
+                     f"vs curated {curated['build']})")
+    return drift
 
 
 def compute_status(releases: list[dict], pinned: set[str]) -> None:
@@ -154,14 +168,14 @@ def compute_status(releases: list[dict], pinned: set[str]) -> None:
             rec["status"] = "superseded"
             rec["supersededBy"] = family_members[idx + 1]["version"]
             continue
-        # Latest in its family: superseded only by a newer feature release,
-        # unless it is a security hotfix line (kept current for that branch)
-        # or the newest release overall.
+        # Latest in its family: superseded by the next newer feature release
+        # (which rolls the family's fixes forward); the newest family's tip
+        # stays "current".
         newer_features = [
             f for f in features
             if version_sort_key(base_family(f["version"])) > version_sort_key(family)
         ]
-        if newer_features and rec.get("kind") != "security":
+        if newer_features:
             nxt = min(newer_features, key=lambda r: version_sort_key(r["version"]))
             rec["status"] = "superseded"
             rec["supersededBy"] = nxt["version"]
@@ -170,10 +184,36 @@ def compute_status(releases: list[dict], pinned: set[str]) -> None:
             rec["supersededBy"] = None
 
 
+def load_cves(releases: list[dict]) -> dict[str, dict]:
+    """Bundle enrichment for every CVE referenced by a release.
+
+    data/cve/<id>.json files are written by scripts/enrich_cves.py; only the
+    fields the site needs are copied through. CVEs without a cache entry (or
+    whose lookup found nothing) are simply omitted — the site falls back to
+    the curated severity/body.
+    """
+    referenced = {s["cve"] for r in releases for s in r.get("security", [])}
+    out: dict[str, dict] = {}
+    for cve_id in sorted(referenced):
+        f = CVE_DIR / f"{cve_id}.json"
+        if not f.is_file():
+            continue
+        rec = json.loads(f.read_text(encoding="utf-8"))
+        if rec.get("notFound"):
+            continue
+        out[cve_id] = {
+            k: rec[k]
+            for k in ("score", "severity", "vector", "cvssVersion", "description", "published")
+            if rec.get(k) is not None
+        }
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--index", default=str(REPO_ROOT / "index.html"))
-    ap.add_argument("--check", action="store_true", help="Verify index.html is current; don't write")
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--check", action="store_true",
+                    help="Verify data/releases.json is current; don't write")
     args = ap.parse_args()
 
     extracted = load_dir(EXTRACTED_DIR)
@@ -185,9 +225,9 @@ def main() -> int:
     ids = sorted(set(extracted) | set(curated))
     releases, drift = [], []
     for i in ids:
-        rec, notes = merge_release(extracted.get(i), curated.get(i))
-        releases.append(rec)
-        drift.extend(notes)
+        releases.append(merge_release(extracted.get(i), curated.get(i)))
+        if i in extracted and i in curated:
+            drift.extend(compute_drift(extracted[i], curated[i], curated))
     pinned = {i for i in curated if curated[i].get("status")}
     compute_status(releases, pinned)
     releases.sort(key=lambda r: (r.get("date") or "", version_sort_key(r["version"])), reverse=True)
@@ -200,35 +240,28 @@ def main() -> int:
         for d in drift:
             print(f"  - {d}")
 
-    index_path = Path(args.index)
-    html = index_path.read_text(encoding="utf-8")
-    blob = re.search(r"const RELEASES = \[.*?\];\n", html, re.S)
-    if not blob:
-        print("ERROR: could not locate `const RELEASES = [...]` in index.html", file=sys.stderr)
-        return 1
+    doc = {
+        "generated": date.today().isoformat(),
+        "releases": releases,
+        "cves": load_cves(releases),
+    }
 
-    serialized = json.dumps(releases, separators=(",", ":"), ensure_ascii=False)
-    new_html = html.replace(blob.group(0), f"const RELEASES = {serialized};\n", 1)
+    out_path = Path(args.out)
+    serialized = json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
+    old = out_path.read_text(encoding="utf-8") if out_path.is_file() else ""
 
-    # Refresh the "from X to Y" range text shown in the page chrome.
-    feature_versions = [r["version"] for r in releases if r.get("kind") == "feature"]
-    if feature_versions:
-        lo = min(feature_versions, key=version_sort_key)
-        hi = max(feature_versions, key=version_sort_key)
-        new_html = re.sub(
-            r"from \d{4}\.\d+(?:\.\d+)* to \d{4}\.\d+(?:\.\d+)*",
-            f"from {lo} to {hi}",
-            new_html,
-        )
+    def content(s: str) -> str:
+        # ignore the volatile "generated" stamp when comparing
+        return re.sub(r'"generated": "[^"]*"', '"generated": ""', s)
 
-    if new_html == html:
-        print("index.html already up to date.")
+    if content(old) == content(serialized):
+        print(f"{out_path} already up to date.")
         return 0
     if args.check:
-        print("index.html is OUT OF DATE — run scripts/inject_releases.py", file=sys.stderr)
+        print(f"{out_path} is OUT OF DATE — run scripts/build_releases.py", file=sys.stderr)
         return 1
-    index_path.write_text(new_html, encoding="utf-8")
-    print(f"Wrote {index_path} ({len(releases)} releases).")
+    out_path.write_text(serialized, encoding="utf-8")
+    print(f"Wrote {out_path} ({len(releases)} releases, {len(doc['cves'])} enriched CVEs).")
     return 0
 
 

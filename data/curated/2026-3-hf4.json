@@ -3,14 +3,14 @@
  "version": "2026.3 HF4",
  "name": "N-central 2026.3 Hotfix 4",
  "kind": "security",
- "status": "current",
+ "status": "superseded",
  "build": "2026.3.1.14",
  "buildNote": "N-central and N-central CMMC",
  "date": "2026-09-05",
  "dateNote": "Last updated 05-Sep-2026",
  "headline": "Critical pre-authenticated remote code execution fix for CVE-2026-86218",
  "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.3_HF4_Release_Notes.htm",
- "supersededBy": null,
+ "supersededBy": "2026.4",
  "security": [
   {
    "cve": "CVE-2026-86218",

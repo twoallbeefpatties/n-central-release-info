@@ -1,0 +1,62 @@
+{
+ "id": "2026-4-hf1",
+ "version": "2026.4 HF1",
+ "name": "N-central 2026.4 Hotfix 1",
+ "kind": "security",
+ "build": "2026.4.0.32",
+ "buildNote": "re-released; 2026.4.0.31 is equivalent unless PMCM-12156 applies",
+ "date": "2026-11-02",
+ "dateNote": "Last updated November 2, 2026",
+ "headline": "AlmaLinux OS security updates: critical kernel fix CVE-2026-98432, CA-trust and Brotli patches",
+ "url": "https://web.archive.org/web/20261117052636/https://status.n-able.com/2026/11/02/n-central-2026-4-hotfix-1-cve-2026-98432-cve-2026-111497-and-cve-2026-114406/",
+ "security": [
+  {
+   "cve": "CVE-2026-98432",
+   "severity": "Critical",
+   "title": "Linux kernel memory corruption via timed network requests",
+   "body": "Critical-rated (CVSS 9.8) Linux kernel vulnerability that a remote attacker could exploit with specially timed network requests to crash the system or potentially corrupt memory. Fixed by updating the AlmaLinux 9 operating system packages.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-98432"
+  },
+  {
+   "cve": "CVE-2026-111497",
+   "severity": "Critical",
+   "title": "Brotli decoder vulnerability (N-central not affected)",
+   "body": "N-central does not use the affected Brotli decoder and is not vulnerable; the OS package update is applied as a best practice.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-111497"
+  },
+  {
+   "cve": "CVE-2026-114406",
+   "severity": "Medium",
+   "title": "Removal of root CA trust for weak eMudhra intermediates",
+   "body": "Removes trust for root CA certificates that signed weak intermediate certificates issued by eMudhra, which could otherwise let a man-in-the-middle attacker issue certificates that clients using the system CA store would trust.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-114406"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Re-released as build 2026.4.0.32",
+   "body": "If you already upgraded to 2026.4.0.31 there is no need to upgrade to .32; the newer build only adds changes to accommodate servers that had the PMCM-12156 performance code drop applied."
+  },
+  {
+   "type": "postga",
+   "title": "PMCM-12156: faster patch-vulnerability data processing",
+   "body": "Improved performance when many devices submit patch vulnerability data; the server previously ran a separate database query per submitted vulnerability."
+  },
+  {
+   "type": "info",
+   "title": "Source post removed from status.n-able.com",
+   "body": "N-able has taken the HF1 release notes post down; this entry links to the Wayback Machine snapshot from 17 Nov 2026."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1 to Hotfix 4)",
+  "2026.4 (build 2026.4.0.27)"
+ ],
+ "features": [],
+ "fixes": []
+}

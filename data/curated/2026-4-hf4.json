@@ -1,0 +1,62 @@
+{
+ "id": "2026-4-hf4",
+ "version": "2026.4 HF4",
+ "name": "N-central 2026.4 Hotfix 4",
+ "kind": "security",
+ "build": "2026.4.1.40",
+ "buildNote": "",
+ "date": "2026-11-21",
+ "dateNote": "Last updated November 21, 2026",
+ "url": "https://status.n-able.com/2026/11/21/n-central-2026-4-hf4-release-notes/",
+ "security": [
+  {
+   "cve": "CVE-2026-114938",
+   "severity": "High",
+   "title": "Oracle Java SE Compiler vulnerability",
+   "body": "Updates the Java package used by N-central. Difficult-to-exploit vulnerability in Oracle Java SE that could allow an unauthenticated network attacker to take over the Java runtime.",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-114938"
+  }
+ ],
+ "notices": [
+  {
+   "type": "postga",
+   "title": "Remote control and Intune re-enabled",
+   "body": "The issues related to remote control and Intune are fixed and both features have been enabled again. Ensure devices are upgraded to the latest Agent version to remain protected."
+  },
+  {
+   "type": "info",
+   "title": "Hosted N-central: no server action required",
+   "body": "NCOD instances are upgraded by N-able; you must still upgrade your Agents and Probes to 2026.4.1.40."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1)",
+  "2026.3.1 (Hotfix 2)",
+  "2026.3.1 (Hotfix 3)",
+  "2026.3.1 (Hotfix 4)",
+  "2026.4",
+  "2026.4 (Hotfix 1, build 2026.4.0.32)",
+  "2026.4 (Hotfix 2, build 2026.4.1.26)",
+  "2026.4 (Hotfix 3, build 2026.4.1.39)"
+ ],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Upgrade",
+     "NCCF-3423532",
+     "Increased upload timeout for NSP files to 60 minutes from 5 minutes.",
+     "",
+     ""
+    ]
+   ]
+  }
+ ],
+ "headline": "Remote control and Intune re-enabled; Java update for CVE-2026-114938"
+}

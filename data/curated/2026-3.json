@@ -443,6 +443,13 @@
      "Patch Compliance Report: date range calculation corrected.",
      "Relative date period options in the Patch Compliance Report were calculating incorrect date ranges.",
      "The report header now reflects accurate ranges aligned with each option's expected definition."
+    ],
+    [
+     "Analytics",
+     "DV-9062",
+     "Analytics Summary Patch Management dashboard: No Approval tab now displays consistent data.",
+     "A filter mismatch between the KPI card and the charts caused inconsistent numbers.",
+     "Aligned the filters so the KPI card and charts use the same data."
     ]
    ]
   },

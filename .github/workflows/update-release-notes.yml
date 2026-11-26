@@ -22,11 +22,19 @@ jobs:
       - name: Install dependencies
         run: pip install beautifulsoup4
 
-      - name: Extract release notes (stage 1)
+      - name: Extract release notes — documentation site (stage 1)
         run: python3 scripts/extract_releases.py --report /tmp/extract-report.md
 
-      - name: Inject into index.html (stage 3)
-        run: python3 scripts/inject_releases.py | tee /tmp/inject-log.txt
+      - name: Extract release notes — status blog (stage 1b)
+        run: python3 scripts/extract_status_releases.py --report /tmp/extract-report.md
+
+      - name: Enrich CVEs from NVD (stage 2b)
+        env:
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+        run: python3 scripts/enrich_cves.py
+
+      - name: Build data/releases.json (stage 3)
+        run: python3 scripts/build_releases.py | tee /tmp/build-log.txt
 
       - name: Build PR body
         run: |
@@ -36,12 +44,12 @@ jobs:
             cat /tmp/extract-report.md
             echo
             echo '```'
-            cat /tmp/inject-log.txt
+            cat /tmp/build-log.txt
             echo '```'
             echo
             echo "**Before merging:** enrich any release listed above as new/verbatim —"
             echo "see \`scripts/ENRICHMENT.md\` (stage 2), then re-run"
-            echo "\`python3 scripts/inject_releases.py\` on this branch."
+            echo "\`python3 scripts/build_releases.py\` on this branch."
           } > /tmp/pr-body.md
 
       - name: Open pull request if anything changed
@@ -53,4 +61,5 @@ jobs:
           body-path: /tmp/pr-body.md
           add-paths: |
             data/extracted/
-            index.html
+            data/cve/
+            data/releases.json

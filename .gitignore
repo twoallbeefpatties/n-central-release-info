@@ -18,3 +18,4 @@
 # Environment / secrets
 .env
 .env.*
+__pycache__/

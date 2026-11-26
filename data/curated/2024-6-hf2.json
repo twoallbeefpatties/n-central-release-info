@@ -10,7 +10,7 @@
  "dateNote": "Last updated 13/08/2025",
  "headline": "Security fixes for CVE-2025-8875 and CVE-2025-8876",
  "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2024.6_HF2_Release_Notes.htm",
- "supersededBy": null,
+ "supersededBy": "2025.3.1",
  "security": [
   {
    "cve": "CVE-2025-8875",

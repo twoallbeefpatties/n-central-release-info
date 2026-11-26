@@ -3,14 +3,14 @@
  "version": "2026.4",
  "name": "N-central 2026.4",
  "kind": "feature",
- "status": "current",
+ "status": "superseded",
  "build": "2026.4.0.27",
  "buildNote": "N-central",
  "date": "2026-10-02",
  "dateNote": "Last updated 02-Oct-2026",
  "headline": "Dark mode and themes, Ecoverse navigation, BUI to Cove migration, upgrade pre-checks, PowerShell 7",
  "url": "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.4_Release_Notes.htm",
- "supersededBy": null,
+ "supersededBy": "2026.4 HF1",
  "security": [
   {
    "cve": "CVE-2026-86206",

@@ -6,8 +6,8 @@ The pipeline is:
    `data/extracted/<id>.json` and reports which releases are new or changed.
 2. **Enrich (this step)** — turn `data/extracted/<id>.json` into
    `data/curated/<id>.json`. This is where AI/human judgement is applied.
-3. **Inject** — `python3 scripts/inject_releases.py` merges everything into
-   `index.html`. Curated files win wherever they exist; uncurated releases are
+3. **Build** — `python3 scripts/build_releases.py` merges everything into
+   `data/releases.json`. Curated files win wherever they exist; uncurated releases are
    published verbatim until you enrich them.
 
 ## How to enrich a new release
@@ -57,16 +57,34 @@ Or ask Copilot:
 
 ## Handling drift
 
-`inject_releases.py` prints drift notes when a source page gains fix keys or
+`build_releases.py` prints drift notes when a source page gains fix keys or
 CVEs that a curated file doesn't have, or when build numbers differ. Review
-each note, update the curated file if the change is real, and re-run inject.
-(Example: the 2025.4 page lists its build as `25.4.0.16` — a typo at the
-source that curation corrects to `2025.4.0.16`.)
+each note, update the curated file if the change is real, and re-run the
+build. Fix keys that another curated release of the same version family
+already has (hotfix pages roll up the parent's table) are filtered out
+automatically.
+
+For drift that is *known to be wrong at the source*, record it in the curated
+file's `driftIgnore` field so the report stays clean:
+
+```json
+"driftIgnore": {
+  "cves": ["CVE-2026-2760"],
+  "keys": ["NCCF-000000"],
+  "build": "25.4.0.16"
+}
+```
+
+Real examples: the 2025.4 page lists its build as `25.4.0.16` — a typo at the
+source that curation corrects to `2025.4.0.16` — and the 2026.2 pages mention
+`CVE-2026-2760` (a Firefox CVE) only as example text inside the N-zo feature
+description, not as an N-central fix. `driftIgnore` is curation metadata and
+is stripped from `data/releases.json`.
 
 ## Checklist for each enriched release
 
 - [ ] Headline reads like the existing ones (short, specific, no marketing)
 - [ ] All issue keys and CVE ids identical to the extracted file
 - [ ] Hotfix pages: parent-release rollup fixes removed
-- [ ] `python3 scripts/inject_releases.py` runs clean and the drift report
+- [ ] `python3 scripts/build_releases.py` runs clean and the drift report
       has no unexplained entries

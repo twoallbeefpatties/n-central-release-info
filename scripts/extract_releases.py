@@ -10,7 +10,7 @@ Nothing here is editorial: build numbers, dates, CVEs, upgrade paths,
 feature section text and the full bug-fix table are captured exactly as
 published. Stage 2 (AI/human enrichment, see scripts/ENRICHMENT.md) turns
 extracted files into data/curated/ overlays; stage 3
-(scripts/inject_releases.py) merges both into index.html.
+(scripts/build_releases.py) merges both into data/releases.json.
 
 Usage:
     python3 scripts/extract_releases.py [--base URL] [--only ID]
@@ -48,7 +48,11 @@ BOILERPLATE_H2 = re.compile(
 def fetch(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": "n-central-release-info-sync/1.0"})
     with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read().decode("utf-8", "replace")
+        data = resp.read()
+        if data[:2] == b"\x1f\x8b":  # some servers gzip regardless of Accept-Encoding
+            import gzip
+            data = gzip.decompress(data)
+        return data.decode("utf-8", "replace")
 
 
 def clean(text: str) -> str:

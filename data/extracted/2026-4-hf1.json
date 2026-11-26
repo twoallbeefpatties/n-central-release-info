@@ -1,0 +1,51 @@
+{
+ "id": "2026-4-hf1",
+ "version": "2026.4 HF1",
+ "name": "N-central 2026.4 HF1",
+ "kind": "security",
+ "build": "2026.4.0.32",
+ "buildNote": "",
+ "date": "2026-11-02",
+ "dateNote": "Last updated November 2, 2026",
+ "url": "https://web.archive.org/web/20261117052636/https://status.n-able.com/2026/11/02/n-central-2026-4-hotfix-1-cve-2026-98432-cve-2026-111497-and-cve-2026-114406/",
+ "security": [
+  {
+   "cve": "CVE-2026-98432",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2026-98432",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-98432"
+  },
+  {
+   "cve": "CVE-2026-111497",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2026-111497",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-111497"
+  },
+  {
+   "cve": "CVE-2026-114406",
+   "severity": "Not stated",
+   "title": "Fix for CVE-2026-114406",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-114406"
+  }
+ ],
+ "notices": [
+  {
+   "type": "known",
+   "title": "PMCM-12156",
+   "body": "Summary: Improved performance when devices submit patch vulnerability data. Issue: When many devices submitted patch vulnerability data, the server ran a separate database query for each submitted vulnerability while holding a server-wide lock, which could stall the user interface. Fix: Updated the submission process to look up the data in a single query for each submission."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1 to Hotfix 4)",
+  "2026.4 (build 2026.4.0.27)"
+ ],
+ "features": [],
+ "fixes": []
+}
