@@ -1,0 +1,127 @@
+{
+ "id": "2026-4-hf5",
+ "version": "2026.4 HF5",
+ "name": "N-central 2026.4 HF5",
+ "kind": "security",
+ "build": "2026.4.1.57",
+ "buildNote": "",
+ "date": "2026-12-09",
+ "dateNote": "Last updated December 9, 2026",
+ "url": "https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/",
+ "security": [
+  {
+   "cve": "CVE-2026-125958",
+   "severity": "Not stated",
+   "title": "Root RCE via unsigned NSP upgrade package upload",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-125958"
+  },
+  {
+   "cve": "CVE-2026-148703",
+   "severity": "Not stated",
+   "title": "N-central device filter import SQL injection via unvalidated filter column names",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148703"
+  },
+  {
+   "cve": "CVE-2026-148704",
+   "severity": "Not stated",
+   "title": "N-central UI Port setting OS command injection allows command execution as root",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148704"
+  },
+  {
+   "cve": "CVE-2026-148705",
+   "severity": "Not stated",
+   "title": "N-central multiple OGNL expression injection vulnerabilities allow remote code execution",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148705"
+  },
+  {
+   "cve": "CVE-2026-148706",
+   "severity": "Not stated",
+   "title": "N-central profile value type unsafe reflection allows low-privileged remote code execution",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148706"
+  },
+  {
+   "cve": "CVE-2026-148707",
+   "severity": "Not stated",
+   "title": "N-central custom branding LESS code injection allows code execution on the server",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148707"
+  },
+  {
+   "cve": "CVE-2026-148708",
+   "severity": "Not stated",
+   "title": "N-central missing authorisation on mail relay settings and automation policy information",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148708"
+  },
+  {
+   "cve": "CVE-2026-148709",
+   "severity": "Not stated",
+   "title": "N-central multiple reflected cross-site scripting vulnerabilities in the web interface",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148709"
+  },
+  {
+   "cve": "CVE-2026-148710",
+   "severity": "Not stated",
+   "title": "N-central multiple stored cross-site scripting vulnerabilities in the web interface",
+   "body": "",
+   "link": "https://www.cve.org/CVERecord?id=CVE-2026-148710"
+  }
+ ],
+ "notices": [
+  {
+   "type": "info",
+   "title": "Hosted N-central – No server action required",
+   "body": "If you are on an N-central hosted instance (NCOD), N-able will upgrade your server for you. You do not need to upgrade your server. You must still upgrade your Agents and Probes."
+  }
+ ],
+ "upgradePaths": [
+  "2025.4",
+  "2026.1",
+  "2026.2",
+  "2026.3",
+  "2026.3.1 (Hotfix 1)",
+  "2026.3.1 (Hotfix 2)",
+  "2026.3.1 (Hotfix 3)",
+  "2026.3.1 (Hotfix 4)",
+  "2026.4",
+  "2026.4 (Hotfix 1, build 2026.4.0.32)",
+  "2026.4 (Hotfix 2, build 2026.4.1.26)",
+  "2026.4 (Hotfix 3, build 2026.4.1.39)",
+  "2026.4 (Hotfix 4, build 2026.4.1.40)"
+ ],
+ "features": [],
+ "fixes": [
+  {
+   "group": "Bug fixes",
+   "items": [
+    [
+     "Upgrade",
+     "NCCF-2685388",
+     "Corrected an issue where custom branding icons were not kept after an upgrade.",
+     "",
+     ""
+    ],
+    [
+     "User Interface",
+     "NCCF-3435256",
+     "Corrected the formatting of the Advanced Notification Triggers options in the new user interface.",
+     "",
+     ""
+    ],
+    [
+     "Service Templates",
+     "NCCF-3473729",
+     "Corrected an issue where updates to a service template’s task identifiers were not saved to the database.",
+     "",
+     ""
+    ]
+   ]
+  }
+ ]
+}
